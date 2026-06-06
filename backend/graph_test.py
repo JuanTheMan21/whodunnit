@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 load_dotenv()
-
+import os
+print("Key found:", os.getenv("GROQ_API_KEY") is not None)
 from agents.suspect_graph import app
 
 test_state = {

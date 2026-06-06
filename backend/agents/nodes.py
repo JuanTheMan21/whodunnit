@@ -22,7 +22,8 @@ Respond in character as {state['name']}. Stay consistent with your cover story. 
 
     llm = ChatGroq(
         model="llama-3.3-70b-versatile",
-        api_key=os.getenv("GROQ_API_KEY")
+        api_key=os.getenv("GROQ_API_KEY"),
+        http_client=httpx.Client(verify=False)
     )
     current_response = llm.invoke(prompt).content
 

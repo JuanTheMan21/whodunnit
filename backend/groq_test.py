@@ -4,7 +4,7 @@ import httpx
 import os
 
 load_dotenv()
-
+print("Key found:", os.getenv("GROQ_API_KEY") is not None)
 http_client = httpx.Client(
     verify=False
 )
