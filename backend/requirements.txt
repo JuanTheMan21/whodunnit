@@ -3,3 +3,9 @@ uvicorn
 langgraph
 langchain-groq
 python-dotenv
+httpx
+pydantic
+chromadb
+sentence-transformers
+langchain
+langchain-community
