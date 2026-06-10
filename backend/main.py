@@ -1,4 +1,4 @@
-from fastapi import FastAPI, WebSocket, HTTPException
+from fastapi import BackgroundTasks, FastAPI, WebSocket, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 load_dotenv()
@@ -7,6 +7,7 @@ from agents.suspect_graph import app as graph
 from game.session import create_session, get_session
 from game.models import Case
 from generator import generate_case
+from rag.pipeline import setup_session_rag
 
 fastapi_app = FastAPI()
 
@@ -20,10 +21,12 @@ fastapi_app.add_middleware(
 
 # ── STEP 3: new-game ──────────────────────────────────────────
 @fastapi_app.post("/new-game")
-async def new_game():
+async def new_game(background_tasks: BackgroundTasks):
     raw = generate_case()          # raw dict from Groq
     case = Case(**raw)             # Pydantic validates shape
     session_id = create_session(case)   # stored in memory
+
+    background_tasks.add_task(setup_session_rag, session_id, case.model_dump())
 
     return {
         "session_id": session_id,
@@ -40,7 +43,23 @@ async def new_game():
             }
             for s in case.suspects
         ],
-        "rooms": list({clue.room for clue in case.clues})
+        "rooms": list({clue.room for clue in case.clues}),
+        "rag_ready": False,
+    }
+
+
+# ── GAME STATE ────────────────────────────────────────────────
+@fastapi_app.get("/game-state/{session_id}")
+async def game_state(session_id: str):
+    session = get_session(session_id)
+
+    return {
+        "session_id": session.session_id,
+        "credibility": session.credibility,
+        "cards_remaining": session.cards_remaining,
+        "stress": session.stress,
+        "accusations": session.accusations,
+        "rag_ready": session.rag_ready,
     }
 
 # ── WEBSOCKET ─────────────────────────────────────────────────
