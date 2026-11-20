@@ -1,7 +1,9 @@
 # Keep the graph to first-party code and docs.
-corpus/
-chroma_db/
 .claude/skills/
-frontend/node_modules/
 backend/venv/
-phase_3_5_test/cases.json
+# Voice/TTS environments, QA screenshots, builder scratch, audio.
+**/.venv*/
+web/qa/out/
+scratch_*/
+web/game/voices/clips/
+web/voices/audition/

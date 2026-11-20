@@ -6,9 +6,8 @@ line-length = 100
 target-version = "py311"
 extend-exclude = [
     "backend/venv",
-    "frontend/node_modules",
-    "chroma_db",
-    "corpus",
+    "web/voices/.venv_kokoro",
+    "web/voices/.venv_cb",
     ".claude/skills",   # vendored third-party skill scripts — not our code
 ]
 
@@ -31,18 +30,17 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-# Sandbox scripts are run directly and print rather than return.
-"phase_3_5_test/*" = ["T201"]
 "backend/tests/*" = ["T201", "S101"]
-"backend/rag/fetch_summaries.py" = ["T201"]
+# Tool scripts are run directly and print rather than return.
+"web/**/*.py" = ["T201"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["agents", "game", "llm", "rag", "generator"]
+known-first-party = ["llm"]
 
 [tool.pytest.ini_options]
 testpaths = ["backend/tests"]
 python_files = ["test_*.py", "*_test.py"]
 addopts = "-q --strict-markers"
 markers = [
-    "integration: needs a live server, network, or GROQ_API_KEY. Excluded in CI.",
+    "integration: needs network and an LLM API key. Excluded in CI.",
 ]

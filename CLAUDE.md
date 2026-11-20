@@ -1,10 +1,12 @@
 # CLAUDE.md
 
-WHODUNIT is a daily murder-mystery game for web, iOS and Android. Every player
-gets the same case each day. The player interrogates AI suspects by playing
-question cards, catches a contradiction, pairs it with a clue, and accuses.
-**Current gate:** prove that the generator produces fair, uniquely solvable cases,
-measured automatically before any real UI is built.
+WHODUNIT is a daily murder-mystery game for web (then iOS and Android). Every player
+gets the same case each day: four suspects, each lies once; the player asks question
+cards, searches rooms for exhibits, breaks lies by confronting a statement with an
+exhibit, reconstructs where / with what / the mark, and names the killer.
+**Current gate:** an LLM (Nemotron) writes cases that pass the fairness checker,
+measured automatically; the game shell around the case (detective, streaks, accounts)
+comes next. See `TASKS.md`.
 
 ## The document contract
 
@@ -42,13 +44,13 @@ and the agent playtest panel. Juan picks from the numbers.
 | Agent | Model | Use for |
 |---|---|---|
 | `backend-builder` | sonnet | Python under `backend/`, with tests |
-| `frontend-builder` | sonnet | UI under `frontend/`, to `DESIGN.md` |
+| `frontend-builder` | sonnet | The game under `web/game/` (Pixi kit; `web/game` is the design system until `DESIGN.md` exists), with `web/qa` runs |
 | `code-reviewer` | opus | Read-only adversarial review of the diff |
 | `eval-runner` | sonnet | Validation batch + playtest KPIs |
 | `spec-auditor` | sonnet | Code vs `docs/SPEC.md` drift |
 | `impeccable-*` | inherit | Design finish review, DESIGN.md, assets |
 
-Project skills: `case-formulas` (validator contract), `session-capture`,
+Project skills: `session-capture`,
 `impeccable` (anti-slop UI; its hooks are in `settings.local.json`),
 `apple-hig-expert`, `senior-frontend`, `senior-backend`, `senior-prompt-engineer`,
 `agent-regression-evals`, `adversarial-reviewer`, `red-green-proof`,
@@ -60,33 +62,34 @@ Delegate bulky reads to agents; keep a few-line edit inline.
 
 ## Architecture (as built)
 
-- `POST /new-game` → `generate_case()` (Groq `llama-3.3-70b`, prompt flavoured by
-  3 chunks from the mystery corpus) → `Case` pydantic validation → in-memory session.
-- `WS /interrogate/{session_id}/{suspect_id}` is **one-shot**: it receives one
-  `{card_type, clue_id?}`, runs the LangGraph graph, mutates `session.stress` /
-  `session.history` in place, sends one frame and closes. Nothing streams.
-- The graph is strictly linear: `receive_card → calculate_stress_delta →
-  decide_response_strategy → generate_response → stream_response`. Stress bands
-  pick a response strategy that feeds the prompt.
-- `POST /accuse` checks `killer_id`. The score is a hardcoded 1000.
-- **Grounded generation ≠ RAG.** Suspect answers grounded in `true_timeline` /
-  `cover_story` is grounded generation. The `mystery_corpus` Chroma collection
-  (`chroma_db/`, built from `corpus/*.txt`) is the only RAG, it only flavours
-  generation, and it is never player-facing.
-- Sessions are a module-level dict: they are dropped on restart, expire after 2 h, and are single-process.
-  Session dicts key suspects by **string** `"1"`–`"5"`, while `Suspect.id` is `int`.
-- `phase_3_5_test/` is the validation sandbox: generator, `f1_validator.py` and
-  `run_validation.py`. It must not import from `backend/`.
+```
+web/game/      the game: static HTML + PixiJS 7 + GSAP from cdnjs, no build step
+  kit/         generic engine (no case strings): rules.js (pure logic), scenes/, props/, qa.js
+  case/        case.js (all words + logic, the CASE block) + stage.js (declarative staging)
+  voices/clips the recorded lines, one mp3 per key
+web/checker/   fairness checker: check_case.mjs (23 rules) + mutation tests
+web/qa/        Playwright visual audit on 5 devices + planted-bug mutations
+web/voices/    TTS tooling (Kokoro, Chatterbox) and the audition page; venvs untracked
+backend/llm/   the one LLM client (OpenRouter / Nemotron), for case generation
+```
+
+- **A case is data.** `case.js` + `stage.js` are everything that changes per day; the
+  kit never names a case. An LLM is meant to write both; the checker gates them.
+- **No LLM at play time.** Lines are pre-written and pre-voiced; the game is static.
+- **Fair = the checker passes.** Exhibit-sourced facts solve to one killer; every card
+  carries a lie; no question names an answer. Each rule has a mutation test.
+- The kit uses an `F` global and IIFE files, which graphify cannot see (45 files
+  yield no symbols). Read those files directly until they become ES modules.
 
 ## Hard rules
 
-- **Spoilers:** `killer_id`, `true_timeline`, `alibi`, `alibi_witness_id` and
-  `cover_story_hole` are server-only and never in any payload before `/accuse`
-  succeeds. `/new-game` returns a reduced suspect projection, so keep that shape.
+- **Spoilers:** the prototype ships the whole case to the browser (accepted for
+  prototypes only). At launch, `killer`, `ANS.*.lie/real`, `RULES`, `PROVEN`,
+  `CRIME` and `RECON.a` are server-only and checked server-side.
 - **LLM calls** need a timeout, 429 backoff and token accounting. In any pass rate,
   report API failures separately from logic failures. Never merge them.
-- `verify=False` on the Groq httpx clients is an intentional corporate-proxy
-  workaround. Do not "fix" it ad hoc. It gets gated behind `INSECURE_TLS`.
+- TLS verification in `backend/llm/client.py` is gated behind `INSECURE_TLS`
+  (a corporate-proxy workaround). Do not change it ad hoc.
 - Python 3.11, PEP 604/585 types, files under 200 lines, `lower_snake_case.py`,
   no loose `.py` at the repo root. Hooks enforce or warn on all of these.
 - Destructive shell commands are hook-blocked. Secrets live in `backend/.env`
@@ -96,14 +99,17 @@ Delegate bulky reads to agents; keep a few-line edit inline.
 ## Commands
 
 ```bash
-cd backend && venv/Scripts/activate && uvicorn main:fastapi_app --reload   # :8000
-cd frontend && npm run dev                                                 # :5173 (CORS hardcoded)
-pytest -m "not integration"          # unit only — what CI runs
+npx http-server web/game -p 8080                 # play the game locally (any static server)
+node web/checker/check_case.mjs                  # fairness checks on web/game/case/case.js
+node web/checker/test_checker.mjs && node web/checker/test_balance.mjs   # checker mutation tests
+node web/game/test/rules.test.mjs                # game rules (pure logic)
+cd web && python qa/qa_run.py game/index.html --flow v3_win --parallel   # visual audit, 5 devices
+cd web && python qa/qa_mutations.py              # planted bugs must turn the audit red
+cd web/voices && node dump_lines.mjs && .venv_kokoro/Scripts/python gen_clips.py   # re-voice the case
+pytest -m "not integration"                      # backend unit tests (what CI runs)
 ruff check . && ruff format --check .
-cd phase_3_5_test && python f1_validator.py      # validator self-test — run first
-python run_validation.py F1                      # n=20 hardcoded, flags not parsed yet
 graphify update .                                # refresh the code graph
-npx impeccable detect frontend/src               # UI anti-pattern scan
+npx impeccable detect web/game                   # UI anti-pattern scan
 ```
 
 ## graphify

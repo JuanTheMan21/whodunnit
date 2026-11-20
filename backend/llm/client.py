@@ -4,11 +4,6 @@ Provider chain: OpenRouter only (a one-element list, so the fall-through
 code path stays). The provider is built from env and skipped if its key is unset. Callers never
 name a model, only a tier ("heavy" or "light"); `get_client()` is the only way
 in, so accounting spans a whole run.
-
-Vendored verbatim at phase_3_5_test/llm_client.py, because that sandbox must
-not import from backend/ (CLAUDE.md). This file must stay import-self-
-contained — no package-relative imports — so the two stay byte-identical.
-See TASKS.md T2.
 """
 
 from __future__ import annotations

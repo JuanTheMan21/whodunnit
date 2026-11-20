@@ -70,45 +70,26 @@ jobs:
               echo "::warning file=$f,line=1::$f is $n lines (limit $LIMIT). Consider splitting."
               OVER=$((OVER + 1))
             fi
-          done < <(git ls-files '*.py' | grep -v -E '^(backend/venv|frontend/node_modules)/')
+          done < <(git ls-files '*.py' | grep -v -E '^(backend/venv|web/voices/\.venv)')
           echo "### File length" >> "$GITHUB_STEP_SUMMARY"
           echo "$OVER Python file(s) over $LIMIT lines." >> "$GITHUB_STEP_SUMMARY"
 
-  # ── Frontend ───────────────────────────────────────────────────────────────
-  # Skipped unless frontend/ actually changed. Python jobs deliberately always
-  # run so that branch protection never waits forever on a skipped check.
-  frontend-changed:
-    name: Detect frontend changes
+  # ── Blocking gate: game logic and case fairness (Node, no dependencies) ─────
+  # The visual QA harness (web/qa, Playwright on 5 devices) is too slow for CI and
+  # runs locally; these are the pure-logic tests.
+  game-logic:
+    name: Game logic + case checker
     runs-on: ubuntu-latest
-    outputs:
-      changed: ${{ steps.filter.outputs.frontend }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
-        id: filter
-        with:
-          filters: |
-            frontend:
-              - 'frontend/**'
-              - '.github/workflows/ci.yml'
-
-  frontend:
-    name: Frontend (lint + build)
-    needs: frontend-changed
-    if: needs.frontend-changed.outputs.changed == 'true'
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
 
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run build
+      - name: Case fairness (all checks on the shipped case)
+        run: node web/checker/check_case.mjs web/game/case/case.js
+      - name: Checker mutation tests
+        run: node web/checker/test_checker.mjs && node web/checker/test_balance.mjs
+      - name: Game rules
+        run: node web/game/test/rules.test.mjs
