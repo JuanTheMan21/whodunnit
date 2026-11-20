@@ -1,0 +1,180 @@
+{
+ "name": "spike",
+ "audit_opts": {
+  "tiny": false
+ },
+ "steps": [
+  {
+   "name": "gate",
+   "act": "tap",
+   "sel": "#go-silent",
+   "wait": "scene:intro",
+   "audit": false
+  },
+  {
+   "name": "intro_end",
+   "call": "intro.end"
+  },
+  {
+   "name": "search_start",
+   "call": "intro.skip",
+   "scene_change": true
+  },
+  {
+   "name": "search_meter",
+   "act": "tap",
+   "target": "search.find:METER",
+   "torch": true,
+   "early": [
+    1000,
+    [
+     "text-overflow",
+     "overlap",
+     "tap-size"
+    ]
+   ]
+  },
+  {
+   "name": "search_done",
+   "call": "search.find",
+   "args": [
+    "DOCK"
+   ]
+  },
+  {
+   "name": "talk_ready",
+   "act": "tap",
+   "sel": "#cta",
+   "scene_change": true,
+   "fps": true
+  },
+  {
+   "name": "talk_strike",
+   "call": "talk.use",
+   "args": [
+    "DOCK"
+   ]
+  },
+  {
+   "name": "objection_end",
+   "act": "tap",
+   "target": "talk.tray:METER"
+  },
+  {
+   "name": "board_hold",
+   "call": "board.hold",
+   "wait": "none",
+   "shot": false
+  },
+  {
+   "name": "board_string",
+   "act": "tap",
+   "sel": "#cta",
+   "scene_change": true,
+   "mark": "string-mid",
+   "mark_shot": "string_mid",
+   "initial_view": true
+  },
+  {
+   "name": "board_zoom",
+   "act": "tap",
+   "target": "board.card:dex"
+  },
+  {
+   "name": "board_zoom_closed",
+   "act": "tap",
+   "target": "board.card:dex"
+  },
+  {
+   "name": "board_pan",
+   "act": "drag",
+   "from": [
+    0.8,
+    0.45
+   ],
+   "to": [
+    0.15,
+    0.45
+   ]
+  },
+  {
+   "name": "board_chooser",
+   "act": "tap",
+   "target": "board.slot:0"
+  },
+  {
+   "name": "board_chooser_dismissed",
+   "act": "tap",
+   "at": [
+    0.1,
+    0.12
+   ]
+  },
+  {
+   "name": "board_chooser_again",
+   "act": "tap",
+   "target": "board.slot:0"
+  },
+  {
+   "name": "board_slot0",
+   "act": "tap",
+   "target": "board.opt:1"
+  },
+  {
+   "name": "board_slot1",
+   "call": "board.pick",
+   "args": [
+    1,
+    0
+   ]
+  },
+  {
+   "name": "board_slot2",
+   "call": "board.pick",
+   "args": [
+    2,
+    2
+   ]
+  },
+  {
+   "name": "board_who_chooser",
+   "act": "tap",
+   "target": "board.slot:3"
+  },
+  {
+   "name": "board_full",
+   "act": "tap",
+   "target": "board.opt:2"
+  },
+  {
+   "name": "board_end",
+   "call": "board.accuse"
+  },
+  {
+   "name": "replay_intro",
+   "act": "tap",
+   "sel": "#cta",
+   "scene_change": true,
+   "wait": "scene:intro",
+   "audit": false
+  },
+  {
+   "name": "intro_again",
+   "call": "intro.end"
+  },
+  {
+   "name": "gl_lose",
+   "call": "gl.lose",
+   "wait": "none",
+   "shot": false
+  },
+  {
+   "name": "gl_lose_recovers",
+   "act": "eval",
+   "js": "new Promise(r => setTimeout(() => r(document.getElementById('lost').hidden), 800))",
+   "expect": true,
+   "wait": "none",
+   "audit": false
+  }
+ ]
+}

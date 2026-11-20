@@ -1,0 +1,37 @@
+/* Dialogs: verdicts, pickers, accuse confirm, result. Paper on a scrim, in both themes. */
+.scrim { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow-y: auto; background: var(--shade);
+  padding: calc(env(safe-area-inset-top, 0px) + var(--sp-4)) max(var(--gutter), env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + var(--sp-4)) max(var(--gutter), env(safe-area-inset-left, 0px)); }
+.dlg { width: min(var(--col), 100%); max-height: calc(100dvh - var(--sp-6)); overflow-y: auto; padding: var(--sp-5) var(--sp-4); display: grid; gap: var(--sp-3); background: var(--paper); color: var(--ink); box-shadow: var(--shadow); animation: slam .4s var(--ease) both; }
+.dlg:focus { outline: none; }
+.dlg.proven { background: var(--lamp); }
+.dlg.early { background: var(--field); }
+.dlg.proven .btn.lamp { background: var(--paper); }
+.dlg-t { margin: 0; font-size: clamp(30px, 9vw, 44px); line-height: .95; text-wrap: balance; }
+.dlg-d { display: grid; gap: var(--sp-3); }
+.dlg-d p { margin: 0; }
+.dlg .note { font-size: var(--t-sm); font-weight: 700; }
+.stamp-big { justify-self: start; margin: 0; rotate: -3deg; padding: var(--sp-1) var(--sp-3) 0; font-size: 44px; border: 5px solid currentColor; }
+.says { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--sp-3); align-items: center; background: var(--ink); color: var(--paper); padding: var(--sp-3); }
+.says .disc { width: 56px; }
+.says blockquote { margin: 0; font: 700 var(--t-sm)/1.45 var(--f-type); }
+.says cite { display: block; margin-top: var(--sp-2); font: 700 var(--t-xs)/1.2 var(--f-read); letter-spacing: .12em; text-transform: uppercase; font-style: normal; color: var(--lamp); }
+.acts { display: grid; gap: var(--sp-2); margin-top: var(--sp-2); }
+.result .acts, .dlg:not(.pick) .acts { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.pick .acts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.btn.ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.btn.choice { justify-content: flex-start; min-height: 56px; padding: var(--sp-2) var(--sp-3); text-align: left; background: var(--field); box-shadow: inset 0 0 0 2px var(--ink); font-size: var(--t-lg); }
+.btn.choice b { font: 900 var(--t-lg)/1 var(--f-cut); text-transform: uppercase; }
+.btn.choice.on { background: var(--ink); color: var(--paper); }
+.btn.choice .disc { width: 40px; }
+.pick .acts { grid-template-columns: minmax(0, 1fr); }
+.pick .acts .ghost { min-height: var(--tap); }
+.sheet-c, .recap { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.sheet-c li { display: grid; gap: var(--sp-1); padding: var(--sp-2) var(--sp-3); background: var(--field); }
+.sheet-c b { font-size: var(--t-lg); line-height: 1; }
+.recap li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-1) var(--sp-3); padding: var(--sp-2) var(--sp-3); background: var(--field); }
+.recap .q { grid-column: 2; font: 900 var(--t-lg)/1.05 var(--f-cut); text-transform: uppercase; }
+.recap .w { grid-column: 2; font-size: var(--t-sm); }
+.recap .st { grid-row: span 2; align-self: start; font: 900 var(--t-md)/1 var(--f-cut); text-transform: uppercase; padding: var(--sp-1) var(--sp-2) 0; border: 3px solid currentColor; rotate: -6deg; }
+.recap .st.no { color: var(--lamp-ink); background: var(--lamp); border-color: var(--lamp-ink); }
+.share { margin: 0; white-space: pre-wrap; font: 600 var(--t-md)/1.6 var(--f-read); background: var(--ink); color: var(--paper); padding: var(--sp-3) var(--sp-4); user-select: all; }
+@keyframes slam { from { transform: scale(1.12) rotate(-2deg); opacity: 0; } to { transform: none; opacity: 1; } }

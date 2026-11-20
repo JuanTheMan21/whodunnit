@@ -1,0 +1,804 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Greyhallow House</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@300;400;900&family=Archivo:wdth,wght@62..125,400..800&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Cut-paper title sequence. The case owns the palette (THEME below sets these at start):
+   field = the setting's flat colour, night = its dark, one colour per suspect,
+   lamp-orange only for the crime and for proof. */
+:root {
+  color-scheme: light;
+  --field: #a9c8d6; --field-2: #8fb5c8; --field-ink: #263a45; --night: #142430; --night-2: #1d3343;
+  --ink: #121416; --paper: #f5f2ea; --lamp: #e8772e; --lamp-ink: #2a1305;
+  --s-margot: #86a68b; --s-rupert: #c99c3f; --s-ines: #ddd0b6; --s-felix: #6f8fb0;
+  --f-cut: "Londrina Solid", "Arial Black", Impact, sans-serif;
+  --f-read: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-type: "Courier Prime", "Courier New", monospace;
+  --shadow: 0 12px 24px -12px rgba(0, 0, 0, .6);
+}
+/* SVG presentation attributes can't hold var() in every engine: map them through CSS. */
+[fill="var(--ink)"] { fill: var(--ink); } [fill="var(--paper)"] { fill: var(--paper); } [fill="var(--lamp)"] { fill: var(--lamp); }
+[fill="var(--field)"] { fill: var(--field); } [fill="var(--field-2)"] { fill: var(--field-2); } [fill="var(--night)"] { fill: var(--night); }
+[stroke="var(--ink)"] { stroke: var(--ink); } [stroke="var(--paper)"] { stroke: var(--paper); } [stroke="var(--lamp)"] { stroke: var(--lamp); }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--night); color: var(--paper);
+  font: 15px/1.5 var(--f-read);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 40px;
+}
+::selection { background: var(--lamp); color: var(--lamp-ink); }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+button:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.cut { font-family: var(--f-cut); font-weight: 900; letter-spacing: .01em; line-height: .9; text-transform: uppercase; }
+.label { font: 700 11px/1.1 var(--f-read); font-stretch: 75%; letter-spacing: .14em; text-transform: uppercase; }
+.wrap { max-width: 1240px; margin: 0 auto; position: relative; }
+[hidden] { display: none !important; }
+
+/* ── Snow ── */
+.snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.snow i { position: absolute; top: -12px; width: var(--z); height: var(--z); border-radius: 50%; background: var(--paper); opacity: .75;
+  animation: fall var(--t) linear calc(var(--d) * -1s) infinite; }
+@keyframes fall { to { transform: translate(40px, calc(100vh + 24px)); } }
+
+/* ── The opening ── */
+.stage { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: var(--ink); color: var(--paper); }
+.stage[data-bg="field"] { background: var(--field); color: var(--ink); }
+.stage[data-bg="paper"] { background: var(--paper); color: var(--ink); }
+.stage[data-bg="lamp"] { background: var(--lamp); color: var(--ink); }
+.stage[data-bg="night"] { background: var(--night); color: var(--paper); }
+.scene { position: absolute; inset: 0; z-index: 1; display: grid; overflow-x: hidden; overflow-y: auto; align-content: safe center;
+  padding: calc(env(safe-area-inset-top, 0px) + 64px) max(20px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 96px) max(20px, env(safe-area-inset-left, 0px)); }
+.stage-ui { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 0 max(20px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 20px) max(20px, env(safe-area-inset-left, 0px)); pointer-events: none; }
+.stage-ui > * { pointer-events: auto; }
+.ticks { display: flex; gap: 5px; flex-wrap: wrap; }
+.ticks i { width: 12px; height: 4px; background: currentColor; opacity: .25; transition: opacity .3s; }
+.ticks i.on { opacity: 1; }
+.skip { position: absolute; z-index: 5; top: calc(env(safe-area-inset-top, 0px) + 16px); right: max(20px, env(safe-area-inset-right, 0px)); }
+.chip-btn { font: 700 12px/1 var(--f-read); font-stretch: 80%; letter-spacing: .12em; text-transform: uppercase; padding: 10px 14px; border: 2px solid currentColor; }
+.next { font-family: var(--f-cut); font-weight: 900; font-size: 22px; text-transform: uppercase; background: var(--paper); color: var(--ink); padding: 12px 22px 10px; box-shadow: var(--shadow); }
+.stage[data-bg="paper"] .next, .stage[data-bg="field"] .next, .stage[data-bg="lamp"] .next { background: var(--ink); color: var(--paper); }
+.next:hover { transform: translateY(-2px) rotate(-1deg); }
+
+/* entrance grammar: paper is laid down, never faded in from nothing */
+.in { animation: lay .7s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--d, 0) * 1s); }
+.in-up { animation: rise .9s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--d, 0) * 1s); }
+.in-cut { animation: cutin .45s steps(3, end) both; animation-delay: calc(var(--d, 0) * 1s); }
+@keyframes lay { from { transform: translate(var(--fx, -40px), var(--fy, 0)) rotate(var(--fr, -4deg)); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rise { from { transform: translateY(60%); opacity: 0; } 30% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes cutin { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }
+svg .in { transform-box: fill-box; transform-origin: center; }
+
+.s-cold { justify-items: start; gap: 6px; }
+.s-cold > div { max-width: 980px; width: 100%; margin: 0 auto; display: grid; gap: 6px; }
+.s-cold p { margin: 0; font-size: clamp(38px, 8vw, 92px); }
+.s-cold p:nth-child(2) { margin-left: 8vw; }
+.s-cold p:nth-child(3) { margin-left: 16vw; color: var(--lamp); }
+.s-cold small { margin-top: 26px; font: 500 18px/1.4 var(--f-read); opacity: .85; }
+
+.s-title { align-content: start; }
+.s-title h1 { margin: 2vh 0 0; font-size: clamp(56px, 13vw, 168px); max-width: 11ch; }
+.s-title h1 span { display: block; }
+.s-title .no { margin-top: 18px; }
+.house { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; max-height: 50vh; z-index: -1; }
+
+.s-plan { justify-items: center; gap: 22px; }
+.plan { width: min(720px, 100%); height: auto; }
+.cap { max-width: 36ch; margin: 0; font: 500 clamp(17px, 2.2vw, 21px)/1.45 var(--f-read); text-align: center; text-wrap: balance; }
+
+.s-victim { align-content: safe center; }
+.s-victim .body { display: block; width: min(860px, 100%); height: auto; margin: 0 0 18px; }
+.chalk { fill: none; stroke: var(--paper); stroke-width: 5; stroke-linejoin: round; stroke-dasharray: 1500; animation: chalk 1.6s .5s ease-in-out both; }
+@keyframes chalk { from { stroke-dashoffset: 1500; } to { stroke-dashoffset: 0; } }
+.s-victim h2 { font-size: clamp(48px, 10vw, 130px); margin: 0; }
+.s-victim p { max-width: 40ch; font-size: 18px; margin: 12px 0 0; }
+
+.s-how > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: 4vw; max-width: 1100px; margin: 0 auto; width: 100%; }
+.s-how figure { margin: 0; display: grid; gap: 14px; justify-items: start; }
+.s-how figure:nth-child(2) { margin-top: -10vh; }
+.s-how figure:nth-child(3) { margin-top: 10vh; }
+.s-how svg { width: min(220px, 100%); height: auto; }
+.s-how figcaption strong { display: block; font: 900 clamp(28px, 3.6vw, 44px)/.95 var(--f-cut); text-transform: uppercase; }
+.s-how figcaption span { display: block; margin-top: 8px; max-width: 26ch; font-size: 16px; }
+
+.s-snow > div { display: grid; gap: 18px; max-width: 1000px; margin: 0 auto; width: 100%; }
+.s-snow h2 { font-size: clamp(56px, 12vw, 150px); margin: 0; }
+.s-snow h2 em { font-style: normal; color: var(--lamp); }
+.s-snow p { margin: 0; max-width: 44ch; font-size: 18px; }
+.trail { width: 100%; max-width: 760px; height: auto; margin-top: 8px; }
+.print { opacity: 0; transform-box: fill-box; animation: step 3.4s ease-out both; animation-delay: calc(.4s + var(--i) * .2s); }
+@keyframes step { 0% { opacity: 0; } 6% { opacity: 1; } 55% { opacity: 1; } 100% { opacity: 0; } }
+.stage[data-bg="paper"] .snow i { background: var(--field-2); }
+
+.s-person > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4vw; max-width: 1100px; margin: 0 auto; width: 100%; }
+.s-person.flip .disc-wrap { order: 2; }
+.disc-wrap { display: grid; place-items: center; }
+.disc { position: relative; width: min(46vh, 82vw, 440px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: end center; overflow: hidden; }
+.disc > svg:first-child { width: 84%; height: auto; }
+.chart { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 calc(12.5% - 2px), rgba(18,20,22,.18) calc(12.5% - 2px) 12.5%); }
+.namecard { background: var(--paper); color: var(--ink); padding: 18px 22px 20px; box-shadow: var(--shadow); max-width: 460px; transform: rotate(-1.4deg); }
+.s-person.flip .namecard { transform: rotate(1.2deg); }
+.namecard h2 { font-size: clamp(44px, 6.6vw, 82px); margin: 4px 0 10px; }
+.namecard p { margin: 0; font-size: 17px; }
+.namecard .why { margin-top: 12px; padding-top: 12px; border-top: 2px solid var(--ink); font-weight: 600; }
+
+.s-ev > div { display: grid; gap: 26px; max-width: 1140px; margin: 0 auto; width: 100%; }
+.s-ev h2 { font-size: clamp(44px, 8vw, 96px); margin: 0; }
+.ev-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.ev-row figure { margin: 0; background: var(--paper); color: var(--ink); padding: 16px 14px; box-shadow: var(--shadow); }
+.ev-row figure:nth-child(odd) { rotate: -1.5deg; }
+.ev-row figure:nth-child(even) { rotate: 1.2deg; translate: 0 10px; }
+.ev-row svg { width: 72px; height: 72px; }
+.ev-row strong { display: block; font: 900 24px/1 var(--f-cut); text-transform: uppercase; margin-top: 8px; }
+.ev-row span { display: block; font-size: 14px; margin-top: 6px; }
+
+.s-job > div { display: grid; gap: 22px; max-width: 980px; margin: 0 auto; width: 100%; }
+.profile-band { background: var(--ink); color: var(--paper); padding: 22px 24px 24px; box-shadow: var(--shadow); }
+.profile-band h2 { font-size: clamp(40px, 7vw, 86px); margin: 6px 0 14px; }
+.profile-band ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.profile-band li { font: 900 clamp(22px, 3.2vw, 34px)/1 var(--f-cut); text-transform: uppercase; }
+.profile-band li b { color: var(--lamp); font-weight: 900; }
+.verbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.verbs div { background: var(--paper); padding: 14px 16px; box-shadow: var(--shadow); }
+.verbs strong { display: block; font: 900 30px/1 var(--f-cut); text-transform: uppercase; }
+.verbs p { margin: 6px 0 0; font-size: 14.5px; }
+
+/* ── Play: the incident room ── */
+.bar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) 0 12px; background: var(--night); border-bottom: 2px solid var(--night-2); margin-bottom: 20px; }
+.brand { margin-right: auto; display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.brand b { font: 900 30px/1 var(--f-cut); text-transform: uppercase; letter-spacing: .02em; }
+.brand span { color: var(--field); font-size: 13px; font-weight: 600; }
+.meter { display: flex; align-items: center; gap: 8px; color: var(--field); }
+.strikes { display: flex; gap: 4px; }
+.strikes svg { width: 20px; height: 20px; color: var(--night-2); }
+.strikes svg.hit { color: var(--lamp); }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 900 19px/1 var(--f-cut); text-transform: uppercase; padding: 11px 16px 9px; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
+.btn svg { width: 20px; height: 20px; }
+.btn.dark { background: var(--ink); color: var(--paper); }
+.btn.lamp { background: var(--lamp); color: var(--ink); }
+.btn.ghost { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 2px var(--paper); }
+.btn:hover:not(:disabled) { transform: translateY(-2px) rotate(-1deg); }
+.btn:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+
+.play { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+.col { display: grid; gap: 14px; min-width: 0; }
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 6px 0 -2px; }
+.sec-h h2 { font: 900 30px/1 var(--f-cut); text-transform: uppercase; margin: 0; }
+.sec-h p { margin: 0; color: var(--field); font-size: 13.5px; }
+
+.row { display: grid; grid-template-columns: 230px repeat(3, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+.row-id { display: flex; gap: 12px; align-items: center; text-align: left; padding: 10px; background: var(--night-2); min-width: 0; }
+.row-id .disc { width: 74px; flex: none; }
+.row-id b { display: block; font: 900 22px/.95 var(--f-cut); text-transform: uppercase; }
+.row-id small { display: block; color: var(--field); font-size: 12.5px; margin-top: 3px; }
+.killer .row-id { background: var(--lamp); color: var(--ink); }
+.killer .row-id small { color: var(--lamp-ink); }
+.killer .row-id .mark { width: 74px; height: 74px; flex: none; display: grid; place-items: center; background: var(--ink); border-radius: 50%; color: var(--lamp); font: 900 44px/1 var(--f-cut); }
+.cracks { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cracks path { fill: none; stroke: var(--paper); stroke-width: 3; stroke-linejoin: bevel; opacity: 0; }
+.cracks path.on { opacity: 1; animation: crackin .5s steps(4, end); }
+@keyframes crackin { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0); } }
+.comp { display: flex; gap: 4px; margin-top: 7px; }
+.comp i { width: 16px; height: 8px; background: var(--paper); }
+.comp i.cracked { background: var(--lamp); clip-path: polygon(0 0, 45% 0, 62% 50%, 40% 100%, 0 100%); }
+
+.tile { position: relative; min-width: 0; min-height: 92px; display: grid; align-content: start; gap: 6px; text-align: left; padding: 10px 10px 12px; }
+.lbl { display: flex; align-items: center; gap: 6px; font: 700 10.5px/1.1 var(--f-read); font-stretch: 78%; letter-spacing: .12em; text-transform: uppercase; text-align: left; }
+.lbl svg { width: 16px; height: 16px; flex: none; }
+.killer .tile { background: var(--ink); color: var(--paper); }
+.killer .tile .val { font: 900 24px/.95 var(--f-cut); text-transform: uppercase; color: var(--lamp); }
+.killer .lbl { color: var(--field); }
+.ask { width: 100%; height: 100%; place-items: center; align-content: center; justify-items: center; text-align: center; color: var(--paper); background:
+  repeating-linear-gradient(-45deg, var(--night-2) 0 8px, #22394a 8px 16px); box-shadow: inset 0 0 0 2px var(--field-ink); transition: transform .15s, box-shadow .15s; }
+.ask svg { width: 30px; height: 30px; color: var(--field); }
+.ask b { font: 900 20px/1 var(--f-cut); text-transform: uppercase; letter-spacing: .04em; }
+.ask .lbl { justify-content: center; color: var(--field); }
+.ask:hover { transform: translateY(-3px) rotate(-1.2deg); box-shadow: inset 0 0 0 2px var(--paper), var(--shadow); }
+.slot { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.entry { position: relative; display: block; width: 100%; text-align: left; padding: 9px 10px 11px; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); transition: transform .12s, background .12s; }
+.entry .lbl { color: var(--field-ink); margin-bottom: 5px; }
+.entry .txt { display: block; font: 700 15px/1.25 var(--f-type); }
+.entry.foreign { background: var(--field); padding: 7px 9px 8px; }
+.entry.foreign .txt { font-size: 13.5px; }
+.entry.now { animation: flip .55s cubic-bezier(.16, 1, .3, 1); }
+@keyframes flip { from { transform: rotateY(90deg); } to { transform: none; } }
+.entry[aria-pressed="true"] { background: var(--ink); color: var(--paper); transform: translateY(-3px) rotate(-1deg); box-shadow: 0 0 0 3px var(--lamp), var(--shadow); }
+.entry[aria-pressed="true"] .lbl { color: var(--field); }
+.entry.clash { outline: 3px dashed var(--lamp); outline-offset: -3px; }
+.entry.lie .txt { text-decoration: line-through 3px var(--lamp); }
+.stamp { position: absolute; right: 6px; bottom: 6px; padding: 3px 7px 1px; font: 900 17px/1 var(--f-cut); text-transform: uppercase; letter-spacing: .04em; border: 3px solid currentColor; rotate: -9deg; animation: stampin .35s cubic-bezier(.2, 1.6, .4, 1) both; pointer-events: none; }
+.entry.lie .stamp { color: var(--lamp); background: rgba(245, 242, 234, .85); }
+.entry.true .stamp { color: var(--ink); background: rgba(245, 242, 234, .85); }
+@keyframes stampin { from { scale: 2.2; opacity: 0; } to { scale: 1; opacity: 1; } }
+
+.exhibits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.exhibit { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: center; text-align: left; padding: 12px 12px 12px 28px; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px), 0 14px); transition: transform .15s; }
+.exhibit .hole { position: absolute; left: 4px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--night); color: var(--paper); font: 900 11px/18px var(--f-cut); text-align: center; }
+.exhibit svg { width: 56px; height: 56px; }
+.exhibit b { display: block; font: 900 21px/1 var(--f-cut); text-transform: uppercase; }
+.exhibit small { display: block; margin-top: 4px; font: 600 12.5px/1.25 var(--f-read); }
+.exhibit:hover { transform: translateY(-2px) rotate(-.8deg); }
+.exhibit[aria-pressed="true"] { background: var(--ink); color: var(--paper); transform: translateY(-3px) rotate(-1deg); }
+.exhibit[aria-pressed="true"] .hole { background: var(--lamp); color: var(--ink); }
+.exhibit:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.exhibits.armed .exhibit { box-shadow: 0 0 0 3px var(--lamp), var(--shadow); animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(-3px); } }
+.entry.clash::before { content: "Clash"; position: absolute; top: -9px; right: 6px; padding: 2px 6px 1px; background: var(--lamp); color: var(--ink); font: 900 12px/1 var(--f-cut); text-transform: uppercase; letter-spacing: .05em; }
+.notes { background: var(--paper); color: var(--ink); padding: 16px 16px 18px; box-shadow: var(--shadow);
+  background-image: repeating-linear-gradient(180deg, transparent 0 27px, rgba(111,143,176,.35) 27px 28px); background-position: 0 50px; }
+.notes h2 { font: 900 26px/1 var(--f-cut); text-transform: uppercase; margin: 0 0 12px; }
+.notes ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.notes li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; font: 700 14px/1.35 var(--f-type); }
+.notes li b { font: 900 13px/1.3 var(--f-cut); text-transform: uppercase; padding: 2px 6px 0; rotate: -3deg; }
+.notes li b.proven { background: var(--lamp); }
+.notes li b.caught { background: var(--ink); color: var(--paper); }
+.notes .empty { margin: 0; font: 400 14px/28px var(--f-type); }
+
+.tray { position: sticky; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); z-index: 15; margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 10px; align-items: stretch; background: var(--ink); color: var(--paper); padding: 10px; box-shadow: 0 16px 40px -10px rgba(0,0,0,.8), 0 0 0 2px var(--night-2); }
+.tray .slotbox { min-width: 0; padding: 8px 10px; border: 2px dashed rgba(169,200,214,.45); font-size: 13.5px; display: grid; align-content: center; }
+.tray .slotbox.full { border: 2px solid var(--lamp); }
+.tray .slotbox .label { color: var(--field); margin-bottom: 3px; }
+.tray .slotbox span:last-child { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.tray .acts { display: flex; gap: 8px; align-items: stretch; }
+.tray .btn { font-size: 22px; }
+.tray.out { grid-template-columns: 1fr; }
+.tray.out p { margin: 0; padding: 6px; }
+
+.string { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 12; overflow: visible; }
+.string path { fill: none; stroke: var(--lamp); stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 3px 2px rgba(0,0,0,.45)); stroke-dasharray: 1600; animation: drawstring .6s ease-out both; }
+.string circle { fill: var(--lamp); stroke: var(--ink); stroke-width: 2.5; }
+@keyframes drawstring { from { stroke-dashoffset: 1600; } to { stroke-dashoffset: 0; } }
+
+/* ── Interrogation ── */
+.talk { position: fixed; inset: 0; z-index: 45; overflow-y: auto; background: var(--s, var(--field)); color: var(--ink);
+  padding: calc(env(safe-area-inset-top, 0px) + 22px) max(20px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 22px) max(20px, env(safe-area-inset-left, 0px)); }
+.talk-in { min-height: 100%; max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 4vw; align-items: center; }
+.talk .disc { width: min(60vh, 100%, 460px); background: var(--paper); margin: 0 auto; }
+.talk-body { display: grid; gap: 18px; justify-items: start; }
+.talk-body > .label { opacity: .8; }
+.qcard { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; background: var(--ink); color: var(--paper); padding: 14px 18px; box-shadow: var(--shadow); rotate: -2deg; animation: deal .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+.qcard svg { grid-row: span 2; width: 40px; height: 40px; color: var(--lamp); }
+.qcard b { font: 900 26px/1 var(--f-cut); text-transform: uppercase; letter-spacing: .03em; }
+.qcard span { font-size: 15px; }
+@keyframes deal { from { transform: translate(60vw, -10vh) rotate(25deg); } to { transform: none; } }
+.said { margin: 0; font: 900 clamp(30px, 4.4vw, 52px)/1.02 var(--f-cut); text-transform: uppercase; }
+.said .w { display: inline-block; animation: lay .4s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.55s + var(--i) * .06s); --fx: 0px; --fy: 14px; --fr: 0deg; }
+.tell svg { width: 26px; height: 26px; flex: none; }
+.tell b { display: block; font: 700 11px/1.2 var(--f-read); letter-spacing: .14em; text-transform: uppercase; }
+.tell { display: flex; gap: 12px; align-items: center; max-width: 46ch; margin: 0; font: 700 16px/1.35 var(--f-type); background: var(--paper); padding: 10px 14px; rotate: 1deg; animation: lay .5s both; animation-delay: calc(.8s + var(--n) * .06s); }
+.talk .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.talk .more { display: inline-flex; gap: 8px; align-items: center; font: 900 18px/1 var(--f-cut); text-transform: uppercase; padding: 11px 14px 9px; background: rgba(245,242,234,.45); box-shadow: inset 0 0 0 2px var(--ink); }
+.talk .more svg { width: 18px; height: 18px; }
+.talk .more:hover { background: var(--paper); }
+
+/* ── Overlays ── */
+.scrim { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow-y: auto; background: rgba(10,16,22,.78);
+  padding: calc(env(safe-area-inset-top, 0px) + 20px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 20px) max(16px, env(safe-area-inset-left, 0px)); }
+.verdict { position: relative; width: min(660px, 100%); padding: 30px 28px 26px; box-shadow: var(--shadow); display: grid; gap: 14px; justify-items: start; }
+.verdict.proven { background: var(--lamp); color: var(--ink); animation: slam .5s cubic-bezier(.2, 1.5, .4, 1) both; }
+.verdict.caught { background: var(--ink); color: var(--paper); animation: slam .5s cubic-bezier(.2, 1.5, .4, 1) both; }
+.verdict.miss { background: var(--paper); color: var(--ink); animation: shudder .45s ease both; }
+.verdict .big { font: 900 clamp(60px, 13vw, 124px)/.85 var(--f-cut); text-transform: uppercase; margin: 0; rotate: -3deg; padding: 6px 12px 2px; border: 6px solid currentColor; }
+.verdict h3 { margin: 0; font: 800 21px/1.25 var(--f-read); text-wrap: balance; }
+.verdict p { margin: 0; font-size: 16px; max-width: 48ch; }
+.verdict .says { display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: center; width: 100%; background: var(--ink); color: var(--paper); padding: 12px; }
+.verdict .says .disc { width: 76px; background: var(--s-felix); }
+.verdict blockquote { margin: 0; font: 700 17px/1.35 var(--f-type); }
+.verdict cite { display: block; margin-top: 8px; font: 700 11px/1 var(--f-read); letter-spacing: .12em; text-transform: uppercase; font-style: normal; color: var(--lamp); }
+.verdict.caught .btn, .verdict.proven .btn { background: var(--paper); color: var(--ink); }
+@keyframes slam { from { transform: scale(1.5) rotate(-5deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes shudder { 0%,100% { transform: none; } 25% { transform: translateX(-12px); } 60% { transform: translateX(8px); } }
+
+.panel { width: min(880px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; padding: 16px 18px; background: var(--ink); color: var(--paper); position: sticky; top: 0; z-index: 2; }
+.panel-head h2 { font: 900 30px/1 var(--f-cut); text-transform: uppercase; margin: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab { font: 700 12px/1 var(--f-read); font-stretch: 80%; letter-spacing: .12em; text-transform: uppercase; padding: 9px 11px; box-shadow: inset 0 0 0 2px var(--paper); }
+.tab[aria-selected="true"] { background: var(--paper); color: var(--ink); }
+.panel-body { padding: 20px 18px 24px; }
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.person { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: start; padding-bottom: 16px; border-bottom: 2px solid var(--ink); }
+.person .disc { width: 84px; }
+.person h3 { margin: 0; font: 900 24px/1 var(--f-cut); text-transform: uppercase; }
+.person p { margin: 4px 0 0; font-size: 14px; }
+.person ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font: 400 13.5px/1.35 var(--f-type); }
+.person ul li b { font: 700 11px/1.2 var(--f-read); letter-spacing: .1em; text-transform: uppercase; display: block; }
+.ev-list { display: grid; gap: 12px; }
+.ev-item { display: grid; grid-template-columns: 60px 1fr; gap: 14px; align-items: center; padding: 10px; background: var(--field); }
+.ev-item svg { width: 60px; height: 60px; }
+.ev-item h3 { margin: 0; font: 900 22px/1 var(--f-cut); text-transform: uppercase; }
+.ev-item p { margin: 4px 0 0; font-size: 14.5px; }
+.facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.facts li { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding-bottom: 10px; border-bottom: 1.5px solid rgba(18,20,22,.2); font-size: 15px; }
+.facts li b { font: 900 18px/1.1 var(--f-cut); text-transform: uppercase; }
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0 6px; }
+.choice { display: flex; gap: 12px; align-items: center; text-align: left; padding: 10px; background: var(--field); box-shadow: inset 0 0 0 2px var(--ink); }
+.choice:hover { background: var(--ink); color: var(--paper); }
+.choice .disc { width: 64px; flex: none; }
+.choice b { font: 900 21px/1 var(--f-cut); text-transform: uppercase; }
+.choice.text { display: block; font: 900 22px/1.05 var(--f-cut); text-transform: uppercase; padding: 16px; }
+.warn { margin: 0; font-weight: 700; }
+.score { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+.score div { background: var(--field); padding: 12px; }
+.score strong { display: block; font: 900 34px/1 var(--f-cut); margin-top: 4px; font-variant-numeric: tabular-nums; text-transform: uppercase; }
+.share { white-space: pre-wrap; font: 600 15px/1.6 var(--f-read); background: var(--ink); color: var(--paper); padding: 14px 16px; margin: 12px 0; user-select: all; }
+.reveal { font-size: 16px; max-width: 62ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 110px); transform: translateX(-50%); z-index: 70; background: var(--paper); color: var(--ink); padding: 10px 16px; font-weight: 700; box-shadow: var(--shadow); }
+.foot { margin-top: 28px; padding-top: 14px; border-top: 2px solid var(--night-2); font-size: 13.5px; color: var(--field); max-width: 90ch; }
+.shake { animation: shake .4s linear; }
+@keyframes shake { 20% { transform: translate(-6px, 3px); } 40% { transform: translate(5px, -3px); } 60% { transform: translate(-3px, 2px); } 80% { transform: translate(2px, -1px); } }
+
+@media (max-width: 1020px) {
+  .play { grid-template-columns: minmax(0, 1fr); }
+  .exhibits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .exhibit:last-child:nth-child(odd) { grid-column: auto; }
+}
+@media (max-width: 760px) {
+  .row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .row-id { grid-column: 1 / -1; padding: 8px; }
+  .row-id .disc, .killer .row-id .mark { width: 58px; height: 58px; }
+  .killer .row-id .mark { font-size: 34px; }
+  .tile { min-height: 84px; padding: 8px 8px 10px; }
+  .entry { padding: 8px 8px 10px; }
+  .entry .txt { font-size: 13.5px; }
+  .killer .tile .val { font-size: 19px; }
+  .stamp { font-size: 14px; right: 3px; bottom: 3px; }
+  .exhibits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exhibit:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .exhibit { grid-template-columns: 44px 1fr; padding-left: 20px; }
+  .exhibit svg { width: 44px; height: 44px; }
+  .tray { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tray .acts { grid-column: 1 / -1; }
+  .tray .acts .btn.lamp { flex: 1; justify-content: center; }
+  .brand span, .meter .label { display: none; }
+  .bar .btn { font-size: 16px; padding: 10px 12px 8px; }
+  .s-how > div, .s-person > div, .verbs, .people, .choices, .score, .talk-in { grid-template-columns: minmax(0, 1fr); }
+  .s-person.flip .disc-wrap { order: 0; }
+  .s-person .disc { width: min(36vh, 72vw); }
+  .s-how > div { gap: 22px; }
+  .s-how figure, .s-how figure:nth-child(2), .s-how figure:nth-child(3) { margin-top: 0; grid-template-columns: 96px 1fr; align-items: center; }
+  .s-how svg { width: 96px; }
+  .ev-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ev-row figure { display: grid; grid-template-columns: 52px 1fr; gap: 2px 12px; align-items: center; padding: 10px 12px; }
+  .ev-row figure svg { grid-row: span 2; width: 52px; height: 52px; }
+  .ev-row strong { margin-top: 0; font-size: 21px; }
+  .ev-row span { margin-top: 0; font-size: 13.5px; }
+  .talk .disc { width: min(34vh, 64vw); }
+  .talk-in { gap: 18px; align-content: start; }
+  .facts li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  .snow { display: none; }
+}
+</style>
+
+<div id="stage" class="stage" hidden></div>
+
+<div class="wrap" id="app" hidden>
+  <header class="bar">
+    <div class="brand"><b>Whodunit</b><span>No. 0412 · Greyhallow House</span></div>
+    <div class="meter"><span class="label">Strikes</span><div class="strikes" id="strikes"></div></div>
+    <button class="btn ghost" type="button" data-act="file" id="fileBtn"></button>
+    <button class="btn" type="button" data-act="accuse" id="accuseBtn"></button>
+  </header>
+  <main class="play" id="play">
+    <div class="col">
+      <div class="sec-h"><h2>The line-up</h2><p id="progress"></p></div>
+      <div class="row killer" id="killerRow"></div>
+      <div id="lineup" class="col" style="gap:12px"></div>
+    </div>
+    <aside class="col">
+      <div class="sec-h"><h2>Exhibits</h2><p>A to E</p></div>
+      <div class="exhibits" id="exhibits"></div>
+      <p id="evDetail" style="margin:0;font-size:14px;color:var(--field);min-height:42px"></p>
+      <section class="notes" id="notes"></section>
+    </aside>
+  </main>
+  <div class="tray" id="tray"></div>
+  <p class="foot">Prototype: one hand-written case. In the real game every case is generated overnight and checked by the validator before anyone plays it. Card types, suspect count and scoring are still open decisions, to be settled from playtest data.</p>
+  <svg class="string" id="string" aria-hidden="true"></svg>
+</div>
+<div id="layer"></div>
+
+<script>
+/* ── The case's world. The generator picks these per case from a curated library. ── */
+const THEME = { field: "#a9c8d6", "field-2": "#8fb5c8", "field-ink": "#263a45", night: "#142430", "night-2": "#1d3343",
+  "s-margot": "#86a68b", "s-rupert": "#c99c3f", "s-ines": "#ddd0b6", "s-felix": "#6f8fb0", weather: "snow", setting: "manor" };
+for (const [k, v] of Object.entries(THEME)) if (v.startsWith("#")) document.documentElement.style.setProperty(`--${k}`, v);
+
+/* ── Art: cut-paper shapes ── */
+const HEAD = '<ellipse cx="60" cy="54" rx="23" ry="27" fill="var(--ink)"/><rect x="51" y="74" width="18" height="22" fill="var(--ink)"/><path d="M6 140 C6 106 32 92 60 92 C88 92 114 106 114 140Z" fill="var(--ink)"/>';
+const ART = {
+  margot: HEAD + '<path d="M35 54 C31 26 48 17 61 17 C77 17 88 29 85 52 C80 38 71 31 60 31 C48 31 40 40 35 54Z" fill="var(--ink)"/><circle cx="84" cy="27" r="13" fill="var(--ink)"/>'
+    + '<g fill="var(--paper)"><ellipse cx="84" cy="19" rx="5" ry="8" transform="rotate(-20 84 19)"/><ellipse cx="93" cy="27" rx="5" ry="8" transform="rotate(70 93 27)"/><ellipse cx="80" cy="31" rx="4" ry="7" transform="rotate(130 80 31)"/></g><circle cx="86" cy="26" r="3" fill="var(--lamp)"/>'
+    + '<g fill="var(--paper)"><circle cx="42" cy="100" r="3.4"/><circle cx="50" cy="104" r="3.4"/><circle cx="60" cy="106" r="3.4"/><circle cx="70" cy="104" r="3.4"/><circle cx="78" cy="100" r="3.4"/></g>',
+  rupert: HEAD + '<path d="M34 50 L35 31 L44 35 L46 22 L56 29 L62 17 L68 28 L77 21 L80 34 L87 32 L86 50 C80 39 70 35 60 35 C50 35 40 39 34 50Z" fill="var(--ink)"/>'
+    + '<path d="M48 94 L72 94 L66 112 L60 106 L54 112Z" fill="var(--paper)"/><g fill="var(--ink)"><circle cx="57" cy="100" r="1.8"/><circle cx="63" cy="100" r="1.8"/></g>'
+    + '<path d="M86 104 L104 104 L100 118 C99 122 91 122 90 118Z" fill="var(--paper)"/><path d="M87.5 110 L102.5 110 L100 118 C99 121 91 121 90 118Z" fill="var(--ink)" opacity=".55"/><rect x="94" y="121" width="2.5" height="11" fill="var(--paper)"/><rect x="89" y="131" width="13" height="3" fill="var(--paper)"/>',
+  ines: HEAD + '<path d="M32 72 C29 30 44 20 60 20 C76 20 91 30 88 72 L80 72 C80 47 72 37 60 37 C48 37 40 47 40 72Z" fill="var(--ink)"/>'
+    + '<g fill="none" stroke="var(--paper)" stroke-width="2.8"><circle cx="50" cy="55" r="7.5"/><circle cx="70" cy="55" r="7.5"/><path d="M57.5 55 L62.5 55"/></g>'
+    + '<rect x="80" y="20" width="5" height="34" transform="rotate(28 82 37)" fill="var(--paper)"/><path d="M90 52 L94 59 L88 57Z" transform="rotate(28 82 37)" fill="var(--paper)"/>'
+    + '<path d="M44 94 L60 106 L76 94 L72 104 L60 112 L48 104Z" fill="var(--paper)"/>',
+  felix: HEAD + '<path d="M36 47 C36 26 50 20 62 20 C77 20 86 28 84 45 L71 33 C61 37 47 37 36 47Z" fill="var(--ink)"/>'
+    + '<path d="M46 68 C53 62 58 64 60 66 C62 64 67 62 74 68 C67 73 53 73 46 68Z" fill="var(--paper)"/>'
+    + '<g fill="none" stroke="var(--paper)" stroke-width="2.4"><circle cx="50" cy="54" r="6.5"/><circle cx="70" cy="54" r="6.5"/><path d="M56.5 54 L63.5 54"/></g>'
+    + '<path d="M50 96 L60 102 L70 96 L70 108 L60 102 L50 108Z" fill="var(--paper)"/>'
+    + '<path d="M42 98 C38 112 40 124 48 128 M78 98 C84 112 82 122 74 128 C70 131 62 131 58 126" fill="none" stroke="var(--paper)" stroke-width="3"/><circle cx="56" cy="124" r="5" fill="var(--paper)"/>'
+};
+const ORDER = ["margot", "rupert", "ines", "felix"];
+const CRACKS = '<path d="M52 -2 L46 16 L56 24 L44 40 L50 48"/><path d="M102 34 L82 40 L86 52 L68 58 L72 66"/><path d="M-2 72 L18 66 L16 80 L36 82 L40 92"/>';
+const disc = (id, cracks = 0) => `<span class="disc" style="background:var(--s-${id})"><svg viewBox="0 0 120 140" aria-hidden="true">${ART[id]}</svg><svg class="cracks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${CRACKS.replace(/<path/g, (m) => (cracks-- > 0 ? '<path class="on"' : m))}</svg></span>`;
+
+const ICON = {
+  clock: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 58 L18 50 L46 50 L50 58Z" fill="var(--ink)"/><circle cx="32" cy="28" r="22" fill="var(--ink)"/><circle cx="32" cy="28" r="17" fill="var(--paper)"/><g fill="var(--ink)"><rect x="31" y="13" width="2" height="4"/><rect x="31" y="39" width="2" height="4"/><rect x="17" y="27" width="4" height="2"/><rect x="43" y="27" width="4" height="2"/></g><path d="M32 28 L23 19" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="square"/><path d="M32 28 L30 42" stroke="var(--lamp)" stroke-width="2.6"/><circle cx="32" cy="28" r="2.6" fill="var(--ink)"/></svg>',
+  wound: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 60 C20 50 20 44 24 40 C14 38 12 26 18 16 C24 6 42 4 50 14 C56 22 54 32 50 38 L52 48 L44 50 L44 60Z" fill="var(--ink)"/><path d="M47 16 L57 11 L52 20 L61 21 L50 26Z" fill="var(--lamp)"/></svg>',
+  lamp: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 60 L46 60 L42 52 L22 52Z" fill="var(--ink)"/><path d="M28 52 L28 44 L36 44 L36 52Z" fill="var(--ink)"/><path d="M20 44 C14 34 18 22 32 22 C46 22 50 34 44 44Z" fill="var(--ink)"/><path d="M27 22 L27 8 L37 8 L37 22Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><path d="M24 32 L40 32" stroke="var(--paper)" stroke-width="2.5"/><path d="M31 6 L33 6" stroke="var(--ink)" stroke-width="3"/></svg>',
+  slate: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="44" fill="var(--ink)"/><rect x="11" y="15" width="42" height="34" fill="#33403f"/><path d="M15 25 L33 25 M15 33 L41 33 M15 41 L27 41" stroke="var(--paper)" stroke-width="2.5"/><path d="M40 43 L48 41" stroke="var(--lamp)" stroke-width="3"/></svg>',
+  will: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 6 L44 6 L54 16 L54 60 L12 60Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><path d="M44 6 L44 16 L54 16" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M19 18 L38 18 M19 26 L46 26 M19 34 L46 34" stroke="var(--ink)" stroke-width="2.5"/><path d="M19 49 C23 41 26 54 30 46 C33 41 35 52 40 46" fill="none" stroke="var(--ink)" stroke-width="2.6"/><path d="M28 47 L50 50" stroke="var(--lamp)" stroke-width="4"/></svg>',
+  bookend: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 56 L12 10 L26 10 L26 42 L54 42 L54 56Z" fill="var(--ink)"/><path d="M15 14 L23 14 L23 20 L15 20Z" fill="var(--lamp)"/><path d="M30 38 L30 22 L36 22 L36 38 M40 38 L40 26 L46 26 L46 38" fill="var(--ink)"/></svg>'
+};
+/* UI icons draw in currentColor so they sit on any field */
+const UI = {
+  pin: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 60 C20 42 13 34 13 24 C13 13 21 5 32 5 C43 5 51 13 51 24 C51 34 44 42 32 60Z" fill="currentColor"/><circle cx="32" cy="24" r="8" fill="var(--night)"/></svg>',
+  pair: '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><circle cx="22" cy="20" r="10"/><path d="M4 58 C4 42 12 34 22 34 C32 34 40 42 40 58Z"/><circle cx="44" cy="22" r="9" opacity=".6"/><path d="M30 58 C30 44 36 37 44 37 C52 37 60 44 60 58Z" opacity=".6"/></g></svg>',
+  hand: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 60 L19 32 C19 27 25 27 25 32 L25 40 L25 13 C25 8 31 8 31 13 L31 36 L31 9 C31 4 37 4 37 9 L37 36 L37 13 C37 8 43 8 43 13 L43 42 L48 34 C51 29 57 32 54 37 L46 60Z" fill="currentColor"/></svg>',
+  eye: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16 C8 6 24 6 30 16 C24 26 8 26 2 16Z" fill="currentColor"/><circle cx="16" cy="16" r="6" fill="var(--paper)"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg>',
+  x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6 L6 3 L12 9 L18 3 L21 6 L15 12 L21 18 L18 21 L12 15 L6 21 L3 18 L9 12Z" fill="currentColor"/></svg>',
+  folder: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5 L9 5 L11 8 L22 8 L22 20 L2 20Z" fill="currentColor"/></svg>',
+  gavel: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2 L17 10 L14 13 L6 5Z M4 7 L7 10 M12 15 L15 18" stroke="currentColor" stroke-width="2.5" fill="currentColor"/><path d="M11 11 L20 20" stroke="currentColor" stroke-width="3"/><rect x="2" y="20" width="12" height="3" fill="currentColor"/></svg>'
+};
+const HOUSE = '<svg class="house in-up" style="--d:.3" viewBox="0 0 600 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M0 230 L0 142 L40 142 L40 102 L90 60 L140 102 L140 122 L170 122 L170 72 L184 72 L184 40 L200 40 L200 72 L262 72 L300 30 L338 72 L400 72 L400 50 L414 50 L414 72 L460 72 L460 102 L510 60 L560 102 L560 142 L600 142 L600 230Z" fill="var(--ink)"/><g fill="var(--paper)" opacity=".9"><rect x="70" y="110" width="16" height="22"/><rect x="104" y="110" width="16" height="22"/><rect x="214" y="96" width="16" height="22"/><rect x="368" y="96" width="16" height="22"/><rect x="486" y="110" width="16" height="22"/><rect x="520" y="110" width="16" height="22"/></g><rect x="288" y="92" width="24" height="34" fill="var(--lamp)"/><path d="M0 212 C90 202 190 218 300 206 C410 196 510 214 600 204 L600 230 L0 230Z" fill="var(--paper)"/></svg>';
+const ROOMS = [["ORCHID HOUSE", 0, 0, "var(--field-2)"], ["LIBRARY", 200, 0, "var(--lamp)"], ["STUDY", 400, 0, "var(--paper)"], ["DINING ROOM", 0, 150, "var(--paper)"], ["HALL", 200, 150, "var(--field-2)"], ["KITCHEN", 400, 150, "var(--paper)"]];
+const ROOM_ICON = {
+  "ORCHID HOUSE": '<path d="M0 30 L0 4" stroke="var(--ink)" stroke-width="3"/><ellipse cx="-9" cy="-2" rx="7" ry="12" transform="rotate(-32 -9 -2)" fill="var(--ink)"/><ellipse cx="9" cy="-2" rx="7" ry="12" transform="rotate(32 9 -2)" fill="var(--ink)"/><ellipse cx="0" cy="-13" rx="6" ry="11" fill="var(--ink)"/><circle cx="0" cy="-3" r="4" fill="var(--paper)"/><path d="M0 22 C-10 16 -14 20 -16 26 M0 18 C10 12 14 16 16 22" fill="none" stroke="var(--ink)" stroke-width="3"/>',
+  "LIBRARY": '<g fill="var(--ink)"><rect x="-26" y="-20" width="10" height="44"/><rect x="-14" y="-28" width="12" height="52"/><rect x="0" y="-16" width="9" height="40"/><rect x="12" y="-22" width="10" height="46" transform="rotate(14 17 24)"/></g><circle cx="44" cy="-6" r="6" fill="none" stroke="var(--paper)" stroke-width="3"/><path d="M50 -4 L70 -2 L66 10 L50 6 M52 6 L44 22 M60 8 L66 24" fill="none" stroke="var(--paper)" stroke-width="3"/>',
+  "STUDY": '<g fill="var(--ink)"><path d="M-18 26 L18 26 L13 19 L-13 19Z"/><rect x="-3" y="-4" width="6" height="24"/><path d="M-20 -4 L20 -4 L11 -28 L-11 -28Z"/></g>',
+  "DINING ROOM": '<circle cx="-12" cy="8" r="18" fill="var(--ink)"/><circle cx="-12" cy="8" r="11" fill="var(--paper)"/><path d="M14 -20 L30 -20 L28 -6 C27 0 17 0 16 -6Z" fill="var(--ink)"/><rect x="21" y="-2" width="3" height="22" fill="var(--ink)"/><rect x="15" y="20" width="15" height="4" fill="var(--ink)"/>',
+  "HALL": '<g fill="var(--ink)"><path d="M-14 26 L14 26 L8 18 L-8 18Z"/><rect x="-3" y="-14" width="6" height="34"/><path d="M-10 -26 L10 -26 L6 -14 L-6 -14Z"/><rect x="14" y="-28" width="8" height="16" rx="3"/></g><path d="M18 -12 C28 -6 24 6 16 8" fill="none" stroke="var(--ink)" stroke-width="3"/>',
+  "KITCHEN": '<g fill="var(--ink)"><path d="M-20 22 C-24 -4 -12 -16 0 -16 C12 -16 24 -4 20 22Z"/><rect x="-6" y="-24" width="12" height="8"/><path d="M20 4 L34 -8 L32 0 L22 12Z"/></g><path d="M-20 0 C-34 0 -34 18 -20 18" fill="none" stroke="var(--ink)" stroke-width="4"/>'
+};
+const plan = (anim) => `<svg class="plan" viewBox="0 0 600 300" role="img" aria-label="Ground floor plan of Greyhallow House">
+  ${ROOMS.map(([n, x, y, c], i) => `<g${anim ? ` class="in" style="--d:${0.15 * i};--fx:0px;--fy:-24px;--fr:${i % 2 ? 2 : -2}deg"` : ""}><rect x="${x + 4}" y="${y + 4}" width="192" height="142" fill="${c}" stroke="var(--ink)" stroke-width="4"/><text x="${x + 16}" y="${y + 36}" fill="var(--ink)" font-family="Londrina Solid, Arial Black, sans-serif" font-weight="900" font-size="22">${n}</text><g transform="translate(${x + (n === "LIBRARY" ? 76 : 100)} ${y + 96})">${ROOM_ICON[n]}</g></g>`).join("")}
+  <rect x="392" y="40" width="16" height="40" fill="var(--ink)"/>
+  <text x="414" y="66" font-family="Archivo, Arial, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">← passage</text>
+</svg>`;
+const VICTIM = '<svg class="body" viewBox="0 0 600 250" aria-hidden="true"><rect class="in" style="fill:var(--night-2);--fx:0px;--fy:24px;--fr:0deg" x="10" y="10" width="580" height="230"/><rect style="fill:none;stroke:var(--field-ink)" stroke-width="3" x="26" y="26" width="548" height="198"/><circle class="chalk" cx="150" cy="128" r="24"/><path class="chalk" d="M174 116 L210 100 L236 58 L254 64 L238 106 L330 104 L420 70 L432 84 L352 120 L470 130 L474 148 L352 146 L420 196 L406 208 L330 154 L238 154 L262 198 L246 208 L210 160 L174 142Z"/><path class="in" style="--d:1.5;--fx:0px;--fy:-20px" d="M104 92 L118 78 L114 96 L132 92 L118 106Z" fill="var(--lamp)"/><g class="in" style="--d:1.8;--fx:-30px;--fr:-30deg"><path d="M66 206 L66 168 L78 168 L78 194 L104 194 L104 206Z" fill="var(--paper)"/></g><g class="in" style="--d:2.1;--fx:30px;--fr:40deg"><circle cx="520" cy="182" r="22" fill="var(--paper)"/><path d="M520 182 L512 172 M520 182 L519 196" stroke="var(--ink)" stroke-width="3"/></g><g class="in" style="--d:2.4;--fy:-30px;--fx:0px"><path d="M84 160 L96 140 L108 160Z" fill="var(--lamp)"/><text x="92" y="157" font-size="12" font-weight="900" fill="var(--ink)" font-family="Archivo,Arial">1</text><path d="M490 150 L502 130 L514 150Z" fill="var(--lamp)"/><text x="498" y="147" font-size="12" font-weight="900" fill="var(--ink)" font-family="Archivo,Arial">2</text></g></svg>';
+const SNOW = `<div class="snow" aria-hidden="true">${Array.from({ length: 44 }, (_, i) => `<i style="left:${(i * 37) % 100}%;--d:${((i * 1.37) % 9).toFixed(2)};--t:${7 + ((i * 3) % 6)}s;--z:${2 + (i % 4)}px"></i>`).join("")}</div>`;
+
+/* ── The case ── */
+const SUS = {
+  margot: { name: "Margot Vane", short: "Margot", role: "His wife", line: "Married to Edmund for twenty-two years. Grows orchids in the glasshouse off the library.", why: "On Tuesday she wrote to a solicitor about leaving him." },
+  rupert: { name: "Rupert Kell", short: "Rupert", role: "His nephew", line: "Charming, broke, and fond of the good port.", why: "Edmund cut him out of the will last month." },
+  ines:   { name: "Ines Calloway", short: "Ines", role: "His secretary", line: "Kept Edmund's books and his diary. She found the body.", why: "She knew every secret in his papers." },
+  felix:  { name: "Dr Felix Archer", short: "Dr Archer", role: "The family doctor", line: "Edmund's physician for ten years.", why: "Last week he witnessed Edmund's new will." }
+};
+/* The case's question cards: two standard cards and one detail card the case defines. */
+const CARDS = [
+  { id: "where", name: "Whereabouts", ask: "Where were you at 10:31?", icon: "pin", killer: "Library" },
+  { id: "alibi", name: "Alibi", ask: "Who can vouch for you?", icon: "pair", killer: "Alone with him" },
+  { id: "hand", name: "Hand", ask: "Which hand do you write with?", icon: "hand", killer: "Left" }
+];
+const EV = {
+  CLOCK: { icon: "clock", no: "A", name: "Clock", title: "The carriage clock", short: "Stopped at 10:31", t: "Knocked off the library desk as Edmund fell. It stopped at 10:31." },
+  WOUND: { icon: "wound", no: "B", name: "Wound", title: "The wound", short: "Struck left-handed", t: "One blow from behind with the bronze bookend. The police surgeon says it was struck left-handed." },
+  LAMP:  { icon: "lamp", no: "C", name: "Study lamp", title: "The study lamp", short: "Never lit tonight", t: "The oil is full and the wick has never been lit tonight. The study grate is stone cold." },
+  SLATE: { icon: "slate", no: "D", name: "Kitchen slate", title: "The kitchen slate", short: "“Cocoa for four, 10:30”", t: "Chalked in Ines's hand: cocoa for four, 10:30." },
+  WILL:  { icon: "will", no: "E", name: "New will", title: "The new will", short: "Witness: F. Archer", t: "Witnessed F. Archer. The ink is dragged through the signature, the smear a left hand makes." }
+};
+const ANS = {
+  margot: {
+    where: { line: "In the orchid house. I check the stove at half past every hour, or the orchids die.", short: "Orchid house" },
+    alibi: { line: "Nobody. But through the glass I could see Rupert in the hall, on the telephone.", short: "Alone", also: "rupert.where@margot" },
+    hand:  { line: "My right. I've always been right-handed.", short: "Right" }
+  },
+  rupert: {
+    where: { line: "Dining room. Finishing the port. All evening, really.", short: "Dining room", tell: "He won't meet your eye, and he answered too fast." },
+    alibi: { line: "Nobody. The others had gone off somewhere.", short: "Alone" },
+    hand:  { line: "Right. Why, is that a clue?", short: "Right" }
+  },
+  ines: {
+    where: { line: "The kitchen, making the cocoa. I chalked it up on the slate.", short: "Kitchen" },
+    alibi: { line: "No one. And I haven't seen Dr Archer since dinner.", short: "Alone · not with Dr Archer" },
+    hand:  { line: "Right.", short: "Right" }
+  },
+  felix: {
+    where: { line: "In the study, going over Edmund's will by the desk lamp.", short: "Study" },
+    alibi: { line: "Miss Calloway. She was with me the whole time.", short: "Ines Calloway", also: "ines.where@felix" },
+    hand:  { line: "Right, like any decent surgeon.", short: "Right", tell: "He tucks his left hand into his pocket." }
+  }
+};
+const FOREIGN = {
+  "rupert.where@margot": { cell: "rupert.where", by: "margot", short: "In the hall, on the telephone" },
+  "ines.where@felix": { cell: "ines.where", by: "felix", short: "In the study with him" }
+};
+const RULES = {};
+const rule = (a, b, r) => { RULES[[a, b].sort().join("|")] = r; };
+rule("felix.where", "LAMP", { kind: "proven", id: "lamp" });
+rule("felix.alibi", "SLATE", { kind: "proven", id: "slate" });
+rule("ines.where@felix", "SLATE", { kind: "proven", id: "slate" });
+rule("felix.hand", "WILL", { kind: "proven", id: "will" });
+/* Clashes between two people's stories are spotted by the game, never by the player. */
+const CLASHES = [["felix.alibi", "ines.alibi", "k_ines"], ["ines.where", "ines.where@felix", "k_ines"], ["rupert.where", "rupert.where@margot", "k_rupert"]];
+const PROVEN = {
+  lamp: { lies: ["felix.where"], head: "Nobody worked in the study tonight.", sub: "The lamp was never lit and the grate is cold. Dr Archer was not where he says he was.", say: "I must have used the hall light. It hardly matters." },
+  slate: { lies: ["felix.alibi", "ines.where@felix"], truths: ["ines.where"], head: "Ines was in the kitchen at 10:30.", sub: "Her own chalk puts her there. Dr Archer's alibi is invented.", say: "Miss Calloway is confused. She's had a terrible shock." },
+  will: { lies: ["felix.hand"], head: "Dr Archer writes with his left hand.", sub: "The ink is dragged through his signature the way only a left hand drags it.", say: "A habit from boyhood. They beat it out of me at school. Mostly." }
+};
+const BREAK = "Edmund saw that the signature on the will wasn't his. He called me into the library at half past ten and said he'd ring the police in the morning. The bookend was just there. I went out through the study passage and shut the door behind me.";
+const CAUGHT = {
+  k_ines: { head: "Dr Archer says Ines was with him. Ines says she was alone. One of them is lying: find the exhibit that settles it." },
+  k_rupert: { head: "Margot saw Rupert in the hall. Rupert says the dining room. Someone is lying, but is it about the murder?" }
+};
+const MARKS = 3, TOTAL = ORDER.length * CARDS.length;
+const RECON = [
+  { q: "Where was Edmund killed?", opts: ["The study", "The library", "The orchid house"], a: 1 },
+  { q: "When?", opts: ["10:15", "10:31", "10:50"], a: 1 },
+  { q: "With what?", opts: ["The fire poker", "The bronze bookend", "Laudanum in his brandy"], a: 1 }
+];
+
+/* ── The opening, scene by scene ── */
+const SCENES = [
+  { bg: "ink", snow: true, html: () => `<div class="scene s-cold"><div><p class="cut in" style="--d:.2">Somerset.</p><p class="cut in" style="--d:.9">8 November.</p><p class="cut in" style="--d:1.6">10:50 pm.</p><small class="in" style="--d:2.4;--fx:0px">It has been snowing since six.</small></div></div>` },
+  { bg: "field", snow: true, html: () => `<div class="scene s-title"><div><h1 class="cut"><span class="in-cut" style="--d:.1">The death</span><span class="in-cut" style="--d:.45">of Edmund</span><span class="in-cut" style="--d:.8">Vane</span></h1><p class="label no in" style="--d:1.2;--fx:0px">Case No. 0412 · Greyhallow House</p></div>${HOUSE}</div>` },
+  { bg: "paper", html: () => `<div class="scene s-plan">${plan(true)}<p class="cap in" style="--d:1.2;--fx:0px">Six rooms on the ground floor. The library sits between the orchid house and the study, and a passage joins the study to it.</p></div>` },
+  { bg: "ink", html: () => `<div class="scene s-victim"><div>${VICTIM}<h2 class="cut in-cut" style="--d:.6">Edmund Vane, 61</h2><p class="in" style="--d:1.1;--fx:0px">Art dealer. Found on the library floor at 10:50 pm by his secretary.</p></div></div>` },
+  { bg: "field", html: () => `<div class="scene s-how"><div>
+      <figure class="in" style="--d:.1">${ICON.bookend}<figcaption><strong>A bronze bookend</strong><span>One blow, from behind.</span></figcaption></figure>
+      <figure class="in" style="--d:.7">${ICON.clock}<figcaption><strong>Stopped at 10:31</strong><span>The carriage clock fell with him.</span></figcaption></figure>
+      <figure class="in" style="--d:1.3">${ICON.wound}<figcaption><strong>Struck left-handed</strong><span>So says the police surgeon.</span></figcaption></figure></div></div>` },
+  { bg: "paper", snow: true, html: () => `<div class="scene s-snow"><div><h2 class="cut in-cut" style="--d:.1">No footprints <em>in the snow.</em></h2><p class="in" style="--d:.8;--fx:0px">Nobody came and nobody left. The cook and the maid were at the village dance until midnight.</p><p class="in" style="--d:1.4;--fx:0px"><b>Four people were in the house. One of them killed him.</b></p><svg class="trail" viewBox="0 0 600 140" aria-hidden="true"><path d="M0 60 C120 50 240 66 360 56 C460 48 540 58 600 54 L600 140 L0 140Z" style="fill:var(--field)"/><rect x="520" y="10" width="54" height="74" fill="var(--ink)"/><rect x="532" y="22" width="30" height="22" fill="var(--lamp)"/><g class="print" style="--i:0" transform="translate(40 98) rotate(-8)"><ellipse cx="0" cy="0" rx="11" ry="6" style="fill:var(--field-ink)"/><ellipse cx="-15" cy="0" rx="5" ry="5" style="fill:var(--field-ink)"/></g><g class="print" style="--i:1" transform="translate(92 78) rotate(-8)"><ellipse cx="0" cy="0" rx="11" ry="6" style="fill:var(--field-ink)"/><ellipse cx="-15" cy="0" rx="5" ry="5" style="fill:var(--field-ink)"/></g><g class="print" style="--i:2" transform="translate(144 98) rotate(-8)"><ellipse cx="0" cy="0" rx="11" ry="6" style="fill:var(--field-ink)"/><ellipse cx="-15" cy="0" rx="5" ry="5" style="fill:var(--field-ink)"/></g><g class="print" style="--i:3" transform="translate(196 78) rotate(-8)"><ellipse cx="0" cy="0" rx="11" ry="6" style="fill:var(--field-ink)"/><ellipse cx="-15" cy="0" rx="5" ry="5" style="fill:var(--field-ink)"/></g><g class="print" style="--i:4" transform="translate(248 98) rotate(-8)"><ellipse cx="0" cy="0" rx="11" ry="6" style="fill:var(--field-ink)"/><ellipse cx="-15" cy="0" rx="5" ry="5" style="fill:var(--field-ink)"/></g><g class="print" style="--i:5" transform="translate(300 78) rotate(-8)"><ellipse cx="0" cy="0" rx="11" ry="6" style="fill:var(--field-ink)"/><ellipse cx="-15" cy="0" rx="5" ry="5" style="fill:var(--field-ink)"/></g><g class="print" style="--i:6" transform="translate(352 98) rotate(-8)"><ellipse cx="0" cy="0" rx="11" ry="6" style="fill:var(--field-ink)"/><ellipse cx="-15" cy="0" rx="5" ry="5" style="fill:var(--field-ink)"/></g><g class="print" style="--i:7" transform="translate(404 78) rotate(-8)"><ellipse cx="0" cy="0" rx="11" ry="6" style="fill:var(--field-ink)"/><ellipse cx="-15" cy="0" rx="5" ry="5" style="fill:var(--field-ink)"/></g><g class="print" style="--i:8" transform="translate(456 98) rotate(-8)"><ellipse cx="0" cy="0" rx="11" ry="6" style="fill:var(--field-ink)"/><ellipse cx="-15" cy="0" rx="5" ry="5" style="fill:var(--field-ink)"/></g></svg></div></div>` },
+  ...ORDER.map((id, i) => ({ bg: i % 2 ? "field" : "night", html: () => `<div class="scene s-person${i % 2 ? " flip" : ""}"><div>
+      <div class="disc-wrap"><div class="in-up" style="--d:.05">${disc(id).replace('class="disc"', 'class="disc"><span class="chart"></span')}</div></div>
+      <div class="namecard in" style="--d:.5;--fx:${i % 2 ? "-50px" : "50px"}"><span class="label">${SUS[id].role}</span><h2 class="cut">${SUS[id].name}</h2><p>${SUS[id].line}</p><p class="why">${SUS[id].why}</p></div></div></div>` })),
+  { bg: "lamp", html: () => `<div class="scene s-ev"><div><h2 class="cut in-cut">What the house left behind</h2><div class="ev-row">${Object.values(EV).map((e, i) => `<figure class="in" style="--d:${0.25 + i * 0.22};--fy:-30px;--fx:0px">${ICON[e.icon]}<strong>${e.name}</strong><span>${e.t}</span></figure>`).join("")}</div></div></div>` },
+  { bg: "field", html: () => `<div class="scene s-job"><div><div class="profile-band in" style="--fx:0px;--fy:30px"><span class="label">What the evidence says</span><h2 class="cut">The killer</h2><ul><li>was in the <b>library</b> at 10:31</li><li>alone with him</li><li>and struck <b>left-handed</b></li></ul></div>
+      <div class="verbs"><div class="in" style="--d:.4"><strong>Ask</strong><p>Turn over a card to question a suspect. Questions are free. Ask all twelve if you like.</p></div><div class="in" style="--d:.6"><strong>Confront</strong><p>Open a statement, tap Confront, then pick the exhibit that proves it false. That cracks their composure. Clashes between stories are flagged for you.</p></div><div class="in" style="--d:.8"><strong>Accuse</strong><p>Break the killer, then name them. Only wrong confrontations cost you.</p></div></div></div></div>`, last: true }
+];
+
+/* ── State ── */
+const fresh = () => ({ v: 4, phase: "intro", scene: 0, fromPlay: false, asked: { margot: [], rupert: [], ines: [], felix: [] }, strikes: 0, pickS: null, pickE: null, fresh: null, found: [], cracks: { margot: 0, rupert: 0, ines: 0, felix: 0 }, lies: [], truths: [], clash: [], now: null, log: [], modal: null, tab: "night", pick: null, recon: [], outcome: null });
+let S = fresh();
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const card = (id) => CARDS.find((c) => c.id === id);
+const asked = (who, q) => S.asked[who].includes(q);
+const nAsked = () => ORDER.reduce((n, w) => n + S.asked[w].length, 0);
+const picked = (id) => id === S.pickS || id === S.pickE;
+const sel = () => [S.pickS, S.pickE].filter(Boolean);
+const unlocked = (fid) => { const by = fid.split("@")[1]; return Object.entries(ANS[by]).some(([q, a]) => a.also === fid && asked(by, q)); };
+const visible = (id) => (FOREIGN[id] ? unlocked(id) : asked(...id.split(".")));
+function autoClash() {
+  for (const [a, b, id] of CLASHES) {
+    if (!visible(a) || !visible(b) || S.clash.includes(a)) continue;
+    S.clash.push(a, b);
+    if (!S.found.some((f) => f.id === id)) { S.found.push({ id, kind: "caught", text: CAUGHT[id].head }); S.log.push("⚡"); S.fresh = id; }
+  }
+}
+const label = (id) => {
+  if (EV[id]) return `Exhibit ${EV[id].no}: ${EV[id].title}`;
+  if (FOREIGN[id]) { const f = FOREIGN[id]; return `${SUS[f.by].short} says ${SUS[f.cell.split(".")[0]].short} was ${f.short.toLowerCase()}`; }
+  const [who, q] = id.split("."); return `${SUS[who].short}, ${card(q).name.toLowerCase()}: ${ANS[who][q].short}`;
+};
+
+function renderStage() {
+  const st = $("#stage"), sc = SCENES[S.scene];
+  st.hidden = S.phase !== "intro";
+  if (st.hidden) return;
+  st.dataset.bg = sc.bg;
+  st.innerHTML = `${sc.snow ? SNOW : ""}${sc.html()}
+    <button class="skip chip-btn" type="button" data-act="skip">${S.fromPlay ? "Back to the case" : "Skip"}</button>
+    <div class="stage-ui"><div class="ticks" aria-label="Scene ${S.scene + 1} of ${SCENES.length}">${SCENES.map((_, i) => `<i class="${i <= S.scene ? "on" : ""}"></i>`).join("")}</div>
+    <div style="display:flex;gap:8px">${S.scene > 0 ? `<button class="chip-btn" type="button" data-act="prev">Back</button>` : ""}<button class="next" type="button" data-act="next">${sc.last ? "Open the case" : "Next"}</button></div></div>`;
+  st.querySelector(".next").focus({ preventScroll: true });
+}
+
+function entryHTML(id, text, cap, foreign) {
+  const cls = ["entry"];
+  if (foreign) cls.push("foreign");
+  const lie = S.lies.includes(id), tru = S.truths.includes(id);
+  if (lie) cls.push("lie"); else if (tru) cls.push("true");
+  if (S.clash.includes(id) && !lie) cls.push("clash");
+  if (S.now === id) cls.push("now");
+  return `<button class="${cls.join(" ")}" type="button" data-entry="${id}"${foreign ? "" : ` data-open="${id}"`} aria-pressed="${picked(id)}"><span class="lbl">${cap}</span><span class="txt">${esc(text)}</span>${lie ? `<span class="stamp">Liar</span>` : tru ? `<span class="stamp">True</span>` : ""}</button>`;
+}
+function tileHTML(who, c) {
+  const id = `${who}.${c.id}`, foreign = Object.keys(FOREIGN).filter((f) => FOREIGN[f].cell === id && unlocked(f));
+  let h = asked(who, c.id)
+    ? entryHTML(id, ANS[who][c.id].short, `${UI[c.icon]}${c.name}`)
+    : `<button class="tile ask" type="button" data-ask="${who}|${c.id}" aria-label="Ask ${SUS[who].name}: ${c.ask}">${UI[c.icon]}<b>Ask</b><span class="lbl">${c.name}</span></button>`;
+  for (const f of foreign) h += entryHTML(f, FOREIGN[f].short, `${SUS[FOREIGN[f].by].short} says`, true);
+  return `<div class="slot">${h}</div>`;
+}
+
+function renderPlay() {
+  $("#app").hidden = S.phase === "intro";
+  if (S.phase === "intro") return;
+  $("#strikes").innerHTML = [0, 1, 2].map((i) => UI.x.replace("<svg", `<svg class="${i < S.strikes ? "hit" : ""}"`)).join("");
+  $("#strikes").setAttribute("aria-label", `${S.strikes} of 3 strikes`);
+  $("#fileBtn").innerHTML = `${UI.folder}Case file`;
+  $("#accuseBtn").innerHTML = `${UI.gavel}Accuse`;
+  $("#accuseBtn").disabled = S.phase !== "play";
+  $("#progress").textContent = `${nAsked()} of ${TOTAL} cards turned`;
+  $("#killerRow").innerHTML = `<div class="row-id"><span class="mark">?</span><span><b>The killer</b><small>From the exhibits</small></span></div>${CARDS.map((c) => `<div class="tile"><span class="lbl">${UI[c.icon]}${c.name}</span><span class="val">${c.killer}</span></div>`).join("")}`;
+  $("#lineup").innerHTML = ORDER.map((who) => `<div class="row"><button class="row-id" type="button" data-person="${who}">${disc(who, S.cracks[who])}<span><b>${SUS[who].name}</b><small>${SUS[who].role}</small><span class="comp" aria-label="Composure ${MARKS - S.cracks[who]} of ${MARKS}">${Array.from({ length: MARKS }, (_, i) => `<i class="${i < S.cracks[who] ? "cracked" : ""}"></i>`).join("")}</span></span></button>${CARDS.map((c) => tileHTML(who, c)).join("")}</div>`).join("");
+  $("#exhibits").classList.toggle("armed", !!S.pickS && !S.pickE);
+  $("#exhibits").innerHTML = Object.entries(EV).map(([id, e]) => `<button class="exhibit" type="button" data-entry="${id}" aria-pressed="${picked(id)}"><span class="hole" aria-label="Exhibit ${e.no}">${e.no}</span>${ICON[e.icon]}<span><b>${e.name}</b><small>${e.short}</small></span></button>`).join("");
+  const evSel = S.pickE;
+  $("#evDetail").textContent = evSel ? `${EV[evSel].title}: ${EV[evSel].t}` : "";
+  const tray = $("#tray");
+  tray.className = `tray${S.strikes >= 3 ? " out" : ""}`;
+  tray.innerHTML = S.strikes >= 3
+    ? `<p>Three wrong confrontations. You can't confront anyone now. It's time to accuse.</p>`
+    : `<div class="slotbox${S.pickS ? " full" : ""}"><span class="label">1 · The statement</span><span>${S.pickS ? esc(label(S.pickS)) : "Open a statement, tap Confront this"}</span></div>
+       <div class="slotbox${S.pickE ? " full" : ""}"><span class="label">2 · The exhibit that proves it false</span><span>${S.pickE ? esc(label(S.pickE)) : "Then tap an exhibit"}</span></div>
+       <div class="acts">${S.pickS || S.pickE ? `<button class="btn ghost" type="button" data-act="clear">Clear</button>` : ""}<button class="btn lamp" type="button" data-act="object" ${S.pickS && S.pickE ? "" : "disabled"}>Confront</button></div>`;
+  renderNotes();
+  requestAnimationFrame(drawString);
+}
+
+function drawString() {
+  const svg = $("#string");
+  if (!svg || sel().length !== 2 || $("#app").hidden) { if (svg) svg.innerHTML = ""; return; }
+  const box = $("#app").getBoundingClientRect();
+  const pts = sel().map((id) => { const el = document.querySelector(`[data-entry="${CSS.escape(id)}"]`); if (!el) return null; const r = el.getBoundingClientRect(); return [r.left + r.width / 2 - box.left, r.top + 12 - box.top]; });
+  if (pts.some((p) => !p)) { svg.innerHTML = ""; return; }
+  const [[x1, y1], [x2, y2]] = pts, sag = Math.min(140, 40 + Math.hypot(x2 - x1, y2 - y1) * 0.18);
+  svg.innerHTML = `<path d="M${x1} ${y1} Q${(x1 + x2) / 2} ${Math.max(y1, y2) + sag} ${x2} ${y2}"/><circle cx="${x1}" cy="${y1}" r="6"/><circle cx="${x2}" cy="${y2}" r="6"/>`;
+}
+
+function renderNotes() {
+  $("#notes").innerHTML = `<h2>Case notes</h2>${S.found.length ? `<ol>${S.found.map((f) => `<li><b class="${f.kind}">${f.kind === "proven" ? "Proved" : "Clash"}</b><span>${esc(f.text)}</span></li>`).join("")}</ol>` : `<p class="empty">Nothing yet. Clashes between stories, and lies you prove, are written up here.</p>`}`;
+}
+
+function ask(who, q) {
+  if (asked(who, q)) return;
+  S.asked[who].push(q);
+  autoClash();
+  S.modal = { v: "talk", who, q };
+  render();
+}
+
+function object() {
+  if (!S.pickS || !S.pickE || S.strikes >= 3) return;
+  const a = S.pickS, b = S.pickE, r = RULES[[a, b].sort().join("|")];
+  S.pickS = S.pickE = null;
+  if (r && S.found.some((f) => f.id === r.id)) { toast("That's already in your case notes."); return render(); }
+  if (!r) {
+    S.strikes++; S.log.push("✖️");
+    S.modal = { v: "miss", head: `${EV[b].title} doesn't contradict that. ${S.truths.includes(a) ? "That statement is true." : "Look for a statement this exhibit makes impossible."}`, sub: S.strikes >= 3 ? "That was your third strike. You can still accuse." : `That's strike ${S.strikes} of 3.` };
+  } else {
+    const p = PROVEN[r.id];
+    S.found.push({ id: r.id, kind: "proven", text: p.head });
+    S.lies.push(...p.lies); S.truths.push(...(p.truths || []));
+    S.cracks.felix = Math.min(MARKS, S.cracks.felix + 1); S.log.push("💥");
+    const broke = S.cracks.felix === MARKS;
+    S.modal = { v: "proven", head: p.head, sub: p.sub, say: broke ? BREAK : p.say, broke };
+    punch();
+  }
+  render();
+}
+
+function punch() { const g = $("#play"); g.classList.remove("shake"); void g.offsetWidth; g.classList.add("shake"); try { navigator.vibrate?.(50); } catch (e) {} }
+
+function talkHTML(m) {
+  const who = m.who, c = card(m.q), a = ANS[who][m.q], words = a.line.split(" ");
+  const rest = CARDS.filter((x) => !asked(who, x.id)), sid = `${who}.${m.q}`;
+  const canPick = S.strikes < 3 && !S.lies.includes(sid) && S.phase === "play";
+  return `<div class="talk" role="dialog" aria-modal="true" aria-label="Interview with ${SUS[who].name}" style="--s:var(--s-${who})"><div class="talk-in">
+    <div class="in-up">${disc(who, S.cracks[who])}</div>
+    <div class="talk-body"><span class="label">Interview · ${SUS[who].name} · ${SUS[who].role}</span>
+      <div class="qcard">${UI[c.icon]}<b>${c.name}</b><span>“${c.ask}”</span></div>
+      <p class="said" aria-label="${esc(a.line)}">${words.map((w, i) => `<span class="w" style="--i:${i}" aria-hidden="true">${esc(w)}</span>`).join(" ")}</p>
+      ${a.tell ? `<p class="tell" style="--n:${words.length}">${UI.eye}<span><b>You notice</b> ${esc(a.tell)}</span></p>` : ""}
+      <div class="actions">${canPick ? `<button class="btn lamp" type="button" data-act="pick" data-id="${sid}">Confront this</button>` : ""}${rest.map((x) => `<button class="more" type="button" data-ask="${who}|${x.id}">${UI[x.icon]}Ask: ${x.name}</button>`).join("")}<button class="btn dark" type="button" data-act="back" data-cell="${who}.${m.q}">Back to the line-up</button></div>
+    </div></div></div>`;
+}
+
+function renderLayer() {
+  const m = S.modal, L = $("#layer");
+  if (!m) { L.innerHTML = ""; return; }
+  if (m.v === "talk") { L.innerHTML = talkHTML(m); L.querySelector(".btn").focus({ preventScroll: true }); return; }
+  let h = "";
+  if (m.v === "miss") h = `<div class="verdict miss"><p class="big">No clash</p><h3>${esc(m.head)}</h3><p>${esc(m.sub)}</p><button class="btn dark" type="button" data-act="close">Back to the line-up</button></div>`;
+  else if (m.v === "caught") h = `<div class="verdict caught"><p class="big">Caught</p><h3>${esc(m.head)}</h3><p>${esc(m.sub)}</p><button class="btn" type="button" data-act="close">Back to the line-up</button></div>`;
+  else if (m.v === "proven") h = `<div class="verdict proven"><p class="big">${m.broke ? "He breaks" : "Lie proven"}</p><h3>${esc(m.head)}</h3><p>${esc(m.sub)}</p><div class="says">${disc("felix", S.cracks.felix)}<blockquote>“${esc(m.say)}”<cite>Dr Felix Archer${m.broke ? " · composure gone" : ` · composure ${MARKS - S.cracks.felix} of ${MARKS}`}</cite></blockquote></div><button class="btn" type="button" data-act="close">${m.broke ? "Make the accusation" : "Back to the line-up"}</button></div>`;
+  else if (m.v === "file") h = fileHTML();
+  else if (m.v === "accuse") h = `<div class="panel"><div class="panel-head"><h2>Who killed Edmund Vane?</h2><button class="tab" type="button" data-act="close">Keep investigating</button></div><div class="panel-body"><p class="warn">You get one accusation.${S.cracks.felix >= MARKS ? "" : S.found.some((f) => f.kind === "proven") ? " Nobody has broken yet, so you're going on a hunch." : " You haven't proved a single lie yet, so this is a guess."}</p><div class="choices">${ORDER.map((id) => `<button class="choice" type="button" data-accuse="${id}">${disc(id, S.cracks[id])}<span><b>${SUS[id].name}</b><br>${SUS[id].role}</span></button>`).join("")}</div></div></div>`;
+  else if (m.v === "recon") { const st = RECON[S.recon.length]; h = `<div class="panel"><div class="panel-head"><h2>Rebuild the murder · ${S.recon.length + 1} of 3</h2></div><div class="panel-body"><h3 class="cut" style="font-size:44px;margin:0">${st.q}</h3><div class="choices">${st.opts.map((o, i) => `<button class="choice text" type="button" data-recon="${i}">${o}</button>`).join("")}</div></div></div>`; }
+  else if (m.v === "result") h = resultHTML();
+  L.innerHTML = `<div class="scrim" role="dialog" aria-modal="true">${h}</div>`;
+  L.querySelector("button")?.focus({ preventScroll: true });
+}
+
+function fileHTML() {
+  const tabs = [["night", "The night"], ["people", "People"], ["house", "The house"], ["evidence", "Exhibits"]];
+  let body = "";
+  if (S.tab === "night") body = `<ul class="facts">
+      <li><b>Victim</b><span>Edmund Vane, 61, art dealer. Found on the library floor at 10:50 pm by Ines Calloway.</span></li>
+      <li><b>Weapon</b><span>A bronze bookend. One blow from behind, struck left-handed.</span></li>
+      <li><b>Time</b><span>The carriage clock stopped at 10:31 when he fell.</span></li>
+      <li><b>The house</b><span>No footprints in the snow. The cook and the maid were at the village dance. Only the four suspects were inside.</span></li>
+      <li><b>The killer</b><span>Was in the library at 10:31, alone with him, and struck left-handed.</span></li></ul>
+      <div class="actions"><button class="btn dark" type="button" data-act="replay">Replay the opening</button></div>`;
+  if (S.tab === "people") body = `<div class="people">${ORDER.map((id) => `<div class="person">${disc(id, S.cracks[id])}<div><h3>${SUS[id].name}</h3><p>${SUS[id].role}. ${SUS[id].line}</p><p><b>${SUS[id].why}</b></p><ul>${CARDS.filter((c) => asked(id, c.id)).map((c) => `<li><b>${c.name}</b>“${esc(ANS[id][c.id].line)}”</li>`).join("") || "<li>Not questioned yet.</li>"}</ul></div></div>`).join("")}</div>`;
+  if (S.tab === "house") body = `${plan(false)}<p>The library sits between the orchid house and the study, and a passage joins the study to the library.</p>`;
+  if (S.tab === "evidence") body = `<div class="ev-list">${Object.values(EV).map((e) => `<div class="ev-item">${ICON[e.icon]}<div><h3>Exhibit ${e.no} · ${e.title}</h3><p>${e.t}</p></div></div>`).join("")}</div>`;
+  return `<div class="panel"><div class="panel-head"><h2>Case file</h2><div class="tabs" role="tablist">${tabs.map(([k, n]) => `<button class="tab" role="tab" type="button" data-tab="${k}" aria-selected="${S.tab === k}">${n}</button>`).join("")}<button class="tab" type="button" data-act="close">Close</button></div></div><div class="panel-body">${body}</div></div>`;
+}
+
+/* Score counts only mistakes, never how many cards you turned, so the order you ask in can't matter. */
+function resultHTML() {
+  const won = S.outcome === "win", right = S.recon.filter((v, i) => v === RECON[i].a).length, broke = S.cracks.felix >= MARKS;
+  const score = won ? Math.max(100, 1000 - S.strikes * 200 - (broke ? 0 : 300) - (3 - right) * 100) : 0;
+  const rank = !won ? "Case lost" : score >= 1000 ? "Chief Inspector" : score >= 700 ? "Inspector" : score >= 400 ? "Sergeant" : "Constable";
+  const share = `WHODUNIT No.0412 · Greyhallow\n${S.log.join("") || "—"}${won ? "⚖️" : "🕯️"}\n${won ? `${rank} · ${S.strikes} strike${S.strikes === 1 ? "" : "s"} · rebuilt ${right}/3` : "The killer walked"}`;
+  return `<div class="panel"><div class="panel-head"><h2>${won ? "Case closed" : "Case lost"}</h2></div><div class="panel-body">
+    <h3 class="cut" style="font-size:clamp(40px,8vw,72px);margin:0 0 10px">${won ? "Dr Archer is arrested." : `${SUS[S.pick].name} is innocent.`}</h3>
+    <p class="reveal">${won ? "" : "By morning the snow has thawed and Dr Archer has driven to Bristol. "}Dr Felix Archer forged Edmund's signature on the new will. At 10:30 Edmund called him into the library, and at 10:31 Archer struck him with the bookend, left-handed, then left through the study passage. He built his alibi from Ines, who was in the kitchen, and a lamp he never lit. Rupert lied too: he was on the hall telephone to his bookmaker, which is why Margot saw him. That was a lie about a debt, not about a death.</p>
+    <div class="score"><div><span class="label">Strikes</span><strong>${S.strikes} / 3</strong></div><div><span class="label">Rebuilt</span><strong>${won ? right + "/3" : "—"}</strong></div><div><span class="label">${won ? rank : "Score"}</span><strong>${score}</strong></div></div>
+    <span class="label">Share</span><div class="share" id="shareText">${esc(share)}</div>
+    <div class="actions"><button class="btn lamp" type="button" data-act="copy">Copy result</button><button class="btn" type="button" data-act="again">Play again</button></div></div></div>`;
+}
+
+function render() { renderStage(); renderPlay(); renderLayer(); }
+let tt;
+function toast(msg) { let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.append(t); } t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, 2200); }
+
+function advance(d) {
+  const n = S.scene + d;
+  if (n < 0) return;
+  if (n >= SCENES.length) { S.phase = S.outcome ? "done" : "play"; S.fromPlay = false; window.scrollTo(0, 0); }
+  else S.scene = n;
+  render();
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  const act = t.dataset.act;
+  if (act === "next") advance(1);
+  else if (act === "prev") advance(-1);
+  else if (act === "skip") { S.scene = SCENES.length - 1; advance(1); }
+  else if (t.dataset.ask) { const [w, q] = t.dataset.ask.split("|"); ask(w, q); }
+  else if (act === "back") { S.now = t.dataset.cell; S.modal = null; const f = S.fresh; S.fresh = null; render(); if (f) toast("New clash flagged on the board. See case notes."); document.querySelector(`[data-entry="${CSS.escape(S.now)}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  else if (act === "pick") { S.pickS = t.dataset.id; S.modal = null; S.now = null; render(); $("#exhibits").scrollIntoView({ behavior: "smooth", block: "center" }); toast("Now tap the exhibit that proves it false."); }
+  else if (t.dataset.open && !S.modal) { const [w, q] = t.dataset.open.split("."); S.modal = { v: "talk", who: w, q, replay: true }; render(); }
+  else if (t.dataset.entry) { const id = t.dataset.entry, k = EV[id] ? "pickE" : "pickS"; S.now = null; S[k] = S[k] === id ? null : id; render(); }
+  else if (act === "clear") { S.pickS = S.pickE = null; render(); }
+  else if (act === "object") object();
+  else if (act === "file") { S.modal = { v: "file" }; render(); }
+  else if (t.dataset.person) { S.tab = "people"; S.modal = { v: "file" }; render(); }
+  else if (t.dataset.tab) { S.tab = t.dataset.tab; render(); }
+  else if (act === "replay") { S.modal = null; S.phase = "intro"; S.scene = 0; S.fromPlay = true; render(); }
+  else if (act === "accuse") { S.modal = { v: "accuse" }; render(); }
+  else if (act === "close") { const broke = S.modal?.broke; S.modal = broke ? { v: "accuse" } : null; render(); }
+  else if (t.dataset.accuse) { S.pick = t.dataset.accuse; S.phase = "done"; S.outcome = S.pick === "felix" ? "win" : "lose"; S.modal = { v: S.outcome === "win" ? "recon" : "result" }; render(); }
+  else if (t.dataset.recon) { S.recon.push(Number(t.dataset.recon)); S.modal = { v: S.recon.length < 3 ? "recon" : "result" }; render(); }
+  else if (act === "copy") { const txt = $("#shareText").textContent; const sel = () => { const r = document.createRange(); r.selectNodeContents($("#shareText")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selected. Press Ctrl+C to copy"); }; navigator.clipboard ? navigator.clipboard.writeText(txt).then(() => toast("Copied"), sel) : sel(); }
+  else if (act === "again") { S = fresh(); render(); }
+});
+document.addEventListener("keydown", (e) => {
+  if (S.phase === "intro" && !S.modal) {
+    if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); advance(1); }
+    else if (e.key === "ArrowLeft") advance(-1);
+    else if (e.key === "Escape") { S.scene = SCENES.length - 1; advance(1); }
+  } else if (e.key === "Escape" && S.modal && ["miss", "file", "accuse", "talk"].includes(S.modal.v)) { const f = S.modal.v === "talk" && S.fresh; S.fresh = null; S.modal = null; render(); if (f) toast("New clash flagged on the board. See case notes."); }
+});
+$("#stage").addEventListener("click", (e) => { if (!e.target.closest("button")) advance(1); });
+addEventListener("resize", () => requestAnimationFrame(drawString));
+document.fonts?.ready.then(() => requestAnimationFrame(drawString));
+
+function start(saved) { if (saved && saved.S && saved.S.v === 4) S = Object.assign(fresh(), saved.S); render(); }
+window.claude?.hot?.snapshot?.(() => ({ S }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+
+</body></html>

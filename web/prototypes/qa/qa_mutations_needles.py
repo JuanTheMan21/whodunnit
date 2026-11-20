@@ -1,0 +1,27 @@
+"""For each mutation, text the finding must contain besides its kind: a red run for the wrong reason does not count."""
+
+NEEDLE = {
+    "stamp back over the words": "Biryani",
+    "ropes drawn over the cards instead of behind them": "Of course",
+    "chooser without a scrim": "scrim",
+    "board view runs under the strip": "strip",
+    "a name is not fitted to its polaroid": "Hashmi",
+    "tray slots too small to tap": "tray slot",
+    "talk column too tall: the hand runs into the tray": "tray",
+    "an unproven lie is dressed differently from the truths": "board-statement",
+    "the right exhibit pulses harder than the others": "tray-pulse",
+    "a tween outlives its scene and targets a destroyed scale": "scale/position/pivot",
+    "a scene leaks display objects into the camera": "nodes",
+    "an exhibit lies under the tray, out of reach": "exhibit:WHITES",
+    "a dim label (qaFade) is pushed off the screen": "THE SET",
+    "body copy rendered too small to read": "nudge",
+    "a replaced Text is never destroyed (texture leak)": "textures",
+    "a voice clip keeps playing after its scene is left": "voice source",
+    "the wide board is not fitted: cards start cut off behind the strip": "starts on screen",
+    "result slot labels crowd each other": "overlap by",
+    "a truth is drawn in another text colour than a lie (answer card)": "talk-answer",
+    "the Accuse button floats over board text": "accuse",
+    "a tap in the 300 ms while a scene is being left still reaches it": "before",
+    "a cancelled gesture is treated as a release and confronts": "heard0",
+    "the scene is not rebuilt after the GL context is restored": "goCount",
+}

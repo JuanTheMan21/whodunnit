@@ -100,3 +100,154 @@ The running record of *what* was decided, *why*, and *what was rejected* — cap
 ### KPIs / data produced this session
 - session-capture skill built, validated, and packaged (session-capture.skill).
 - DECISION_LOG.md created and populated with all decisions to date.
+
+---
+
+## 2026-10-26 — Restart after a 2-month gap: automate everything, overnight cases, free-tier stack
+
+### No manual verification, anywhere
+- **Decision:** Every task's "Done when" is a command that passes or fails. Mechanic questions (OD-1/2/3, model choice, corpus RAG) are settled by `eval-runner` running each variant on paired seeds; Juan picks from the numbers.
+- **Why:** The project stalled for two months on tasks (old T6–T11) that required Juan to read code and reason about the mechanic on paper. A gate that depends on a human reading is a gate that never closes.
+- **Rejected:** The old G1 "document the code by hand, then decide" sequence; deciding open questions from intuition.
+
+### Cases are generated overnight, with pre-written dialogue
+- **Decision:** One nightly pipeline (generate → validate → repair → retry → pre-write dialogue → publish) produces the shared daily case. Every card × suspect × stress-band answer is written in advance; the runtime needs no LLM. A failed night publishes a banked, already-validated case.
+- **Why:** Everyone plays the same case, so per-player generation was paying N times for one artefact. Precomputing removes latency, per-player cost, free-tier quota exposure, and the main spoiler-leak path — and lets the validator check the exact lines a player reads. Contradictions become properties of the case data instead of something detected live in free text, which the code never actually did.
+- **Rejected:** Live per-game generation on `/new-game` (the current code); live LLM interrogation answers. Free-typing was already excluded, so live answers bought little.
+
+### Cases become structured facts; the validator becomes a solver
+- **Decision:** A case is data — suspects' claims (who / where / when / with whom), clues that support or refute claims — with the LLM writing prose only on top. Uniqueness ("exactly one provable killer, ≥2 routes") is proven by enumeration over the player-visible view.
+- **Why:** Pattern-matching contradictions in prose cannot prove uniqueness; enumeration can. The same facts feed the validator and the playtest agents, so they measure the same game.
+- **Rejected:** Keeping free-text cases validated by heuristic check groups.
+
+### Session target widened to 10–20 minutes
+- **Decision:** Target session is 10–20 min (was ~8–10), measured as smart-agent questions-to-solve × ~40 s.
+- **Why:** Juan's stated product intent. The question budget (OD-2) is now tuned to hit the window from playtest data rather than fixed up front.
+- **Rejected:** Holding the 8–10 min target from 2026-06-12.
+
+### Free-tier LLM stack, one client with fallback
+- **Decision:** One OpenAI-compatible client. Heavy tier: NVIDIA Nemotron 3 Ultra via OpenRouter `:free`, NVIDIA build.nvidia.com as fallback. Light tier: Groq `gpt-oss-120b`/`20b`. Random and exploit playtesters use no LLM at all. Optional one-time $10 OpenRouter top-up raises free-model limits from 50 to 1,000 requests/day. Final model choice is decided by T12 data.
+- **Why:** Budget is near zero. Groq decommissioned `llama-3.3-70b-versatile` on 2026-08-16, so the current code is broken regardless. All three providers speak the OpenAI API, so `langchain-groq` is unnecessary.
+- **Rejected:** Azure Foundry trial (account creation failed); paid Claude/OpenAI API for batch work (cost); staying on Groq alone (200K tokens/day cap is what wiped out the June run).
+
+### Supabase as the backend data layer
+- **Decision:** Supabase (Postgres, auth, storage) holds daily cases, results and streaks; server-only case fields protected by RLS / a server function.
+- **Why:** In-memory sessions die on restart and cannot hold a shared daily case, streaks, or a leaderboard. Juan has already created the account and connected GitHub.
+- **Rejected:** In-memory sessions; a self-hosted Postgres.
+
+### Removed the room-search, per-game document RAG, and MCP code
+- **Decision:** Deleted `/search-room`, `rag/pipeline.py` (5 generated documents per game), `mcp_server/`, the stale PRD, and both landing pages. Everything survives on branch `wip/phase-3.5-snapshot` (942d4ee).
+- **Why:** The 2026-06-12 scope cut made them dormant; `pipeline.py` still fired an extra Groq call on every new game against a free quota. A snapshot branch makes deletion free to reverse, so "banked dormant code" in `main` was pure cost.
+- **Rejected:** Keeping them dormant in `main`; archiving the PRD under `docs/archive/` (old T2 plan).
+
+### Scaffolding v2
+- **Decision:** Builder agents on Sonnet (`backend-builder`, `frontend-builder`), adversarial `code-reviewer` on Opus, `eval-runner` on Sonnet. Eight curated skills from alirezarezvani/claude-skills, impeccable for UI quality, graphify (local AST graph) for token savings.
+- **Why:** Route cheap models to volume work and the strong model to judgement. Each installed skill adds its description to every session, so a curated eight beats the 398-skill pack. Graphify's AST graph is free to rebuild and cut the indexed surface to 561 nodes.
+- **Rejected:** repowise (never installed; graphify replaces it); installing whole plugin bundles; the six generic workflow skills from 2026-08.
+
+### Frontend direction
+- **Decision:** React + TypeScript + Tailwind v4 + Motion, Capacitor for iOS/Android, Rive for suspect portraits that change state with stress. Apple-level finish enforced by impeccable + `apple-hig-expert`.
+- **Why:** One codebase for three targets (the June decision), and the suspects reacting to pressure is the signature interaction worth investing in.
+- **Rejected:** Expo / React Native (native feel, weaker web parity).
+
+### KPIs / data produced this session
+- None yet — the first numbers come from T9. Measured facts only: unit tests 15/15 pass; ruff 33 findings on first-party code (was 52 before deletions); code graph 561 nodes / 719 edges.
+- OpenRouter key verified on a paid tier (1,000 free-model req/day); Nemotron 3 Ultra test call cost $0 and used 114 reasoning tokens for a 3-word reply.
+
+### The game needs a verb, risk, and visible payoff (added later the same session)
+- **Decision:** Treat the June loop as too passive. Adopt "three verbs, infinite juice": the player only ever does Ask, Object, Accuse; everything else is feedback. Tier 1 candidates to test first are Objection!, The Board (timeline × floor plan), Tells, The Squeeze (pressure → lawyer up), Breakthrough streaks, Reconstruction finale, and Par + share grid. Tier 2 (Face-off, mutators, Dawn clock, Ghost race, Sunday hard case) follows. The catalogue is in `docs/MECHANICS.md` and is tracked as OD-5 / T22.
+- **Why:** Juan's read was that the game "seems kinda boring", and he wants it to feel as intense as a shooter while staying intuitive. The intensity comes from feedback (instant response, escalating tension, a hit when right, a cost when wrong), not from more controls. Capping the verbs at three is what keeps it intuitive. Every candidate must be pre-writable, validator-safe, and must *widen* the smart-vs-random gap, so fun can't come at the cost of fairness.
+- **Rejected:** Bluff card for V1 (doubles dialogue generation; revisit after T12 cost data); adding a fourth verb for any single mechanic; tells that can convict on their own.
+
+---
+
+## 2026-11-09 — OpenRouter-only client, Greyhallow prototype playtest, setting kits
+
+### OpenRouter is the only LLM provider
+- **Decision:** `backend/llm/client.py` (and its byte-identical sandbox copy `phase_3_5_test/llm_client.py`) talks only to OpenRouter, heavy and light tier `nvidia/nemotron-3-ultra-550b-a55b:free`. Groq and Hugging Face references were removed.
+- **Why:** Juan's call: "from now on we will only be using that key". With one key and one provider, the fallback chain was code paths that could never run in practice and were never tested for real. The OpenRouter key is the one verified at 1,000 free requests/day.
+- **Rejected:** The planned OpenRouter → NVIDIA build → Groq fallback chain (T2 plan); Hugging Face inference.
+
+### Accept ~119 s case generation
+- **Decision:** Keep Nemotron 3 Ultra for generation despite a measured ~119 s per case.
+- **Why:** Cases are generated overnight (2026-10-26 decision), so latency never reaches a player. Juan: "time for case generation is completely fine". The real follow-up is timeouts (T24), not the model.
+- **Rejected:** Switching to a faster, smaller model for generation speed.
+
+### Prototype scoring counts mistakes, not questions
+- **Decision:** In the Greyhallow prototype, questions are free. Score = 1000 − 200 per strike − 300 if accused without breaking the killer − 100 per wrong reconstruction step.
+- **Why:** A per-question cost rewarded lucky early guesses over deduction. Penalising only wrong confronts and wrong reconstruction means the score measures reasoning. This is a prototype stance for T22, not a settlement of OD-2.
+- **Rejected:** A question-budget / per-question score in the prototype.
+
+### Confront is one move: statement + the exhibit that disproves it
+- **Decision:** The player confronts by picking one statement and one exhibit. Clashes between two suspects' stories are detected and flagged automatically.
+- **Why:** Juan's playtest: "objection logic is way too hard". Free pairing of any two items made the player find the clash and resolve it in one blind step. Splitting it lets the game show the clash and the player supply the proof, which is where the deduction is.
+- **Rejected:** Free two-item "Objection!" pairing (any statement × statement or exhibit).
+
+### Composure replaces the stress meter
+- **Decision:** The prototype drops the pressure/stress meter and shows composure cracks only from proven lies.
+- **Why:** The stress deltas (killer +15, innocent +5) leaked the killer to anyone watching the meter, which is an exploit route the validator can't see.
+- **Rejected:** The asymmetric stress meter from the June mechanic.
+
+### Per-case variety from setting kits; the LLM never draws
+- **Decision:** Each case combines a setting kit (building, 6 rooms with icons, weather, palette, death floor, sealed-scene animation) with object and portrait-part libraries. Nemotron fills a storyboard JSON with kit IDs plus text, and unknown IDs are rejected (T25). Cinematics are CSS/SVG in the page.
+- **Why:** Kits keep every case validator-checkable and on-brand at $0, while still letting each day look different. Video tools render clips, not interactive play, and are heavy on phones.
+- **Rejected:** Remotion or HyperFrames video inside gameplay (HyperFrames remains a candidate for daily social trailers); LLM- or image-model-generated art per case.
+
+### KPIs / data produced this session
+- Gates: `ruff check .` clean; `pytest -m "not integration"` 50/50 pass.
+- Nemotron 3 Ultra case generation: ~119 s for one case (one run, not a p95).
+- Qualitative playtest of Greyhallow v3.1 by Juan ("prety good"). Problems found: confronting one suspect three times reveals the killer; lie counts and rules weren't explained; reconstruction time and place were obvious from the scene; weapon choices included unmentioned items; not cinematic enough. Feeds T23.
+
+## 2026-11-18 — Daily format v1, after the Halcyon Relay playtest
+
+### Fixed daily format: 4 suspects, 4 rooms, 1 lie each, 6 exhibits
+- **Decision:** Every case has 4 suspects, 4 rooms (a 2×2 map), 3 cards per suspect, exactly 1 lie per suspect ("Everyone lies once"), 6 exhibits, 3 reconstruction questions and 3 strikes. Full spec: `docs/proposals/daily_format_v1.md`.
+- **Why:** Juan's Halcyon playtest raised four problems. There were too many locations (7 rooms left an empty box in the grid), too many moving parts to remember, an intro too long to compete with Wordle and Murdle, and suspect art that didn't render. Equal single lies keep crack counts useless as a tell and make the rule one sentence long.
+- **Rejected:** 2 lies per suspect (Halcyon), which meant 8 lies and 9 exhibits, too much to track. 6–7 rooms.
+- **Note:** This is a prototype format chosen by Juan. OD-1/2/3/5 stay open until T10 and T22 data confirm it.
+
+### No clock times: one moment plus one trace
+- **Decision:** No case uses clock times. Each case hangs on a single moment ("when the lights went out"), and the third fact is a visible trace on the killer ("the mark"). The reconstruction is Where, With what and The mark, then Who.
+- **Why:** Juan: remembering a timeline "might be boring" and "gets confusing for people". A trace is visual, a single fact, and provable by an exhibit.
+- **Rejected:** The Halcyon timeline (21:05–21:58 log stamps), access/keycards (too much like a logic grid), and motive (hard to make unambiguous).
+
+### Intro = 5 HyperFrames-rendered MP4 screens with live text and a Next button
+- **Decision:** The 5 intro screens become short rendered clips (3–5 s, settling on a still frame), with the words as live HTML overlaid and a normal Next button. A spike renders one screen first. **Partly supersedes** the 2026-11-09 kits entry that rejected HyperFrames: it is still not used during play, only in the intro.
+- **Why:** Juan asked why we can't use HyperFrames as part of the toolkit, finding the hand-coded SVG art and animation not good enough. Live text keeps the words sharp, accessible and identical to the data the checker validates.
+- **Rejected:** Words baked into the video. Using HyperFrames during gameplay. Committing all 5 clips before the spike measures quality, file size and whether rendering is free.
+
+### Deciding facts must come from exhibits, never confessions
+- **Decision:** The case checker gains rules saying every deciding fact traces to an exhibit, the innocents' proofs alone must not name the killer, and every rule references a real statement, exhibit and `needs`.
+- **Why:** The T23 adversarial review found that Halcyon's checks passed but a sharp player could still argue Dex was the killer. The D-7 → Nadia link rested only on Dex's own confession.
+- **Rejected:** Treating every proven entry as hard truth (the old checker's model).
+
+### KPIs / data produced this session
+- `check_case.mjs`: 10/10 checks pass on Halcyon. 3/3 deliberately broken cases fail the right checks.
+- Overlap audit (8 viewports × 14 scenes): 25 problem scenes found and cut to 0 real overlaps after the fixes.
+- Browser runs of Halcyon v2–v4 reached "Case solved" with 0 console errors.
+- The T23 code-review verdict was FIX FIRST: 1 blocker (B1, a non-unique killer in the story), 5 major and 8 minor findings.
+- T27 spike, the HyperFrames title shot:
+  - HyperFrames 0.9.67 rendered locally and free, with no account and no cloud.
+  - `check` passed with 0 errors.
+  - The clip is 4.0 s, 1080×1080, 30 fps, H.264 and **395 KB**. The render took **28.2 s** (setup 9.6 s plus capture 17.3 s), about 87 s wall-clock including npx startup.
+  - In the artifact the clip was ready in 38 ms, played and settled on its last frame, with live HTML text over it. Next works. 0 console errors. Spike page: https://claude.ai/artifact/642SNSucTz42WuFVbWVLrM
+  - Finding: HyperFrames solves motion and rendering, not art. The clip still uses hand-coded SVG shapes, so better images need an image model (T28).
+- Toolkit research, written to `docs/research/toolkit_2026-11.md` (Sonnet agent, web sources; unverified licences are tagged):
+  - TTS: Kokoro-82M.
+  - Evals: promptfoo, where the deterministic validator is ground truth and a judge may only add rejections.
+  - Uniqueness: CPMpy over CP-SAT.
+  - Structured output: Instructor.
+  - Images: FLUX.2 klein 4B.
+  - Biggest risk: OpenRouter free-tier request limits for generation plus judging.
+
+## 2026-11-19 — Architecture v2
+
+### LangGraph orchestrates the nightly generation pipeline
+- **Decision:** The overnight pipeline (plan → generate → validate → repair → judge → bot panel → media → publish) is a LangGraph graph. The repair loop is a conditional edge. Spec: `docs/proposals/architecture_v2.md`.
+- **Why:** Juan chose to keep LangGraph for generation. It gives the retry and repair loop explicit, inspectable structure.
+- **Rejected:** Plain Python functions with no framework (Claude's recommendation, on the grounds that the job is linear).
+
+### Confront and accuse are checked on the server
+- **Decision:** Confront and accuse run as Supabase edge functions against the server-only half of the case. The client never receives the rule table, the proof text or the killer.
+- **Why:** With client-side rules, Halcyon's `lent` proof would name the killer to anyone reading the page source.
+- **Rejected:** Shipping RULES/PROVEN to the client.

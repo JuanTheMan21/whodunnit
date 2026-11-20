@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A newer push to the same branch cancels the older run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  # ── Blocking gate: ruff over the whole tree ────────────────────────────────
+  python-lint:
+    name: Lint (full tree)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - run: pip install -r requirements-dev.txt
+
+      - name: ruff check
+        run: ruff check . --output-format github
+
+      - name: ruff format --check
+        run: ruff format --check .
+
+  # ── Blocking gate: unit tests ──────────────────────────────────────────────
+  python-test:
+    name: Test (unit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      # Only the dev stack. The runtime stack (chromadb -> torch) is a multi-
+      # minute install and no unit test needs it; tests that do are marked
+      # `integration` and excluded here.
+      - run: pip install -r requirements-dev.txt
+
+      - run: pytest -m "not integration" -v
+
+  # ── Advisory: the 200-line rule, as inline PR annotations ──────────────────
+  file-length:
+    name: File length (advisory)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Flag Python files over 200 lines
+        run: |
+          LIMIT=200
+          OVER=0
+          while IFS= read -r f; do
+            n=$(wc -l < "$f")
+            if [ "$n" -gt "$LIMIT" ]; then
+              echo "::warning file=$f,line=1::$f is $n lines (limit $LIMIT). Consider splitting."
+              OVER=$((OVER + 1))
+            fi
+          done < <(git ls-files '*.py' | grep -v -E '^(backend/venv|frontend/node_modules)/')
+          echo "### File length" >> "$GITHUB_STEP_SUMMARY"
+          echo "$OVER Python file(s) over $LIMIT lines." >> "$GITHUB_STEP_SUMMARY"
+
+  # ── Frontend ───────────────────────────────────────────────────────────────
+  # Skipped unless frontend/ actually changed. Python jobs deliberately always
+  # run so that branch protection never waits forever on a skipped check.
+  frontend-changed:
+    name: Detect frontend changes
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.filter.outputs.frontend }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            frontend:
+              - 'frontend/**'
+              - '.github/workflows/ci.yml'
+
+  frontend:
+    name: Frontend (lint + build)
+    needs: frontend-changed
+    if: needs.frontend-changed.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build

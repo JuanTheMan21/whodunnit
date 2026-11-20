@@ -1,0 +1,169 @@
+{
+ "name": "mut_game",
+ "steps": [
+  {
+   "name": "gate",
+   "act": "tap",
+   "sel": "#go-silent",
+   "wait": "scene:intro",
+   "audit": false
+  },
+  {
+   "name": "intro_end",
+   "call": "intro.end"
+  },
+  {
+   "name": "hub",
+   "act": "tap",
+   "sel": "#cta",
+   "scene_change": true
+  },
+  {
+   "name": "search",
+   "call": "scene.go",
+   "args": [
+    "search",
+    {
+     "room": "Studio Kitchen"
+    }
+   ]
+  },
+  {
+   "name": "seed",
+   "act": "eval",
+   "js": "(() => { Object.keys(CASE.EV).forEach((e) => F.game.find(e)); CASE.ORDER.forEach((w) => CASE.CARDS.forEach((c) => F.game.hear(w + '.' + c.id))); return true; })()",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  },
+  {
+   "name": "talk",
+   "call": "scene.go",
+   "args": [
+    "talk",
+    {
+     "who": "bob"
+    }
+   ]
+  },
+  {
+   "name": "ask_where",
+   "act": "tap",
+   "target": "talk.card:where"
+  },
+  {
+   "name": "ask_with",
+   "act": "tap",
+   "target": "talk.card:with"
+  },
+  {
+   "name": "pick_chip",
+   "act": "tap",
+   "target": "talk.chip:bob.with"
+  },
+  {
+   "name": "prove3",
+   "act": "eval",
+   "js": "(() => { CASE.RULES.slice(0, 3).forEach((r) => F.game.confront(r.s, r.e)); return true; })()",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  },
+  {
+   "name": "board",
+   "call": "scene.go",
+   "args": [
+    "board",
+    {
+     "from": "hub"
+    }
+   ],
+   "initial_view": [
+    "desktop_1440"
+   ]
+  },
+  {
+   "name": "chooser",
+   "act": "tap",
+   "target": "board.slot:0"
+  },
+  {
+   "name": "chooser_dismissed",
+   "act": "tap",
+   "at": [
+    0.12,
+    0.2
+   ]
+  },
+  {
+   "name": "fill0",
+   "call": "board.pick",
+   "args": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "fill1",
+   "call": "board.pick",
+   "args": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "fill2",
+   "call": "board.pick",
+   "args": [
+    2,
+    0
+   ]
+  },
+  {
+   "name": "fill3",
+   "call": "board.pick",
+   "args": [
+    3,
+    1
+   ]
+  },
+  {
+   "name": "board_scroll_end",
+   "call": "board.pan",
+   "args": [
+    0,
+    -9000
+   ]
+  },
+  {
+   "name": "back_hub",
+   "act": "tap",
+   "sel": "#back",
+   "scene_change": true
+  },
+  {
+   "name": "memory_loop",
+   "act": "eval",
+   "js": "(async () => { const sl = (ms) => new Promise((r) => setTimeout(r, ms)); const m = () => window.__qa.mem(); const cyc = async () => { F.go('talk', true, { who: 'bob' }); await sl(350); F.go('hub', true); await sl(350); }; F.go('hub', true); await cyc(); await cyc(); await sl(1500); const a = m(); for (let i = 0; i < 10; i++) await cyc(); await sl(1500); const b = m(); return { a, b }; })()",
+   "wait": "none",
+   "audit": false,
+   "kind": "memory",
+   "assert": "(r) => (r.b.nodes <= r.a.nodes + 4 && r.b.gl <= r.a.gl + 4 && r.b.textures <= r.a.textures + 4 && r.b.tweens <= r.a.tweens + 6) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "accuse_all",
+   "act": "eval",
+   "js": "(() => { F.game.accuse(); return true; })()",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  },
+  {
+   "name": "result",
+   "call": "scene.go",
+   "args": [
+    "result"
+   ]
+  }
+ ]
+}

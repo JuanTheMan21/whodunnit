@@ -1,0 +1,112 @@
+[
+  {
+    "key": "intro.1",
+    "voice": "narrator",
+    "text": "Masala Masters, the live finale. Studio 4, Kochi. Murder on Masala Masters. Then the smoke alarm blew, and the cameras cut."
+  },
+  {
+    "key": "intro.2",
+    "voice": "narrator",
+    "text": "Chef Rocky Fernandes, 58, head judge. Four rooms on set: the Studio Kitchen, the Spice Pantry, the Green Room and the Walk-in Freezer. When the smoke cleared he was face down in the judging biryani, as if he had choked. Nobody believes he choked."
+  },
+  {
+    "key": "intro.3",
+    "voice": "narrator",
+    "text": "Four people on set, and the doors locked for the live show. Look at their hands: turmeric on three of them, flour on one."
+  },
+  {
+    "key": "intro.4",
+    "voice": "narrator",
+    "text": "Three things were in reach of everyone that night: the cleaver, a rolling pin and the pressure cooker. Only one of them killed him. Six exhibits are hidden around the set. Find them: they are your proof. And only the Spice Pantry keeps open sacks of chilli."
+  },
+  {
+    "key": "intro.5",
+    "voice": "narrator",
+    "text": "Everyone lies exactly once. Hold an exhibit up against a statement to break the lie. Then find where he was killed, with what, and the mark the killer carries: turmeric, flour or frost burn. Then name who."
+  },
+  {
+    "key": "feba.where",
+    "voice": "feba",
+    "text": "At my station in the Studio Kitchen, guarding my dessert."
+  },
+  {
+    "key": "feba.with",
+    "voice": "feba",
+    "text": "Nobody. The smoke was so thick I couldn't see my own hands."
+  },
+  {
+    "key": "feba.hands",
+    "voice": "feba",
+    "text": "Flour, up to my elbows. Desserts are messy."
+  },
+  {
+    "key": "emran.where",
+    "voice": "emran",
+    "text": "The Spice Pantry. My masala, my shelf. Where else?"
+  },
+  {
+    "key": "emran.with",
+    "voice": "emran",
+    "text": "Rocky, yelling about the final. I couldn't see him through the smoke."
+  },
+  {
+    "key": "emran.hands",
+    "voice": "emran",
+    "text": "The pressure cooker. My biryani was on the boil."
+  },
+  {
+    "key": "juan.where",
+    "voice": "juan",
+    "text": "Everywhere. It's a live finale. A producer never stands still."
+  },
+  {
+    "key": "juan.with",
+    "voice": "juan",
+    "text": "Bob. We were in the Spice Pantry, checking the prawns for the final."
+  },
+  {
+    "key": "juan.hands",
+    "voice": "juan",
+    "text": "A rolling pin off the prop rack, to look busy on camera."
+  },
+  {
+    "key": "bob.where",
+    "voice": "bob",
+    "text": "Spice Pantry, at the back with the prawns."
+  },
+  {
+    "key": "bob.with",
+    "voice": "bob",
+    "text": "Nobody. Just me and the prawns."
+  },
+  {
+    "key": "bob.hands",
+    "voice": "bob",
+    "text": "A rolling pin, course. Bob always has one."
+  },
+  {
+    "key": "proof.sheet",
+    "voice": "emran",
+    "text": "Fine, I had a pin. Half the set had one."
+  },
+  {
+    "key": "proof.sink",
+    "voice": "bob",
+    "text": "I was eating the prawns. The competition prawns. Don't put that on telly."
+  },
+  {
+    "key": "proof.laptop",
+    "voice": "juan",
+    "text": "Rocky was jumping to a rival channel. I had to read the contract myself. I never went near him."
+  },
+  {
+    "key": "proof.saffron",
+    "voice": "feba",
+    "text": "I swapped Emran's saffron for corn silk. Petty, I know. That's all I did."
+  },
+  {
+    "key": "confession",
+    "voice": "emran",
+    "text": "When the smoke came down, Rocky found me in the pantry, laughing that my mother's masala was his now, printed in his book under his name. The pin was in my hand. Afterwards I dragged him to the judging table, so it would look like he choked on his own biryani."
+  }
+]

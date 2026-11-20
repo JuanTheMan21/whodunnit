@@ -1,0 +1,31 @@
+{
+ "name": "memory",
+ "steps": [
+  {
+   "name": "gate",
+   "act": "tap",
+   "sel": "#go-silent",
+   "wait": "scene:intro",
+   "audit": false
+  },
+  {
+   "name": "intro_end",
+   "call": "intro.end"
+  },
+  {
+   "name": "hub",
+   "act": "tap",
+   "sel": "#cta",
+   "scene_change": true
+  },
+  {
+   "name": "memory_loop",
+   "act": "eval",
+   "js": "(async () => { const sl = (ms) => new Promise((r) => setTimeout(r, ms)); const m = () => window.__qa.mem(); const cyc = async () => { F.go('talk', true, { who: 'bob' }); await sl(350); F.go('hub', true); await sl(350); }; F.go('hub', true); await cyc(); await cyc(); await sl(1500); const a = m(); for (let i = 0; i < 10; i++) await cyc(); await sl(1500); const b = m(); return { a, b }; })()",
+   "wait": "none",
+   "audit": false,
+   "kind": "memory",
+   "assert": "(r) => (r.b.nodes <= r.a.nodes + 4 && r.b.gl <= r.a.gl + 4 && r.b.textures <= r.a.textures + 4 && r.b.tweens <= r.a.tweens + 6) ? true : JSON.stringify(r)"
+  }
+ ]
+}

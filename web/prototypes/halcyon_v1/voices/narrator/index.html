@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halcyon Voice Audition</title>
+<style>
+  :root { --bg: #f4f1e8; --ink: #17302b; --line: #c9c2b0; --accent: #2f6b5c; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0d1c22; --ink: #e9efe9; --line: #2c4650; --accent: #86b5a6; } }
+  :root[data-theme="dark"] { --bg: #0d1c22; --ink: #e9efe9; --line: #2c4650; --accent: #86b5a6; }
+  body { margin: 0; padding: 24px 16px; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p { margin: 0 0 16px; max-width: 60ch; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; min-width: 760px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  thead th { font-weight: 600; } thead small { font-weight: 400; opacity: .7; display: block; max-width: 22ch; }
+  tbody th { font-family: ui-monospace, monospace; white-space: nowrap; }
+  button { font: inherit; background: none; border: 1px solid var(--accent); color: var(--ink); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  button.on { background: var(--accent); color: var(--bg); }
+  td small { display: block; opacity: .6; margin-top: 4px; }
+</style>
+</head>
+<body>
+<h1>Halcyon narrator, round 2</h1>
+<p>Kokoro-82M, rendered locally for free. Each row is one voice reading the same lines. Pick one voice for each of the four suspects and one for the narrator.</p>
+<div class="wrap"><table>
+<thead><tr><th>Voice</th><th>Narration 1<br><small>Halcyon Relay. Saturn orbit. Day two hundred and twelve. Then the lights went out.</small></th><th>Narration 2<br><small>Everyone lies once. Find where he was killed, with what, and the mark the killer carries. Then name who.</small></th><th></th><th></th></tr></thead>
+<tbody>
+<tr><th>N1 michael, plain<br><small>am_michael</small></th><td><button data-src="n0_0.mp3" aria-label="N1 michael, plain, line 1">▶ Play</button><small>15.4s</small></td><td><button data-src="n0_1.mp3" aria-label="N1 michael, plain, line 2">▶ Play</button><small>13.8s</small></td><td></td><td></td></tr>
+<tr><th>N2 michael, deepened<br><small>am_michael</small></th><td><button data-src="n1_0.mp3" aria-label="N2 michael, deepened, line 1">▶ Play</button><small>15.6s</small></td><td><button data-src="n1_1.mp3" aria-label="N2 michael, deepened, line 2">▶ Play</button><small>13.9s</small></td><td></td><td></td></tr>
+<tr><th>N3 onyx, deepened<br><small>am_onyx</small></th><td><button data-src="n2_0.mp3" aria-label="N3 onyx, deepened, line 1">▶ Play</button><small>12.7s</small></td><td><button data-src="n2_1.mp3" aria-label="N3 onyx, deepened, line 2">▶ Play</button><small>12.8s</small></td><td></td><td></td></tr>
+<tr><th>N4 michael+onyx blend, deep, room<br><small>am_michael*0.6+am_onyx*0.4</small></th><td><button data-src="n3_0.mp3" aria-label="N4 michael+onyx blend, deep, room, line 1">▶ Play</button><small>15.4s</small></td><td><button data-src="n3_1.mp3" aria-label="N4 michael+onyx blend, deep, room, line 2">▶ Play</button><small>14.5s</small></td><td></td><td></td></tr>
+<tr><th>N5 george (British), deepened<br><small>bm_george</small></th><td><button data-src="n4_0.mp3" aria-label="N5 george (British), deepened, line 1">▶ Play</button><small>15.8s</small></td><td><button data-src="n4_1.mp3" aria-label="N5 george (British), deepened, line 2">▶ Play</button><small>14.6s</small></td><td></td><td></td></tr>
+<tr><th>N6 lewis (British), deepened<br><small>bm_lewis</small></th><td><button data-src="n5_0.mp3" aria-label="N6 lewis (British), deepened, line 1">▶ Play</button><small>15.8s</small></td><td><button data-src="n5_1.mp3" aria-label="N6 lewis (British), deepened, line 2">▶ Play</button><small>14.4s</small></td><td></td><td></td></tr>
+<tr><th>N7 adam, deepened<br><small>am_adam</small></th><td><button data-src="n6_0.mp3" aria-label="N7 adam, deepened, line 1">▶ Play</button><small>14.2s</small></td><td><button data-src="n6_1.mp3" aria-label="N7 adam, deepened, line 2">▶ Play</button><small>13.1s</small></td><td></td><td></td></tr>
+<tr><th colspan="5">Proposed suspect cast</th></tr><tr><th>Dex<br><small>am_fenrir: Engineering. At the breakers. I got the power back.</small></th><th>Nadia<br><small>bf_emma: No. I know my racks in the dark.</small></th><th>June<br><small>af_sarah: Hydroponics. Picking feverfew, for the med kit.</small></th><th>Rafe<br><small>bm_lewis: Course. My own. From my locker.</small></th></tr><tr><td><button data-src="c0.mp3" aria-label="Dex, am_fenrir">▶ Play</button><small>5.4s</small></td><td><button data-src="c1.mp3" aria-label="Nadia, bf_emma">▶ Play</button><small>5.6s</small></td><td><button data-src="c2.mp3" aria-label="June, af_sarah">▶ Play</button><small>7.3s</small></td><td><button data-src="c3.mp3" aria-label="Rafe, bm_lewis">▶ Play</button><small>5.8s</small></td></tr>
+</tbody>
+</table></div>
+<script>
+  const player = new Audio();
+  let current = null;
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-src]"); if (!b) return;
+    if (current) current.classList.remove("on");
+    if (current === b && !player.paused) { player.pause(); current = null; return; }
+    player.src = b.dataset.src; player.play().catch(() => {}); b.classList.add("on"); current = b;
+  });
+  player.addEventListener("ended", () => { if (current) current.classList.remove("on"); current = null; });
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone, timedelta
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from pydantic import BaseModel, Field
@@ -62,12 +62,11 @@ class GameSession(BaseModel):
     credibility: int = 3
     cards_remaining: int = 20
     accusations: list[str] = Field(default_factory=list)
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-    rag_ready: bool = False
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
     def is_expired(self) -> bool:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         created = self.created_at
         if created.tzinfo is None:
-            created = created.replace(tzinfo=timezone.utc)
+            created = created.replace(tzinfo=UTC)
         return (now - created) > timedelta(hours=2)

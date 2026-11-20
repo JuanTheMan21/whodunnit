@@ -1,14 +1,13 @@
+from langgraph.graph import END, START, StateGraph
 
-from langgraph.graph import StateGraph, START, END
 from agents.nodes import (
-    receive_card,
     calculate_stress_delta,
     decide_response_strategy,
     generate_response,
+    receive_card,
     stream_response,
 )
 from agents.state import SuspectState
-
 
 graph = StateGraph(SuspectState)
 

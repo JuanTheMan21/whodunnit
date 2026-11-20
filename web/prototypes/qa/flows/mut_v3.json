@@ -1,0 +1,196 @@
+{
+ "name": "mut_v3",
+ "steps": [
+  {
+   "name": "gate",
+   "act": "tap",
+   "sel": "#go-silent",
+   "wait": "scene:intro",
+   "audit": false
+  },
+  {
+   "name": "intro_end",
+   "call": "intro.end"
+  },
+  {
+   "name": "hub",
+   "act": "tap",
+   "sel": "#cta",
+   "scene_change": true
+  },
+  {
+   "name": "hub_no_coach",
+   "act": "eval",
+   "js": "({ ...window.__qa.guide(), ...window.__qa.guideWhere() })",
+   "wait": "none",
+   "audit": false,
+   "kind": "coach-misplaced",
+   "shot": false,
+   "assert": "(r) => (!r.node) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "seed_found",
+   "act": "eval",
+   "js": "(() => { Object.keys(CASE.EV).forEach((e) => F.game.find(e)); return true; })()",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  },
+  {
+   "name": "talk_feba",
+   "act": "tap",
+   "target": "hub.sus:feba",
+   "scene_change": true
+  },
+  {
+   "name": "coach_on_feba",
+   "act": "eval",
+   "js": "({ ...window.__qa.guide(), ...window.__qa.guideWhere() })",
+   "wait": "none",
+   "audit": false,
+   "kind": "coach-card",
+   "shot": false,
+   "assert": "(r) => (r.node && r.step === 0) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "ask_where",
+   "act": "tap",
+   "target": "talk.card:where"
+  },
+  {
+   "name": "chip",
+   "act": "tap",
+   "target": "talk.chip:feba.where"
+  },
+  {
+   "name": "stage",
+   "act": "tap",
+   "target": "talk.tray:SAFFRON"
+  },
+  {
+   "name": "sizes",
+   "act": "eval",
+   "js": "window.__qa.confront()",
+   "wait": "none",
+   "audit": false,
+   "kind": "confront-button",
+   "shot": false,
+   "assert": "(r) => r && r.go && r.cancel && r.go.w >= 44 && r.go.h >= 44 && r.cancel.w >= 44 && r.cancel.h >= 44 ? true : 'confront buttons missing or under 44px: ' + JSON.stringify(r)"
+  },
+  {
+   "name": "confront",
+   "act": "tap",
+   "target": "talk.confront"
+  },
+  {
+   "name": "proven",
+   "act": "tap",
+   "target": "modal.keep going"
+  },
+  {
+   "name": "seed_rest",
+   "act": "eval",
+   "js": "(() => { Object.keys(CASE.EV).forEach((e) => F.game.find(e)); CASE.ORDER.forEach((w) => CASE.CARDS.forEach((c) => F.game.hear(w + '.' + c.id))); [CASE.RULES[0], CASE.RULES[2]].forEach((r) => F.game.confront(r.s, r.e)); return true; })()",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  },
+  {
+   "name": "board",
+   "call": "scene.go",
+   "args": [
+    "board",
+    {
+     "from": "hub"
+    }
+   ],
+   "initial_view": [
+    "desktop_1440"
+   ]
+  },
+  {
+   "name": "strings_3",
+   "act": "eval",
+   "js": "window.__qa.strings()",
+   "wait": "none",
+   "audit": false,
+   "kind": "board-string",
+   "shot": false,
+   "assert": "(r) => r === 3 ? true : 'strings drawn: ' + r + ', expected 3 (one per proven lie, never aimed)'"
+  },
+  {
+   "name": "reveal_bob",
+   "call": "board.reveal",
+   "args": [
+    "bob.hands"
+   ]
+  },
+  {
+   "name": "select_bob",
+   "act": "tap",
+   "target": "board.card:bob.hands"
+  },
+  {
+   "name": "strings_selected",
+   "act": "eval",
+   "js": "window.__qa.strings()",
+   "wait": "none",
+   "audit": false,
+   "kind": "board-string",
+   "shot": false,
+   "assert": "(r) => r === 3 ? true : 'strings drawn: ' + r + ', expected 3 (one per proven lie, never aimed)'"
+  },
+  {
+   "name": "reveal_sink",
+   "call": "board.reveal",
+   "args": [
+    "ex:SINK"
+   ]
+  },
+  {
+   "name": "stage_sink",
+   "act": "tap",
+   "target": "board.ex:SINK"
+  },
+  {
+   "name": "board_sizes",
+   "act": "eval",
+   "js": "window.__qa.confront()",
+   "wait": "none",
+   "audit": false,
+   "kind": "confront-button",
+   "shot": false,
+   "assert": "(r) => r && r.go && r.cancel && r.go.w >= 44 && r.go.h >= 44 && r.cancel.w >= 44 && r.cancel.h >= 44 ? true : 'confront buttons missing or under 44px: ' + JSON.stringify(r)"
+  },
+  {
+   "name": "strings_staged",
+   "act": "eval",
+   "js": "window.__qa.strings()",
+   "wait": "none",
+   "audit": false,
+   "kind": "board-string",
+   "shot": false,
+   "assert": "(r) => r === 3 ? true : 'strings drawn: ' + r + ', expected 3 (one per proven lie, never aimed)'"
+  },
+  {
+   "name": "board_confront",
+   "act": "tap",
+   "target": "board.confront"
+  },
+  {
+   "name": "board_ok",
+   "act": "tap",
+   "target": "modal.OK"
+  },
+  {
+   "name": "strings_4",
+   "act": "eval",
+   "js": "window.__qa.strings()",
+   "wait": "none",
+   "audit": false,
+   "kind": "board-string",
+   "shot": false,
+   "assert": "(r) => r === 4 ? true : 'strings drawn: ' + r + ', expected 4 (one per proven lie, never aimed)'"
+  }
+ ]
+}

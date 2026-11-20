@@ -1,0 +1,704 @@
+{
+ "name": "game_win",
+ "steps": [
+  {
+   "name": "gate_open",
+   "wait": "none",
+   "audit": false
+  },
+  {
+   "name": "gate",
+   "act": "tap",
+   "sel": "#go-silent",
+   "wait": "scene:intro",
+   "audit": false
+  },
+  {
+   "name": "intro_lights",
+   "call": "intro.seek",
+   "args": [
+    3.0
+   ]
+  },
+  {
+   "name": "intro_title",
+   "call": "intro.seek",
+   "args": [
+    5.2
+   ]
+  },
+  {
+   "name": "intro_photos",
+   "call": "intro.seek",
+   "args": [
+    8.2
+   ]
+  },
+  {
+   "name": "intro_smoke",
+   "call": "intro.seek",
+   "args": [
+    9.8
+   ]
+  },
+  {
+   "name": "intro_black",
+   "call": "intro.seek",
+   "args": [
+    11.4
+   ]
+  },
+  {
+   "name": "intro_table",
+   "call": "intro.seek",
+   "args": [
+    17.0
+   ]
+  },
+  {
+   "name": "intro_crew",
+   "call": "intro.seek",
+   "args": [
+    23.0
+   ]
+  },
+  {
+   "name": "intro_evidence",
+   "call": "intro.seek",
+   "args": [
+    28.8
+   ]
+  },
+  {
+   "name": "intro_job",
+   "call": "intro.seek",
+   "args": [
+    33.8
+   ]
+  },
+  {
+   "name": "intro_end",
+   "call": "intro.end"
+  },
+  {
+   "name": "hub",
+   "act": "tap",
+   "sel": "#cta",
+   "scene_change": true,
+   "fps": true
+  },
+  {
+   "name": "hub_mark",
+   "act": "eval",
+   "js": "(() => { window.__qa_gc = F.goCount; window.__qa_lc = F.lostCount || 0; return true; })()",
+   "expect": true,
+   "wait": "none",
+   "audit": false
+  },
+  {
+   "name": "hub_gl_lose",
+   "call": "gl.lose",
+   "wait": "none",
+   "shot": false
+  },
+  {
+   "name": "hub_gl_rebuilt",
+   "act": "eval",
+   "js": "new Promise((r) => { let n = 0; const t = setInterval(() => { const ok = F.goCount > window.__qa_gc && window.__qa_settled === true; if (ok || ++n > 100) { clearInterval(t); r({ lost: F.lostCount > window.__qa_lc, rebuilt: F.goCount > window.__qa_gc, settled: window.__qa_settled === true }); } }, 100); })",
+   "assert": "(r) => r.lost && r.rebuilt && r.settled ? true : 'goCount did not grow after the lost context: ' + JSON.stringify(r)",
+   "kind": "context-not-rebuilt",
+   "wait": "none",
+   "audit": false
+  },
+  {
+   "name": "hub_rotated",
+   "act": "viewport",
+   "only": [
+    "desktop_1440",
+    "small_reduced"
+   ]
+  },
+  {
+   "name": "hub_rotated_back",
+   "act": "viewport",
+   "only": [
+    "desktop_1440",
+    "small_reduced"
+   ]
+  },
+  {
+   "name": "guide_step0",
+   "act": "eval",
+   "js": "window.__qa.guide()",
+   "wait": "none",
+   "audit": false,
+   "assert": "(r) => r && r.on && r.step === 0 && /Feba/.test(r.text) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "help_open",
+   "act": "tap",
+   "sel": "#help"
+  },
+  {
+   "name": "help_replay",
+   "act": "tap",
+   "target": "modal.replay first move"
+  },
+  {
+   "name": "guide_still_on",
+   "act": "eval",
+   "js": "window.__qa.guide()",
+   "wait": "none",
+   "audit": false,
+   "assert": "(r) => r && r.on && r.step === 0 && /Feba/.test(r.text) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "help_again",
+   "act": "tap",
+   "sel": "#help"
+  },
+  {
+   "name": "help_dismissed",
+   "act": "tap",
+   "at": [
+    0.02,
+    0.5
+   ]
+  },
+  {
+   "name": "room_studio",
+   "act": "tap",
+   "target": "hub.room:Studio Kitchen",
+   "scene_change": true
+  },
+  {
+   "name": "search_mark",
+   "act": "eval",
+   "js": "(() => { window.__qa_gc = F.goCount; window.__qa_lc = F.lostCount || 0; return true; })()",
+   "expect": true,
+   "wait": "none",
+   "audit": false
+  },
+  {
+   "name": "search_gl_lose",
+   "call": "gl.lose",
+   "wait": "none",
+   "shot": false
+  },
+  {
+   "name": "search_gl_rebuilt",
+   "act": "eval",
+   "js": "new Promise((r) => { let n = 0; const t = setInterval(() => { const ok = F.goCount > window.__qa_gc && window.__qa_settled === true; if (ok || ++n > 100) { clearInterval(t); r({ lost: F.lostCount > window.__qa_lc, rebuilt: F.goCount > window.__qa_gc, settled: window.__qa_settled === true }); } }, 100); })",
+   "assert": "(r) => r.lost && r.rebuilt && r.settled ? true : 'goCount did not grow after the lost context: ' + JSON.stringify(r)",
+   "kind": "context-not-rebuilt",
+   "wait": "none",
+   "audit": false
+  },
+  {
+   "name": "search_rotated",
+   "act": "viewport",
+   "only": [
+    "desktop_1440",
+    "small_reduced"
+   ]
+  },
+  {
+   "name": "search_rotated_back",
+   "act": "viewport",
+   "only": [
+    "desktop_1440",
+    "small_reduced"
+   ]
+  },
+  {
+   "name": "find_whites",
+   "act": "tap",
+   "target": "search.find:WHITES",
+   "torch": true
+  },
+  {
+   "name": "find_whites_keep",
+   "act": "tap",
+   "target": "modal.keep searching"
+  },
+  {
+   "name": "find_medic",
+   "call": "search.find",
+   "args": [
+    "MEDIC"
+   ]
+  },
+  {
+   "name": "find_medic_back",
+   "act": "tap",
+   "target": "modal.back to the set",
+   "scene_change": true
+  },
+  {
+   "name": "room_spice",
+   "act": "tap",
+   "target": "hub.room:Spice Pantry",
+   "scene_change": true
+  },
+  {
+   "name": "find_saffron",
+   "act": "tap",
+   "target": "search.find:SAFFRON",
+   "torch": true
+  },
+  {
+   "name": "find_saffron_back",
+   "act": "tap",
+   "target": "modal.back to the set",
+   "scene_change": true
+  },
+  {
+   "name": "room_green",
+   "act": "tap",
+   "target": "hub.room:Green Room",
+   "scene_change": true
+  },
+  {
+   "name": "find_laptop",
+   "call": "search.find",
+   "args": [
+    "LAPTOP"
+   ]
+  },
+  {
+   "name": "find_laptop_keep",
+   "act": "tap",
+   "target": "modal.keep searching"
+  },
+  {
+   "name": "find_sheet",
+   "call": "search.find",
+   "args": [
+    "SHEET"
+   ]
+  },
+  {
+   "name": "find_sheet_back",
+   "act": "tap",
+   "target": "modal.back to the set",
+   "scene_change": true
+  },
+  {
+   "name": "room_walk-in",
+   "act": "tap",
+   "target": "hub.room:Walk-in Freezer",
+   "scene_change": true
+  },
+  {
+   "name": "find_sink",
+   "act": "tap",
+   "target": "search.find:SINK",
+   "torch": true
+  },
+  {
+   "name": "find_sink_back",
+   "act": "tap",
+   "target": "modal.back to the set",
+   "scene_change": true
+  },
+  {
+   "name": "all_rooms_checked",
+   "act": "eval",
+   "js": "window.__qa.state().tiles.every((t) => t[1])",
+   "wait": "none",
+   "audit": false,
+   "kind": "state",
+   "expect": true
+  },
+  {
+   "name": "all_found",
+   "act": "eval",
+   "js": "window.__qa.view().found.length === 6",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  },
+  {
+   "name": "talk_feba",
+   "act": "tap",
+   "target": "hub.sus:feba",
+   "scene_change": true
+  },
+  {
+   "name": "feba_ask_where",
+   "act": "tap",
+   "target": "talk.card:where"
+  },
+  {
+   "name": "feba_ask_with",
+   "act": "tap",
+   "target": "talk.card:with"
+  },
+  {
+   "name": "feba_ask_grab",
+   "act": "tap",
+   "target": "talk.card:grab"
+  },
+  {
+   "name": "guide_step1",
+   "act": "eval",
+   "js": "window.__qa.guide()",
+   "wait": "none",
+   "audit": false,
+   "assert": "(r) => r.step === 1 ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "feba_hold",
+   "act": "tap",
+   "target": "talk.chip:feba.where"
+  },
+  {
+   "name": "guide_step2",
+   "act": "eval",
+   "js": "window.__qa.guide()",
+   "wait": "none",
+   "audit": false,
+   "assert": "(r) => r.step === 2 && /Saffron/.test(r.text) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "feba_pick",
+   "act": "tap",
+   "target": "talk.chip:feba.where"
+  },
+  {
+   "name": "feba_proof",
+   "act": "drag_target",
+   "from_target": "talk.tray:SAFFRON",
+   "to_target": "talk.chip:feba.where"
+  },
+  {
+   "name": "feba_proven",
+   "act": "tap",
+   "target": "modal.keep going"
+  },
+  {
+   "name": "guide_done",
+   "act": "eval",
+   "js": "window.__qa.guide()",
+   "wait": "none",
+   "audit": false,
+   "assert": "(r) => r.on === false ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "feba_again_pick",
+   "act": "tap",
+   "target": "talk.chip:feba.where"
+  },
+  {
+   "name": "feba_again",
+   "act": "tap",
+   "target": "talk.tray:SAFFRON"
+  },
+  {
+   "name": "again_no_strike",
+   "act": "eval",
+   "js": "window.__qa.view().strikes === 0 && window.__qa.view().proofs.length === 1",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  },
+  {
+   "name": "feba_back",
+   "act": "tap",
+   "sel": "#back",
+   "scene_change": true
+  },
+  {
+   "name": "talk_emran",
+   "act": "tap",
+   "target": "hub.sus:emran",
+   "scene_change": true
+  },
+  {
+   "name": "emran_ask_where",
+   "act": "tap",
+   "target": "talk.card:where"
+  },
+  {
+   "name": "emran_ask_with",
+   "act": "tap",
+   "target": "talk.card:with"
+  },
+  {
+   "name": "emran_ask_grab",
+   "act": "tap",
+   "target": "talk.card:grab"
+  },
+  {
+   "name": "emran_pick",
+   "act": "tap",
+   "target": "talk.chip:emran.grab"
+  },
+  {
+   "name": "emran_proof",
+   "act": "tap",
+   "target": "talk.tray:SHEET"
+  },
+  {
+   "name": "emran_proven",
+   "act": "tap",
+   "target": "modal.keep going"
+  },
+  {
+   "name": "emran_back",
+   "act": "tap",
+   "sel": "#back",
+   "scene_change": true
+  },
+  {
+   "name": "talk_juan",
+   "act": "tap",
+   "target": "hub.sus:juan",
+   "scene_change": true
+  },
+  {
+   "name": "juan_ask_where",
+   "act": "tap",
+   "target": "talk.card:where"
+  },
+  {
+   "name": "juan_ask_with",
+   "act": "tap",
+   "target": "talk.card:with"
+  },
+  {
+   "name": "juan_ask_grab",
+   "act": "tap",
+   "target": "talk.card:grab"
+  },
+  {
+   "name": "juan_pick",
+   "act": "tap",
+   "target": "talk.chip:juan.where"
+  },
+  {
+   "name": "juan_proof",
+   "act": "tap",
+   "target": "talk.tray:LAPTOP"
+  },
+  {
+   "name": "juan_proven",
+   "act": "tap",
+   "target": "modal.keep going"
+  },
+  {
+   "name": "juan_back",
+   "act": "tap",
+   "sel": "#back",
+   "scene_change": true
+  },
+  {
+   "name": "talk_bob",
+   "act": "tap",
+   "target": "hub.sus:bob",
+   "scene_change": true
+  },
+  {
+   "name": "bob_ask_where",
+   "act": "tap",
+   "target": "talk.card:where"
+  },
+  {
+   "name": "bob_ask_with",
+   "act": "tap",
+   "target": "talk.card:with"
+  },
+  {
+   "name": "bob_ask_grab",
+   "act": "tap",
+   "target": "talk.card:grab"
+  },
+  {
+   "name": "bob_pick_wrong",
+   "act": "tap",
+   "target": "talk.chip:bob.with"
+  },
+  {
+   "name": "bob_miss",
+   "act": "tap",
+   "target": "talk.tray:WHITES"
+  },
+  {
+   "name": "one_strike",
+   "act": "eval",
+   "js": "window.__qa.view().strikes === 1",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  },
+  {
+   "name": "bob_pick",
+   "act": "tap",
+   "target": "talk.chip:bob.grab"
+  },
+  {
+   "name": "bob_proof",
+   "act": "tap",
+   "target": "talk.tray:SINK"
+  },
+  {
+   "name": "bob_proven",
+   "act": "tap",
+   "target": "modal.keep going"
+  },
+  {
+   "name": "four_proofs",
+   "act": "eval",
+   "js": "window.__qa.view().proofs.length === 4 && window.__qa.view().strikes === 1",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  },
+  {
+   "name": "bob_back",
+   "act": "tap",
+   "sel": "#back",
+   "scene_change": true
+  },
+  {
+   "name": "board_open",
+   "act": "tap",
+   "sel": "#board",
+   "scene_change": true,
+   "initial_view": [
+    "desktop_1440"
+   ]
+  },
+  {
+   "name": "board_zoom",
+   "act": "tap",
+   "target": "board.card:feba.where"
+  },
+  {
+   "name": "board_zoom_closed",
+   "act": "tap",
+   "target": "board.card:feba.where"
+  },
+  {
+   "name": "board_pan",
+   "act": "drag",
+   "from": [
+    0.8,
+    0.45
+   ],
+   "to": [
+    0.8,
+    0.2
+   ]
+  },
+  {
+   "name": "board_chooser",
+   "act": "tap",
+   "target": "board.slot:0"
+  },
+  {
+   "name": "board_chooser_dismissed",
+   "act": "tap",
+   "at": [
+    0.12,
+    0.2
+   ]
+  },
+  {
+   "name": "slot0",
+   "act": "tap",
+   "target": "board.slot:0"
+  },
+  {
+   "name": "slot0_pick",
+   "act": "tap",
+   "target": "board.opt:1"
+  },
+  {
+   "name": "slot1",
+   "act": "tap",
+   "target": "board.slot:1"
+  },
+  {
+   "name": "slot1_pick",
+   "act": "tap",
+   "target": "board.opt:1"
+  },
+  {
+   "name": "slot2",
+   "act": "tap",
+   "target": "board.slot:2"
+  },
+  {
+   "name": "slot2_pick",
+   "act": "tap",
+   "target": "board.opt:0"
+  },
+  {
+   "name": "slot3",
+   "act": "tap",
+   "target": "board.slot:3"
+  },
+  {
+   "name": "slot3_pick",
+   "act": "tap",
+   "target": "board.opt:1"
+  },
+  {
+   "name": "board_scroll_end",
+   "call": "board.pan",
+   "args": [
+    0,
+    -9000
+   ]
+  },
+  {
+   "name": "board_no_feedback",
+   "act": "eval",
+   "js": "JSON.stringify(window.__qa.view().slots) === JSON.stringify([1, 1, 0, 'emran'])",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  },
+  {
+   "name": "accuse",
+   "act": "tap",
+   "target": "board.accuse",
+   "scene_change": true,
+   "wait": "settled"
+  },
+  {
+   "name": "result",
+   "act": "tap",
+   "sel": "#cta",
+   "scene_change": true
+  },
+  {
+   "name": "result_win",
+   "act": "eval",
+   "js": "window.__qa.state().solved === true && /Next case in \\d\\d:\\d\\d/.test(window.__qa.state().countdown)",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  },
+  {
+   "name": "result_copy",
+   "act": "tap",
+   "target": "result.copy"
+  },
+  {
+   "name": "result_replay",
+   "act": "tap",
+   "target": "result.replay",
+   "scene_change": true
+  },
+  {
+   "name": "replay_fresh",
+   "act": "eval",
+   "js": "window.__qa.view().found.length === 0 && !window.__qa.view().over",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+# Development tooling. Runtime deps live in backend/requirements.txt.
+#   pip install -r requirements-dev.txt
+#
+# The py_lint hook silently no-ops until ruff is on PATH, so install this first.
+
+ruff==0.14.3
+pytest==8.4.2
+pytest-asyncio==1.2.0
+
+# Needed by the pure unit tests in backend/tests/test_models_unit.py so CI can
+# run them without installing the full runtime stack (chromadb pulls in torch).
+pydantic==2.9.2
+
+# Needed by backend/llm/client.py and its tests (TASKS.md T2). Plain httpx
+# against an OpenAI-compatible /chat/completions — no langchain required.
+httpx==0.28.1

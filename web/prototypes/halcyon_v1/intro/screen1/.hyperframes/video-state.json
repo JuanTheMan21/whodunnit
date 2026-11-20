@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "historyId": "f90703b6-8d70-4b4d-a926-f0fa4f52c3ff",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\juant\\.cache\\hyperframes\\history\\f90703b6-8d70-4b4d-a926-f0fa4f52c3ff\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "73c21892cc7b3eec1302a5c3c79dfac57eb2f2f2149e7200c70761f98d3989a0",
+      "content": "C:\\Users\\juant\\.cache\\hyperframes\\history\\f90703b6-8d70-4b4d-a926-f0fa4f52c3ff\\blobs\\73\\73c21892cc7b3eec1302a5c3c79dfac57eb2f2f2149e7200c70761f98d3989a0"
+    },
+    "package.json": {
+      "hash": "bf326e041bbb8000de4c1067a8520f1a639a3926e86e773efc7f4e58064173d7",
+      "content": "C:\\Users\\juant\\.cache\\hyperframes\\history\\f90703b6-8d70-4b4d-a926-f0fa4f52c3ff\\blobs\\bf\\bf326e041bbb8000de4c1067a8520f1a639a3926e86e773efc7f4e58064173d7"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "c92be1a4-01ab-49c3-8d2e-00a1b31bf7d2"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "c92be1a4-01ab-49c3-8d2e-00a1b31bf7d2",
+        "scope": "project",
+        "report": "C:\\Users\\juant\\Desktop\\whodunit\\web\\prototypes\\halcyon_v1\\intro\\screen1\\.hyperframes\\artifacts\\checks\\c92be1a4-01ab-49c3-8d2e-00a1b31bf7d2.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1795028705653,
+        "contentHash": "46032bdf5eaaffdf230dee99fb5eed8f9ee40ed54899c132765b21dbb3f5468a",
+        "revision": null,
+        "inputFingerprint": "6e2035ff4849fb1543cc5e8aabc55b3a907af74bb77756878ae7a2d0b6578151",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "da05c8c2-dd27-4fb2-b943-e4d60e8891cf",
+      "completedAt": 1795028778121,
+      "output": "C:\\Users\\juant\\Desktop\\whodunit\\web\\prototypes\\halcyon_v1\\intro\\screen1\\screen1.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

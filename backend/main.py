@@ -1,13 +1,13 @@
-from fastapi import BackgroundTasks, FastAPI, WebSocket, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException, WebSocket
+from fastapi.middleware.cors import CORSMiddleware
+
 load_dotenv()
 
-from agents.suspect_graph import app as graph
-from game.session import create_session, get_session
-from game.models import Case
-from generator import generate_case
-from rag.pipeline import setup_session_rag
+from agents.suspect_graph import app as graph  # noqa: E402  load_dotenv() must run first
+from game.models import Case  # noqa: E402  load_dotenv() must run first
+from game.session import create_session, get_session  # noqa: E402  load_dotenv() must run first
+from generator import generate_case  # noqa: E402  load_dotenv() must run first
 
 fastapi_app = FastAPI()
 
@@ -19,14 +19,13 @@ fastapi_app.add_middleware(
     allow_headers=["*"],
 )
 
+
 # ── STEP 3: new-game ──────────────────────────────────────────
 @fastapi_app.post("/new-game")
-async def new_game(background_tasks: BackgroundTasks):
-    raw = generate_case()          # raw dict from Groq
-    case = Case(**raw)             # Pydantic validates shape
-    session_id = create_session(case)   # stored in memory
-
-    background_tasks.add_task(setup_session_rag, session_id, case.model_dump())
+async def new_game():
+    raw = generate_case()  # raw dict from the LLM
+    case = Case(**raw)  # Pydantic validates shape
+    session_id = create_session(case)  # stored in memory
 
     return {
         "session_id": session_id,
@@ -44,7 +43,6 @@ async def new_game(background_tasks: BackgroundTasks):
             for s in case.suspects
         ],
         "rooms": list({clue.room for clue in case.clues}),
-        "rag_ready": False,
     }
 
 
@@ -59,14 +57,14 @@ async def game_state(session_id: str):
         "cards_remaining": session.cards_remaining,
         "stress": session.stress,
         "accusations": session.accusations,
-        "rag_ready": session.rag_ready,
     }
+
 
 # ── WEBSOCKET ─────────────────────────────────────────────────
 @fastapi_app.websocket("/interrogate/{session_id}/{suspect_id}")
 async def interrogate(websocket: WebSocket, session_id: str, suspect_id: str):
     await websocket.accept()
-    
+
     try:
         session = get_session(session_id)
     except HTTPException:
@@ -110,10 +108,12 @@ async def interrogate(websocket: WebSocket, session_id: str, suspect_id: str):
     result = graph.invoke(state)
 
     session.stress[suspect_id] += result["stress_delta"]
-    session.history[suspect_id].append({
-        "card": card_type,
-        "response": result["current_response"],
-    })
+    session.history[suspect_id].append(
+        {
+            "card": card_type,
+            "response": result["current_response"],
+        }
+    )
 
     await websocket.send_text(result["current_response"])
     await websocket.close()

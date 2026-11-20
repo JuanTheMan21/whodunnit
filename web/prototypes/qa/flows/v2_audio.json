@@ -1,0 +1,232 @@
+{
+ "name": "v2_audio",
+ "steps": [
+  {
+   "name": "gate",
+   "act": "tap",
+   "sel": "#go-silent",
+   "wait": "scene:intro",
+   "audit": false
+  },
+  {
+   "name": "intro_voice_ok",
+   "act": "eval",
+   "js": "new Promise((r) => { let n = 0; const t = setInterval(() => { if (window.__qa.voices() === 1 || ++n > 40) { clearInterval(t); r(window.__qa.voices()); } }, 100); })",
+   "kind": "audio-not-playing",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r === 1 ? true : 'expected 1 voice source, got ' + r"
+  },
+  {
+   "name": "intro_ff",
+   "act": "tap",
+   "at": [
+    0.5,
+    0.4
+   ],
+   "wait": "settled"
+  },
+  {
+   "name": "ff_silences",
+   "act": "eval",
+   "js": "new Promise((r) => setTimeout(() => r(window.__qa.voices()), 400))",
+   "kind": "voice-after-exit",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r === 0 ? true : 'fast-forward left ' + r + ' voice source(s) playing'"
+  },
+  {
+   "name": "intro_next",
+   "act": "tap",
+   "sel": "#cta",
+   "wait": "none",
+   "audit": false,
+   "shot": false
+  },
+  {
+   "name": "next_voice_ok",
+   "act": "eval",
+   "js": "new Promise((r) => { let n = 0; const t = setInterval(() => { if (window.__qa.voices() === 1 || ++n > 40) { clearInterval(t); r(window.__qa.voices()); } }, 100); })",
+   "kind": "audio-not-playing",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r === 1 ? true : 'expected 1 voice source, got ' + r"
+  },
+  {
+   "name": "intro_next_mid_voice",
+   "act": "tap",
+   "at": [
+    0.5,
+    0.4
+   ],
+   "wait": "settled"
+  },
+  {
+   "name": "intro_next_again",
+   "act": "tap",
+   "sel": "#cta",
+   "wait": "none",
+   "audit": false,
+   "shot": false
+  },
+  {
+   "name": "intro_back_mid_voice",
+   "act": "tap",
+   "sel": "#back",
+   "wait": "settled",
+   "exit": true
+  },
+  {
+   "name": "back_silences",
+   "act": "eval",
+   "js": "new Promise((r) => setTimeout(() => r(window.__qa.voices()), 500))",
+   "kind": "voice-after-exit",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r === 0 ? true : 'Back left ' + r + ' voice source(s) playing'"
+  },
+  {
+   "name": "intro_end",
+   "call": "intro.end"
+  },
+  {
+   "name": "hub",
+   "act": "tap",
+   "sel": "#cta",
+   "scene_change": true,
+   "exit": true
+  },
+  {
+   "name": "cf_open",
+   "act": "tap",
+   "sel": "#file"
+  },
+  {
+   "name": "cf_scroll_crew",
+   "call": "casefile.scrollTo",
+   "args": [
+    "crew"
+   ]
+  },
+  {
+   "name": "cf_hear",
+   "act": "tap",
+   "target": "casefile.hear:crew",
+   "wait": "none",
+   "audit": false,
+   "shot": false
+  },
+  {
+   "name": "cf_voice_ok",
+   "act": "eval",
+   "js": "new Promise((r) => { let n = 0; const t = setInterval(() => { if (window.__qa.voices() === 1 || ++n > 40) { clearInterval(t); r(window.__qa.voices()); } }, 100); })",
+   "kind": "audio-not-playing",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r === 1 ? true : 'hear it started ' + r + ' voice source(s)'"
+  },
+  {
+   "name": "cf_close_mid_voice",
+   "act": "tap",
+   "target": "modal.Close",
+   "exit": true
+  },
+  {
+   "name": "cf_silent_after_close",
+   "act": "eval",
+   "js": "new Promise((r) => setTimeout(() => r(window.__qa.voices() === 0), 500))",
+   "kind": "voice-after-exit",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r === true ? true : 'the case file left a voice playing'"
+  },
+  {
+   "name": "cf_open2",
+   "act": "tap",
+   "sel": "#file"
+  },
+  {
+   "name": "cf_hear2",
+   "act": "tap",
+   "target": "casefile.hear:victim",
+   "wait": "none",
+   "audit": false,
+   "shot": false
+  },
+  {
+   "name": "cf_leave_mid_voice",
+   "act": "tap",
+   "target": "modal.Replay intro",
+   "scene_change": true,
+   "exit": true,
+   "wait": "none",
+   "audit": false
+  },
+  {
+   "name": "cf_replay_silent",
+   "act": "eval",
+   "js": "new Promise((r) => setTimeout(() => r(window.__qa.voices()), 500))",
+   "kind": "voice-after-exit",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r <= 1 ? true : 'too many voices: ' + r"
+  },
+  {
+   "name": "cf_replay_end",
+   "call": "intro.end"
+  },
+  {
+   "name": "cf_replay_back",
+   "act": "tap",
+   "sel": "#cta",
+   "scene_change": true
+  },
+  {
+   "name": "talk_bob",
+   "act": "tap",
+   "target": "hub.sus:bob",
+   "scene_change": true,
+   "exit": true
+  },
+  {
+   "name": "ask_starts_voice",
+   "act": "tap",
+   "target": "talk.card:where",
+   "wait": "none",
+   "audit": false,
+   "shot": false
+  },
+  {
+   "name": "voice_playing",
+   "act": "eval",
+   "js": "new Promise((r) => { let n = 0; const t = setInterval(() => { if (window.__qa.voices() === 1 || ++n > 40) { clearInterval(t); r(window.__qa.voices()); } }, 100); })",
+   "assert": "(r) => r === 1 ? true : 'expected 1 voice source playing, got ' + r",
+   "kind": "audio-not-playing",
+   "wait": "none",
+   "audit": false
+  },
+  {
+   "name": "leave_mid_voice",
+   "act": "tap",
+   "sel": "#back",
+   "scene_change": true,
+   "exit": true
+  },
+  {
+   "name": "silent_after_exit",
+   "act": "eval",
+   "js": "new Promise((r) => setTimeout(() => r(window.__qa.voices() === 0), 500))",
+   "wait": "none",
+   "audit": false,
+   "kind": "voice-after-exit",
+   "expect": true
+  }
+ ]
+}

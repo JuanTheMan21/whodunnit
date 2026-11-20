@@ -1,0 +1,182 @@
+[
+ {
+  "engine": "chatterbox",
+  "take": "stock",
+  "line": "narrator",
+  "file": "cb_stock_narrator.mp3",
+  "secs": 6.0,
+  "render_s": 218.5,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "stock",
+  "line": "feba",
+  "file": "cb_stock_feba.mp3",
+  "secs": 2.8,
+  "render_s": 47.0,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "stock",
+  "line": "emran",
+  "file": "cb_stock_emran.mp3",
+  "secs": 2.6,
+  "render_s": 22.1,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "stock",
+  "line": "juan",
+  "file": "cb_stock_juan.mp3",
+  "secs": 3.1,
+  "render_s": 25.3,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "stock",
+  "line": "bob",
+  "file": "cb_stock_bob.mp3",
+  "secs": 2.7,
+  "render_s": 22.5,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "stock_drama",
+  "line": "narrator",
+  "file": "cb_stock_drama_narrator.mp3",
+  "secs": 5.2,
+  "render_s": 37.7,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "stock_drama",
+  "line": "feba",
+  "file": "cb_stock_drama_feba.mp3",
+  "secs": 2.9,
+  "render_s": 37.8,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "stock_drama",
+  "line": "emran",
+  "file": "cb_stock_drama_emran.mp3",
+  "secs": 2.2,
+  "render_s": 75.3,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "stock_drama",
+  "line": "juan",
+  "file": "cb_stock_drama_juan.mp3",
+  "secs": 3.2,
+  "render_s": 50.7,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "stock_drama",
+  "line": "bob",
+  "file": "cb_stock_drama_bob.mp3",
+  "secs": 2.9,
+  "render_s": 25.4,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "indian_clone",
+  "line": "narrator",
+  "file": "cb_indian_clone_narrator.mp3",
+  "secs": 7.2,
+  "render_s": 155.9,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "indian_clone",
+  "line": "feba",
+  "file": "cb_indian_clone_feba.mp3",
+  "secs": 3.5,
+  "render_s": 86.2,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "indian_clone",
+  "line": "emran",
+  "file": "cb_indian_clone_emran.mp3",
+  "secs": 3.4,
+  "render_s": 84.1,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "indian_clone",
+  "line": "juan",
+  "file": "cb_indian_clone_juan.mp3",
+  "secs": 4.2,
+  "render_s": 98.7,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "indian_clone",
+  "line": "bob",
+  "file": "cb_indian_clone_bob.mp3",
+  "secs": 3.0,
+  "render_s": 601.4,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "indian_drama",
+  "line": "narrator",
+  "file": "cb_indian_drama_narrator.mp3",
+  "secs": 7.4,
+  "render_s": 348.3,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "indian_drama",
+  "line": "feba",
+  "file": "cb_indian_drama_feba.mp3",
+  "secs": 3.3,
+  "render_s": 3897.4,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "indian_drama",
+  "line": "emran",
+  "file": "cb_indian_drama_emran.mp3",
+  "secs": 2.9,
+  "render_s": 743.1,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "indian_drama",
+  "line": "juan",
+  "file": "cb_indian_drama_juan.mp3",
+  "secs": 4.5,
+  "render_s": 48.1,
+  "device": "cpu"
+ },
+ {
+  "engine": "chatterbox",
+  "take": "indian_drama",
+  "line": "bob",
+  "file": "cb_indian_drama_bob.mp3",
+  "secs": 2.7,
+  "render_s": 22.8,
+  "device": "cpu"
+ }
+]

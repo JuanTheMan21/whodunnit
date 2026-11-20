@@ -1,0 +1,79 @@
+{
+ "name": "mut_board",
+ "audit_opts": {
+  "tiny": false
+ },
+ "steps": [
+  {
+   "name": "gate",
+   "act": "tap",
+   "sel": "#go-silent",
+   "wait": "scene:intro",
+   "audit": false
+  },
+  {
+   "name": "board_seed",
+   "call": "board.seed",
+   "scene_change": true,
+   "initial_view": true
+  },
+  {
+   "name": "board_zoom",
+   "act": "tap",
+   "target": "board.card:dex"
+  },
+  {
+   "name": "board_zoom_closed",
+   "act": "tap",
+   "at": [
+    0.5,
+    0.1
+   ]
+  },
+  {
+   "name": "board_chooser",
+   "act": "tap",
+   "target": "board.slot:0"
+  },
+  {
+   "name": "board_chooser_dismissed",
+   "act": "tap",
+   "at": [
+    0.1,
+    0.12
+   ]
+  },
+  {
+   "name": "fill0",
+   "call": "board.pick",
+   "args": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "fill1",
+   "call": "board.pick",
+   "args": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "fill2",
+   "call": "board.pick",
+   "args": [
+    2,
+    2
+   ]
+  },
+  {
+   "name": "board_full",
+   "call": "board.pick",
+   "args": [
+    3,
+    1
+   ]
+  }
+ ]
+}

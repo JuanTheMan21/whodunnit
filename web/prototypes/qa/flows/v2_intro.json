@@ -1,0 +1,50 @@
+{
+ "name": "v2_intro",
+ "steps": [
+  {
+   "name": "gate",
+   "act": "tap",
+   "sel": "#go-silent",
+   "wait": "scene:intro",
+   "audit": false
+  },
+  {
+   "name": "i0_playing",
+   "act": "eval",
+   "js": "window.__qa.intro()",
+   "kind": "intro-chapter",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.chapter === 0 && r.state === 'playing' && !r.cta ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "i0_tap_mid",
+   "act": "tap",
+   "at": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "name": "i0_settled",
+   "act": "eval",
+   "js": "window.__qa.intro()",
+   "kind": "intro-chapter",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.chapter === 0 && r.state === 'settled' && r.ctaText === 'Next' && r.cta && r.ticks.filter((t) => t === 'done').length === 0 && r.ticks[0] === 'now' && r.time >= r.span[0] - 0.05 && r.time <= r.span[1] + 0.05 ? (r.text ? true : 'the chapter text is not on screen: ' + JSON.stringify(r)) : JSON.stringify(r)"
+  },
+  {
+   "name": "i0_waits",
+   "act": "eval",
+   "js": "new Promise((res) => { const a = window.__qa.intro(); setTimeout(() => res({ a, b: window.__qa.intro() }), 4000); })",
+   "kind": "intro-auto-advance",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.b.chapter === 0 && r.b.state === 'settled' && r.a.time === r.b.time && r.b.cta ? true : 'the intro moved on by itself: ' + JSON.stringify(r)"
+  }
+ ]
+}

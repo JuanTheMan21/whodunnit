@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halcyon Voice Audition</title>
+<style>
+  :root { --bg: #f4f1e8; --ink: #17302b; --line: #c9c2b0; --accent: #2f6b5c; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0d1c22; --ink: #e9efe9; --line: #2c4650; --accent: #86b5a6; } }
+  :root[data-theme="dark"] { --bg: #0d1c22; --ink: #e9efe9; --line: #2c4650; --accent: #86b5a6; }
+  body { margin: 0; padding: 24px 16px; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p { margin: 0 0 16px; max-width: 60ch; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; min-width: 760px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  thead th { font-weight: 600; } thead small { font-weight: 400; opacity: .7; display: block; max-width: 22ch; }
+  tbody th { font-family: ui-monospace, monospace; white-space: nowrap; }
+  button { font: inherit; background: none; border: 1px solid var(--accent); color: var(--ink); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  button.on { background: var(--accent); color: var(--bg); }
+  td small { display: block; opacity: .6; margin-top: 4px; }
+</style>
+</head>
+<body>
+<h1>Halcyon voice audition</h1>
+<p>Kokoro-82M, rendered locally for free. Each row is one voice reading the same lines. Pick one voice for each of the four suspects and one for the narrator.</p>
+<div class="wrap"><table>
+<thead><tr><th>Voice</th>{{HEAD}}</tr></thead>
+<tbody>
+{{ROWS}}
+</tbody>
+</table></div>
+<script>
+  const player = new Audio();
+  let current = null;
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-src]"); if (!b) return;
+    if (current) current.classList.remove("on");
+    if (current === b && !player.paused) { player.pause(); current = null; return; }
+    player.src = b.dataset.src; player.play().catch(() => {}); b.classList.add("on"); current = b;
+  });
+  player.addEventListener("ended", () => { if (current) current.classList.remove("on"); current = null; });
+</script>
+</body>
+</html>

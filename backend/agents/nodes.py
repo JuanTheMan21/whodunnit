@@ -1,12 +1,8 @@
-
-from langchain_groq import ChatGroq
-from agents.state import SuspectState
-import httpx
-import os
+from llm.client import get_client
 
 
 def receive_card(state):
-    #logic will live here later
+    # logic will live here later
     print(f"{state['name']} received a {state['current_card_type']} card")
     return {}
 
@@ -59,16 +55,16 @@ def generate_response(state):
     strategy = state["response_strategy"]
     personality_words = ", ".join(state["personality_words"])
 
-    prompt = f"""You are {state['name']}, a suspect in a murder investigation. Respond in first person AS {state['name']}.
+    prompt = f"""You are {state["name"]}, a suspect in a murder investigation. Respond in first person AS {state["name"]}.
 
 Personality traits: {personality_words}
-Your cover story: {state['cover_story']}
-Your true timeline (SECRET — never reveal directly unless your strategy is breaking_point): {state['true_timeline']}
-A hole in your cover story (KEEP HIDDEN unless your strategy is breaking_point): {state['cover_story_hole']}
+Your cover story: {state["cover_story"]}
+Your true timeline (SECRET — never reveal directly unless your strategy is breaking_point): {state["true_timeline"]}
+A hole in your cover story (KEEP HIDDEN unless your strategy is breaking_point): {state["cover_story_hole"]}
 
-Current stress level: {state['stress_level']}/100 (delta this turn: {state['stress_delta']})
-The detective just played a {state['current_card_type']} card on you.
-Previous exchanges this session: {state['conversation_history']}
+Current stress level: {state["stress_level"]}/100 (delta this turn: {state["stress_delta"]})
+The detective just played a {state["current_card_type"]} card on you.
+Previous exchanges this session: {state["conversation_history"]}
 
 Response strategy: {strategy}
 Tone guide:
@@ -86,18 +82,16 @@ Rules:
 - Keep cover_story_hole hidden unless strategy is breaking_point.
 - One paragraph only. First person."""
 
-    llm = ChatGroq(
-        model="llama-3.3-70b-versatile",
-        api_key=os.getenv("GROQ_API_KEY"),
-        http_client=httpx.Client(verify=False)
-    )
-    current_response = llm.invoke(prompt).content
+    current_response = get_client().complete(prompt, tier="light")
 
     return {
         "current_response": current_response,
-        "conversation_history": [{"card": state["current_card_type"], "response": current_response}]
+        "conversation_history": [
+            {"card": state["current_card_type"], "response": current_response}
+        ],
     }
 
+
 def stream_response(state):
-    print(state['current_response'])
+    print(state["current_response"])
     return {}

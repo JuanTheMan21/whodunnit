@@ -1,16 +1,15 @@
-from typing import TypedDict
-from typing import Annotated , Optional
 from operator import add
+from typing import Annotated, TypedDict
 
 
 class SuspectState(TypedDict):
-    suspect_id : str
-    name : str
+    suspect_id: str
+    name: str
     cover_story: str
-    current_card_type : str
-    stress_level : int
-    conversation_history : Annotated[list[str], add]
-    current_response : str
+    current_card_type: str
+    stress_level: int
+    conversation_history: Annotated[list[str], add]
+    current_response: str
     is_killer: bool
     stress_delta: int
     true_timeline: str
@@ -18,5 +17,5 @@ class SuspectState(TypedDict):
     personality_words: list[str]
     lies_told: list[str]
     contradictions_caught: int
-    current_clue: Optional[str]
+    current_clue: str | None
     response_strategy: str

@@ -1,0 +1,48 @@
+# Tooling configuration only. WHODUNIT is not packaged or installed —
+# dependencies stay in backend/requirements.txt and requirements-dev.txt.
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [
+    "backend/venv",
+    "frontend/node_modules",
+    "chroma_db",
+    "corpus",
+    ".claude/skills",   # vendored third-party skill scripts — not our code
+]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "I",    # import sorting
+    "UP",   # pyupgrade — keeps the PEP-604/585 style consistent
+    "B",    # bugbear
+    "SIM",  # simplify
+    "RUF",  # ruff-specific
+]
+ignore = [
+    "E501",    # line length is formatter-enforced, not lint-enforced
+    "B008",    # FastAPI's Depends()/BackgroundTasks in defaults is idiomatic
+    "RUF001",  # the docs and prompts use unicode dashes deliberately
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Sandbox scripts are run directly and print rather than return.
+"phase_3_5_test/*" = ["T201"]
+"backend/tests/*" = ["T201", "S101"]
+"backend/rag/fetch_summaries.py" = ["T201"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["agents", "game", "llm", "rag", "generator"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+python_files = ["test_*.py", "*_test.py"]
+addopts = "-q --strict-markers"
+markers = [
+    "integration: needs a live server, network, or GROQ_API_KEY. Excluded in CI.",
+]

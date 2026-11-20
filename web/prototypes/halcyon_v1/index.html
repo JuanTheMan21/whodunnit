@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Halcyon Relay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@300;400;900&family=Archivo:wdth,wght@62..125,400..800&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Tokens. Palette is the v4 THEME (the design reference for this prototype); semantic tokens switch light/dark. */
+:root {
+  --field: #86b5a6; --field-2: #6a9a8b; --field-ink: #17302b; --night: #0d1c22; --night-2: #16303a;
+  --ink: #101417; --paper: #f4f1e8; --lamp: #ee7b2f; --lamp-ink: #2a1305;
+  --s-dex: #d1a24a; --s-nadia: #9bc28a; --s-june: #e3d6c0; --s-rafe: #7d95c4;
+  --hatch: #1d3a46; --shade: rgba(7, 14, 18, .82); --rule: rgba(16, 20, 23, .22);
+  --f-cut: "Londrina Solid", "Arial Black", Impact, sans-serif;
+  --f-read: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-type: "Courier Prime", "Courier New", monospace;
+  --shadow: 0 12px 24px -12px rgba(0, 0, 0, .6);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  --tap: 44px; --gutter: 16px; --col: 560px;
+  --t-xs: 11px; --t-sm: 13.5px; --t-md: 15px; --t-lg: 20px; --t-xl: 28px;
+  color-scheme: light dark;
+  --bg: var(--paper); --fg: var(--ink); --surface: color-mix(in srgb, var(--field) 30%, var(--paper));
+  --muted: var(--field-ink); --edge: var(--ink); --hatch-a: var(--field); --hatch-b: var(--field-2);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--night); --fg: var(--paper); --surface: var(--night-2); --muted: var(--field);
+    --edge: var(--night-2); --hatch-a: var(--night-2); --hatch-b: var(--hatch);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: var(--night); --fg: var(--paper); --surface: var(--night-2); --muted: var(--field);
+  --edge: var(--night-2); --hatch-a: var(--night-2); --hatch-b: var(--hatch);
+}
+[fill="var(--ink)"] { fill: var(--ink); } [fill="var(--paper)"] { fill: var(--paper); } [fill="var(--lamp)"] { fill: var(--lamp); }
+[stroke="var(--ink)"] { stroke: var(--ink); } [stroke="var(--paper)"] { stroke: var(--paper); } [stroke="var(--lamp)"] { stroke: var(--lamp); }
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: var(--t-md)/1.5 var(--f-read); overflow-x: hidden; }
+::selection { background: var(--lamp); color: var(--lamp-ink); }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+button:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.cut { font-family: var(--f-cut); font-weight: 900; letter-spacing: .01em; line-height: .9; text-transform: uppercase; }
+.label { font: 700 var(--t-xs)/1.1 var(--f-read); font-stretch: 75%; letter-spacing: .14em; text-transform: uppercase; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.boot { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; align-content: center; gap: var(--sp-3); padding: var(--gutter); text-align: center; background: var(--night); color: var(--field); font: 900 var(--t-xl)/1 var(--f-cut); text-transform: uppercase; }
+.boot p { margin: 0; max-width: 40ch; font: var(--t-md)/1.4 var(--f-read); text-transform: none; color: var(--paper); }
+.disc { position: relative; width: 48px; flex: none; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: end center; overflow: hidden; }
+.disc > svg:first-child { width: 84%; height: auto; }
+.cracks { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cracks path { fill: none; stroke: var(--paper); stroke-width: 3; stroke-linejoin: bevel; opacity: 0; }
+.cracks path.on { opacity: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: var(--tap); padding: var(--sp-1) var(--sp-4) 0; font: 900 19px/1 var(--f-cut); text-transform: uppercase; background: var(--paper); color: var(--ink); box-shadow: var(--shadow), inset 0 0 0 2px var(--ink); transition: transform .2s var(--ease); }
+.btn.lamp { background: var(--lamp); color: var(--ink); }
+.btn.dark { background: var(--ink); color: var(--paper); box-shadow: var(--shadow); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.ibtn { width: var(--tap); height: var(--tap); display: grid; place-items: center; flex: none; border: 2px solid currentColor; font: 900 24px/1 var(--f-cut); }
+.ibtn svg { width: 22px; height: 22px; }
+.ibtn[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+<link rel="stylesheet" href="intro.css">
+<link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="modal.css">
+</head>
+<body>
+<div id="boot" class="boot" role="status">Loading the case file</div>
+
+<div id="stage" class="stage" hidden>
+  <div id="scenes"></div>
+  <div class="snd-slot" id="sndTop"></div>
+  <button class="skip chip" id="skip" type="button" data-act="skip">Skip</button>
+  <div class="stage-ui">
+    <div class="ticks" id="ticks" role="img"></div>
+    <button class="next" id="next" type="button" data-act="next">Next</button>
+  </div>
+</div>
+
+<div class="app" id="app" hidden></div>
+<div id="layer"></div>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="case.js"></script>
+<script src="art.js"></script>
+<script src="voice.js"></script>
+<script src="intro.js"></script>
+<script src="engine.js"></script>
+<script src="modals.js"></script>
+<script src="board.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<title>Masala Voice Audition</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Courier+Prime:wght@400;700&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: one strip per spoken line, each take a paper chip you tap to hear; the cut-paper look of the game. */
+:root {
+  --bg: #f3ead3; --paper: #fffaf0; --ink: #15191c; --muted: #5d625e; --line: #d8cba8;
+  --accent: #b02c1b; --teal: #146460; --gold: #f2b01e; --chip: #fffdf6;
+  --cut: "Londrina Solid", "Archivo", system-ui, sans-serif;
+  --body: "Archivo", system-ui, sans-serif;
+  --type: "Courier Prime", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b1719; --paper: #14272c; --ink: #f2ead8; --muted: #a6b1ad; --line: #2a464d;
+  --accent: #ff6a52; --teal: #4fc7bf; --gold: #f2b01e; --chip: #1a3238; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0b1719; --paper: #14272c; --ink: #f2ead8; --muted: #a6b1ad; --line: #2a464d;
+  --accent: #ff6a52; --teal: #4fc7bf; --gold: #f2b01e; --chip: #1a3238; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px }
+main { max-width: 980px; margin: 0 auto; display: grid; gap: 22px }
+h1 { font-family: var(--cut); font-weight: 900; font-size: clamp(34px, 7vw, 56px); line-height: 1; margin: 0; text-wrap: balance }
+.kicker { font-family: var(--type); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 13px; color: var(--accent); margin: 0 0 6px }
+.lede { max-width: 64ch; margin: 8px 0 0; color: var(--muted) }
+.legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px }
+.eng { background: var(--paper); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 14px 16px; min-width: 0 }
+.eng h2 { font-family: var(--cut); font-size: 26px; margin: 0 0 4px }
+.eng p { margin: 0; font-size: 14px; color: var(--muted) }
+.eng .num { font-family: var(--type); font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 700 }
+.line { background: var(--paper); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 16px; display: grid; gap: 12px; min-width: 0 }
+.who { font-family: var(--type); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 12px; color: var(--teal) }
+.said { font-size: 18px; font-weight: 700; margin: 0; max-width: 70ch }
+.group { display: grid; gap: 6px }
+.glabel { font-family: var(--type); font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase }
+.chips { display: flex; flex-wrap: wrap; gap: 8px }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px 6px 8px; background: var(--chip);
+  border: 2px solid var(--ink); border-radius: 3px; font: 700 14px var(--body); color: var(--ink); cursor: pointer }
+.chip:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--ink) }
+.chip:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.chip .tri { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; flex: none }
+.chip .tri::after { content: ""; border-left: 8px solid var(--chip); border-block: 5px solid transparent; margin-left: 2px }
+.chip.playing { background: var(--gold); color: #15191c; border-color: #15191c }
+.chip.playing .tri { background: #15191c }
+.chip.playing .tri::after { border: 0; width: 8px; height: 8px; background: var(--gold); margin: 0 }
+.star { min-width: 44px; min-height: 44px; border: 2px dashed var(--line); background: transparent; color: var(--muted); font-size: 20px; cursor: pointer; border-radius: 3px }
+.star[aria-pressed="true"] { border: 2px solid var(--accent); color: var(--accent) }
+.pair { display: inline-flex; gap: 4px }
+.picks { position: sticky; bottom: 12px; background: var(--ink); color: var(--bg); padding: 12px 16px; border-radius: 3px; font-family: var(--type); font-size: 14px }
+.picks b { color: var(--gold) }
+@media (prefers-reduced-motion: reduce) { .chip:hover { transform: none } }
+</style>
+
+<main>
+  <header>
+    <p class="kicker">Murder on Masala Masters &middot; voice audition</p>
+    <h1>Who should voice Studio&nbsp;4?</h1>
+    <p class="lede">Five lines from the case, read by every candidate. Tap a chip to hear it, and tap the star next to the takes you like. Your stars stay in this browser; tell me the ones you picked.</p>
+  </header>
+
+  <section class="legend" aria-label="The two engines">
+    <div class="eng"><h2>Kokoro</h2><p>What the game uses now. Fast: a whole case renders in about <span class="num">1 min</span> on your laptop. Tried with its four Indian voices, reading English with English pronunciation (&ldquo;en&rdquo;) and with Hindi pronunciation rules (&ldquo;hi&rdquo;).</p></div>
+    <div class="eng"><h2>Chatterbox</h2><p>Free (MIT), with an emotion dial. &ldquo;Drama&rdquo; turns it up. &ldquo;Indian clone&rdquo; copies the timbre of a Kokoro Indian voice. On your CPU it took <span class="num">~87&times;</span> real time; the RTX 3050 would be far faster once the GPU build of PyTorch is installed.</p></div>
+  </section>
+
+  <div id="lines"></div>
+  <div class="picks" id="picks" aria-live="polite">No picks yet.</div>
+</main>
+
+<script>
+const LINES = [
+  { id: "narrator", who: "Narrator", text: "Three things were in reach of everyone that night: the cleaver, a rolling pin and the pressure cooker. Only one of them killed him." },
+  { id: "feba", who: "Feba John", text: "At my station in the Studio Kitchen, guarding my dessert." },
+  { id: "emran", who: "Emran Hashmi", text: "The pressure cooker. My biryani was on the boil." },
+  { id: "juan", who: "Juan Antony", text: "Bob. We were in the Spice Pantry, checking the prawns for the final." },
+  { id: "bob", who: "Bob", text: "A rolling pin, course. Bob always has one." },
+];
+const GROUPS = [
+  { label: "Kokoro", takes: [
+    ["kokoro_cast_now", "Current cast"], ["kokoro_hf_alpha_en", "Indian F1 (en)"], ["kokoro_hf_beta_en", "Indian F2 (en)"],
+    ["kokoro_hm_omega_en", "Indian M1 (en)"], ["kokoro_hm_psi_en", "Indian M2 (en)"], ["kokoro_hm_omega_hi", "Indian M1 (hi)"], ["kokoro_hf_alpha_hi", "Indian F1 (hi)"] ] },
+  { label: "Chatterbox", takes: [
+    ["cb_stock", "Stock"], ["cb_stock_drama", "Stock, drama"], ["cb_indian_clone", "Indian clone"], ["cb_indian_drama", "Indian clone, drama"] ] },
+];
+const KEY = "masala_audition_picks";
+let picks = {};
+try { picks = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { picks = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) { /* storage blocked: picks last this visit only */ } };
+
+const audio = new Audio(); let current = null;
+audio.addEventListener("ended", () => { if (current) current.classList.remove("playing"); current = null; });
+
+function play(btn, file) {
+  if (current === btn) { audio.pause(); btn.classList.remove("playing"); current = null; return; }
+  if (current) current.classList.remove("playing");
+  audio.src = file; audio.currentTime = 0;
+  audio.play().then(() => { btn.classList.add("playing"); current = btn; }).catch(() => { btn.classList.remove("playing"); });
+}
+
+function renderPicks() {
+  const list = Object.keys(picks).filter((k) => picks[k]).map((k) => {
+    const [line, take] = k.split("|"); const L = LINES.find((x) => x.id === line);
+    const T = GROUPS.flatMap((g) => g.takes.map((t) => [t[0], g.label + " " + t[1]])).find((t) => t[0] === take);
+    return `${L ? L.who : line}: ${T ? T[1] : take}`;
+  });
+  document.getElementById("picks").innerHTML = list.length ? "<b>Your picks</b> &middot; " + list.join(" &middot; ") : "No picks yet. Star the takes you like.";
+}
+
+const host = document.getElementById("lines");
+host.style.display = "grid"; host.style.gap = "16px";
+for (const L of LINES) {
+  const card = document.createElement("article"); card.className = "line";
+  card.innerHTML = `<div class="who">${L.who}</div><p class="said">&ldquo;${L.text}&rdquo;</p>`;
+  for (const G of GROUPS) {
+    const g = document.createElement("div"); g.className = "group";
+    g.innerHTML = `<div class="glabel">${G.label}</div>`;
+    const chips = document.createElement("div"); chips.className = "chips";
+    for (const [take, name] of G.takes) {
+      const pair = document.createElement("span"); pair.className = "pair";
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip";
+      b.innerHTML = `<span class="tri" aria-hidden="true"></span>${name}`;
+      b.setAttribute("aria-label", `Play ${name} reading ${L.who}`);
+      b.addEventListener("click", () => play(b, `${take}_${L.id}.mp3`));
+      const k = `${L.id}|${take}`;
+      const s = document.createElement("button"); s.type = "button"; s.className = "star"; s.textContent = "★";
+      s.setAttribute("aria-label", `Star ${name} for ${L.who}`); s.setAttribute("aria-pressed", picks[k] ? "true" : "false");
+      s.addEventListener("click", () => { picks[k] = !picks[k]; s.setAttribute("aria-pressed", picks[k] ? "true" : "false"); save(); renderPicks(); });
+      pair.append(b, s); chips.append(pair);
+    }
+    g.append(chips); card.append(g);
+  }
+  host.append(card);
+}
+renderPicks();
+</script>

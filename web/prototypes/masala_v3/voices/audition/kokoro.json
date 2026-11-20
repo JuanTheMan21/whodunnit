@@ -1,0 +1,317 @@
+[
+ {
+  "engine": "kokoro",
+  "take": "cast_now",
+  "voice": "am_michael",
+  "line": "narrator",
+  "file": "kokoro_cast_now_narrator.mp3",
+  "secs": 9.3,
+  "render_s": 6.7
+ },
+ {
+  "engine": "kokoro",
+  "take": "cast_now",
+  "voice": "af_bella",
+  "line": "feba",
+  "file": "kokoro_cast_now_feba.mp3",
+  "secs": 4.3,
+  "render_s": 2.1
+ },
+ {
+  "engine": "kokoro",
+  "take": "cast_now",
+  "voice": "am_fenrir",
+  "line": "emran",
+  "file": "kokoro_cast_now_emran.mp3",
+  "secs": 3.3,
+  "render_s": 1.6
+ },
+ {
+  "engine": "kokoro",
+  "take": "cast_now",
+  "voice": "am_eric",
+  "line": "juan",
+  "file": "kokoro_cast_now_juan.mp3",
+  "secs": 4.0,
+  "render_s": 2.8
+ },
+ {
+  "engine": "kokoro",
+  "take": "cast_now",
+  "voice": "am_puck",
+  "line": "bob",
+  "file": "kokoro_cast_now_bob.mp3",
+  "secs": 3.1,
+  "render_s": 2.0
+ },
+ {
+  "engine": "kokoro",
+  "take": "hf_alpha_en",
+  "voice": "hf_alpha",
+  "line": "narrator",
+  "file": "kokoro_hf_alpha_en_narrator.mp3",
+  "secs": 8.3,
+  "render_s": 7.0
+ },
+ {
+  "engine": "kokoro",
+  "take": "hf_alpha_en",
+  "voice": "hf_alpha",
+  "line": "feba",
+  "file": "kokoro_hf_alpha_en_feba.mp3",
+  "secs": 4.6,
+  "render_s": 1.9
+ },
+ {
+  "engine": "kokoro",
+  "take": "hf_alpha_en",
+  "voice": "hf_alpha",
+  "line": "emran",
+  "file": "kokoro_hf_alpha_en_emran.mp3",
+  "secs": 4.0,
+  "render_s": 1.6
+ },
+ {
+  "engine": "kokoro",
+  "take": "hf_alpha_en",
+  "voice": "hf_alpha",
+  "line": "juan",
+  "file": "kokoro_hf_alpha_en_juan.mp3",
+  "secs": 4.8,
+  "render_s": 2.2
+ },
+ {
+  "engine": "kokoro",
+  "take": "hf_alpha_en",
+  "voice": "hf_alpha",
+  "line": "bob",
+  "file": "kokoro_hf_alpha_en_bob.mp3",
+  "secs": 4.0,
+  "render_s": 1.7
+ },
+ {
+  "engine": "kokoro",
+  "take": "hf_beta_en",
+  "voice": "hf_beta",
+  "line": "narrator",
+  "file": "kokoro_hf_beta_en_narrator.mp3",
+  "secs": 7.7,
+  "render_s": 5.7
+ },
+ {
+  "engine": "kokoro",
+  "take": "hf_beta_en",
+  "voice": "hf_beta",
+  "line": "feba",
+  "file": "kokoro_hf_beta_en_feba.mp3",
+  "secs": 4.2,
+  "render_s": 1.8
+ },
+ {
+  "engine": "kokoro",
+  "take": "hf_beta_en",
+  "voice": "hf_beta",
+  "line": "emran",
+  "file": "kokoro_hf_beta_en_emran.mp3",
+  "secs": 3.7,
+  "render_s": 1.7
+ },
+ {
+  "engine": "kokoro",
+  "take": "hf_beta_en",
+  "voice": "hf_beta",
+  "line": "juan",
+  "file": "kokoro_hf_beta_en_juan.mp3",
+  "secs": 4.5,
+  "render_s": 1.7
+ },
+ {
+  "engine": "kokoro",
+  "take": "hf_beta_en",
+  "voice": "hf_beta",
+  "line": "bob",
+  "file": "kokoro_hf_beta_en_bob.mp3",
+  "secs": 3.4,
+  "render_s": 1.2
+ },
+ {
+  "engine": "kokoro",
+  "take": "hm_omega_en",
+  "voice": "hm_omega",
+  "line": "narrator",
+  "file": "kokoro_hm_omega_en_narrator.mp3",
+  "secs": 8.5,
+  "render_s": 5.8
+ },
+ {
+  "engine": "kokoro",
+  "take": "hm_omega_en",
+  "voice": "hm_omega",
+  "line": "feba",
+  "file": "kokoro_hm_omega_en_feba.mp3",
+  "secs": 4.6,
+  "render_s": 2.2
+ },
+ {
+  "engine": "kokoro",
+  "take": "hm_omega_en",
+  "voice": "hm_omega",
+  "line": "emran",
+  "file": "kokoro_hm_omega_en_emran.mp3",
+  "secs": 4.0,
+  "render_s": 1.6
+ },
+ {
+  "engine": "kokoro",
+  "take": "hm_omega_en",
+  "voice": "hm_omega",
+  "line": "juan",
+  "file": "kokoro_hm_omega_en_juan.mp3",
+  "secs": 4.8,
+  "render_s": 1.8
+ },
+ {
+  "engine": "kokoro",
+  "take": "hm_omega_en",
+  "voice": "hm_omega",
+  "line": "bob",
+  "file": "kokoro_hm_omega_en_bob.mp3",
+  "secs": 4.0,
+  "render_s": 1.5
+ },
+ {
+  "engine": "kokoro",
+  "take": "hm_psi_en",
+  "voice": "hm_psi",
+  "line": "narrator",
+  "file": "kokoro_hm_psi_en_narrator.mp3",
+  "secs": 8.4,
+  "render_s": 5.4
+ },
+ {
+  "engine": "kokoro",
+  "take": "hm_psi_en",
+  "voice": "hm_psi",
+  "line": "feba",
+  "file": "kokoro_hm_psi_en_feba.mp3",
+  "secs": 4.6,
+  "render_s": 1.7
+ },
+ {
+  "engine": "kokoro",
+  "take": "hm_psi_en",
+  "voice": "hm_psi",
+  "line": "emran",
+  "file": "kokoro_hm_psi_en_emran.mp3",
+  "secs": 3.9,
+  "render_s": 1.5
+ },
+ {
+  "engine": "kokoro",
+  "take": "hm_psi_en",
+  "voice": "hm_psi",
+  "line": "juan",
+  "file": "kokoro_hm_psi_en_juan.mp3",
+  "secs": 4.7,
+  "render_s": 1.8
+ },
+ {
+  "engine": "kokoro",
+  "take": "hm_psi_en",
+  "voice": "hm_psi",
+  "line": "bob",
+  "file": "kokoro_hm_psi_en_bob.mp3",
+  "secs": 3.9,
+  "render_s": 1.4
+ },
+ {
+  "engine": "kokoro",
+  "take": "hm_omega_hi",
+  "voice": "hm_omega",
+  "line": "narrator",
+  "file": "kokoro_hm_omega_hi_narrator.mp3",
+  "secs": 8.4,
+  "render_s": 5.2
+ },
+ {
+  "engine": "kokoro",
+  "take": "hm_omega_hi",
+  "voice": "hm_omega",
+  "line": "feba",
+  "file": "kokoro_hm_omega_hi_feba.mp3",
+  "secs": 4.8,
+  "render_s": 1.8
+ },
+ {
+  "engine": "kokoro",
+  "take": "hm_omega_hi",
+  "voice": "hm_omega",
+  "line": "emran",
+  "file": "kokoro_hm_omega_hi_emran.mp3",
+  "secs": 4.0,
+  "render_s": 1.6
+ },
+ {
+  "engine": "kokoro",
+  "take": "hm_omega_hi",
+  "voice": "hm_omega",
+  "line": "juan",
+  "file": "kokoro_hm_omega_hi_juan.mp3",
+  "secs": 4.8,
+  "render_s": 1.8
+ },
+ {
+  "engine": "kokoro",
+  "take": "hm_omega_hi",
+  "voice": "hm_omega",
+  "line": "bob",
+  "file": "kokoro_hm_omega_hi_bob.mp3",
+  "secs": 3.9,
+  "render_s": 1.3
+ },
+ {
+  "engine": "kokoro",
+  "take": "hf_alpha_hi",
+  "voice": "hf_alpha",
+  "line": "narrator",
+  "file": "kokoro_hf_alpha_hi_narrator.mp3",
+  "secs": 8.2,
+  "render_s": 3.4
+ },
+ {
+  "engine": "kokoro",
+  "take": "hf_alpha_hi",
+  "voice": "hf_alpha",
+  "line": "feba",
+  "file": "kokoro_hf_alpha_hi_feba.mp3",
+  "secs": 4.8,
+  "render_s": 1.8
+ },
+ {
+  "engine": "kokoro",
+  "take": "hf_alpha_hi",
+  "voice": "hf_alpha",
+  "line": "emran",
+  "file": "kokoro_hf_alpha_hi_emran.mp3",
+  "secs": 4.0,
+  "render_s": 1.5
+ },
+ {
+  "engine": "kokoro",
+  "take": "hf_alpha_hi",
+  "voice": "hf_alpha",
+  "line": "juan",
+  "file": "kokoro_hf_alpha_hi_juan.mp3",
+  "secs": 4.8,
+  "render_s": 1.8
+ },
+ {
+  "engine": "kokoro",
+  "take": "hf_alpha_hi",
+  "voice": "hf_alpha",
+  "line": "bob",
+  "file": "kokoro_hf_alpha_hi_bob.mp3",
+  "secs": 3.9,
+  "render_s": 1.4
+ }
+]

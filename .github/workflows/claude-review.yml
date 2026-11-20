@@ -1,0 +1,66 @@
+name: Claude PR review
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+# Never let an advisory review block a merge, and never let a missing secret
+# turn the PR red.
+jobs:
+  review:
+    name: Claude review
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    # Skips silently until ANTHROPIC_API_KEY exists — see docs/GITHUB.md.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check for API key
+        id: key
+        run: |
+          if [ -n "${{ secrets.ANTHROPIC_API_KEY }}" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "ANTHROPIC_API_KEY is not set — skipping. See docs/GITHUB.md." \
+              >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Review
+        if: steps.key.outputs.present == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Review this pull request against the conventions in CLAUDE.md and the
+            design in docs/SPEC.md. This repository has specific rules that matter
+            more than generic advice:
+
+            1. Server-only fields (killer_id, true_timeline, alibi,
+               alibi_witness_id, cover_story_hole) must never appear in a response
+               payload before /accuse succeeds.
+            2. If docs/SPEC.md is FROZEN, code must conform to it. Flag any
+               disagreement as a code bug, never as a reason to change the spec.
+               If SPEC is DRAFT, flag any code that silently settles something
+               listed under "Open Decisions".
+            3. phase_3_5_test/ must not import from or write to backend/.
+            4. Python files should stay under 200 lines.
+            5. verify=False on Groq httpx clients is an intentional corporate
+               proxy workaround. Do not flag it as a security bug.
+            6. Grounded generation (true_timeline / cover_story) and RAG (the
+               mystery corpus) are different things. Flag any code or comment
+               that conflates them.
+
+            Report only findings you are confident about, most severe first. If
+            the change is clean, say so in one line rather than manufacturing
+            nitpicks.

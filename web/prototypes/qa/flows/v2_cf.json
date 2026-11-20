@@ -1,0 +1,149 @@
+{
+ "name": "v2_cf",
+ "steps": [
+  {
+   "name": "gate",
+   "act": "tap",
+   "sel": "#go-silent",
+   "wait": "scene:intro",
+   "audit": false
+  },
+  {
+   "name": "intro_end",
+   "call": "intro.end"
+  },
+  {
+   "name": "hub",
+   "act": "tap",
+   "sel": "#cta",
+   "scene_change": true
+  },
+  {
+   "name": "cf_hub_snap",
+   "act": "eval",
+   "js": "(() => { window.__qa_snap = JSON.stringify([window.__qa.view(), F.goCount, window.__qa_scene]); return true; })()",
+   "expect": true,
+   "wait": "none",
+   "audit": false,
+   "shot": false
+  },
+  {
+   "name": "cf_hub_open",
+   "act": "tap",
+   "sel": "#file"
+  },
+  {
+   "name": "cf_hub_open_ok",
+   "act": "eval",
+   "js": "window.__qa.caseFile()",
+   "kind": "casefile",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.open && r.sections.length === 5 && r.scroll === 0 ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "cf_hub_drag",
+   "act": "drag",
+   "from": [
+    0.5,
+    0.78
+   ],
+   "to": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "name": "cf_hub_scrolled",
+   "act": "eval",
+   "js": "window.__qa.caseFile()",
+   "kind": "casefile",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.open && r.scroll > 0 ? true : 'the case file did not scroll: ' + JSON.stringify(r)"
+  },
+  {
+   "name": "cf_hub_map",
+   "call": "casefile.scrollTo",
+   "args": [
+    "map"
+   ]
+  },
+  {
+   "name": "cf_hub_crew",
+   "call": "casefile.scrollTo",
+   "args": [
+    "crew"
+   ]
+  },
+  {
+   "name": "cf_hub_evidence",
+   "call": "casefile.scrollTo",
+   "args": [
+    "evidence"
+   ]
+  },
+  {
+   "name": "cf_hub_job",
+   "call": "casefile.scrollTo",
+   "args": [
+    "job"
+   ]
+  },
+  {
+   "name": "cf_hub_close",
+   "act": "tap",
+   "target": "modal.Close"
+  },
+  {
+   "name": "cf_hub_unchanged",
+   "act": "eval",
+   "js": "window.__qa_snap === JSON.stringify([window.__qa.view(), F.goCount, window.__qa_scene])",
+   "kind": "state-changed",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r === true ? true : 'game state or scene changed'"
+  },
+  {
+   "name": "room_studio",
+   "act": "tap",
+   "target": "hub.room:Studio Kitchen",
+   "scene_change": true
+  },
+  {
+   "name": "weapons_present",
+   "act": "eval",
+   "js": "window.__qa.state()",
+   "kind": "weapons",
+   "wait": "none",
+   "audit": false,
+   "shot": true,
+   "assert": "(r) => JSON.stringify(r.reach.map((x) => x[0])) === JSON.stringify(['cleaver', 'rollingpin', 'pressurecooker']) && r.reach.every((x) => x[1] && !x[2]) ? true : 'weapon props missing or pickable: ' + JSON.stringify(r.reach)"
+  },
+  {
+   "name": "chooser_scene",
+   "call": "scene.go",
+   "args": [
+    "board",
+    {
+     "from": "hub"
+    }
+   ]
+  },
+  {
+   "name": "chooser_open",
+   "act": "tap",
+   "target": "board.slot:1"
+  },
+  {
+   "name": "hub_back",
+   "call": "scene.go",
+   "args": [
+    "hub"
+   ]
+  }
+ ]
+}

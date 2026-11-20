@@ -1,10 +1,14 @@
-fastapi==0.115.0
-uvicorn==0.30.6
-python-dotenv==1.0.1
-langchain-groq==0.2.1
-langchain-core==0.3.0
-langgraph==0.2.28
-httpx==0.27.2
+# Direct dependencies only, pinned to the versions backend/venv runs (pip freeze, 2026-11-08); transitive deps resolve freely.
+
+fastapi==0.136.3
+uvicorn==0.49.0
+python-dotenv==1.2.2
+langgraph==1.2.4
+httpx==0.28.1
 pydantic==2.9.2
-websockets==13.1
-wikipedia-api==0.6.0
+websockets==15.0.1
+wikipedia-api==0.15.0
+
+# RAG stack - chromadb pulls in torch, so this install is large and slow.
+chromadb==1.5.9
+sentence-transformers==5.5.1

@@ -1,0 +1,112 @@
+[
+  {
+    "key": "intro.1",
+    "voice": "narrator",
+    "text": "Halcyon Relay. Saturn orbit, day 212. The Dark on Halcyon Relay Then the lights went out."
+  },
+  {
+    "key": "intro.2",
+    "voice": "narrator",
+    "text": "Tomas Reyne, 54, station chief. Four modules: Hydroponics, Comms, the Galley and Engineering. When the lights came back he was slumped at the Comms desk, as if he had fallen in the dark. Nobody believes he fell."
+  },
+  {
+    "key": "intro.3",
+    "voice": "narrator",
+    "text": "Four crew aboard, and no ship docked in nine days. Look at their hands: spore pollen on three of them, reactor grease on one."
+  },
+  {
+    "key": "intro.4",
+    "voice": "narrator",
+    "text": "Six exhibits. Three things were in reach of everyone that night: the wrench, a torch and the extinguisher. Hydroponics mists its floor every time the power cycles."
+  },
+  {
+    "key": "intro.5",
+    "voice": "narrator",
+    "text": "Everyone lies once. Find where he was killed, with what, and the mark the killer carries: spore pollen, reactor grease or frost burn. Then name who."
+  },
+  {
+    "key": "dex.where",
+    "voice": "dex",
+    "text": "Engineering, at the breakers. I got the power back."
+  },
+  {
+    "key": "dex.with",
+    "voice": "dex",
+    "text": "Couldn't tell you. It was pitch black."
+  },
+  {
+    "key": "dex.grab",
+    "voice": "dex",
+    "text": "First thing I did. You don't go near a reactor blind."
+  },
+  {
+    "key": "nadia.where",
+    "voice": "nadia",
+    "text": "Hydroponics. Where else would I be?"
+  },
+  {
+    "key": "nadia.with",
+    "voice": "nadia",
+    "text": "Tomas, shouting about the cut list. I couldn't see him."
+  },
+  {
+    "key": "nadia.grab",
+    "voice": "nadia",
+    "text": "No. I know my racks in the dark."
+  },
+  {
+    "key": "june.where",
+    "voice": "june",
+    "text": "Hydroponics, picking feverfew for the med kit."
+  },
+  {
+    "key": "june.with",
+    "voice": "june",
+    "text": "Nobody. I was on my own."
+  },
+  {
+    "key": "june.grab",
+    "voice": "june",
+    "text": "Yes. Grabbed one from the Comms dock."
+  },
+  {
+    "key": "rafe.where",
+    "voice": "rafe",
+    "text": "Hydroponics, at the back with the mint."
+  },
+  {
+    "key": "rafe.with",
+    "voice": "rafe",
+    "text": "Couldn't see. I heard the chief shouting, and someone up a ladder rattling the lamps."
+  },
+  {
+    "key": "rafe.grab",
+    "voice": "rafe",
+    "text": "Course I did. Everyone did."
+  },
+  {
+    "key": "proof.dock",
+    "voice": "nadia",
+    "text": "Fine. I had a torch. So did everyone."
+  },
+  {
+    "key": "proof.locker",
+    "voice": "rafe",
+    "text": "I had a bottle, not a torch. Home-brew. Don't tell the chief. Well."
+  },
+  {
+    "key": "proof.desk",
+    "voice": "june",
+    "text": "I wanted to know why he kept saying no. I left before anyone came in."
+  },
+  {
+    "key": "proof.meter",
+    "voice": "dex",
+    "text": "I blacked out the station. Off the books, fixing her lamps. That's all I did."
+  },
+  {
+    "key": "confession",
+    "voice": "nadia",
+    "text": "When the lights went, he found me in the dark, shouting that the racks were being vented. Six years of seed lines, gone to save power. The torch was in my hand. Afterwards I carried him to Comms, so it would look like he fell at his desk."
+  }
+]

@@ -1,10 +1,10 @@
-import os
 import json
-import httpx
-from langchain_groq import ChatGroq
+
 from dotenv import load_dotenv
-from rag.retriever import query_corpus
+
+from llm.client import get_client
 from rag.case_variables import build_case_context
+from rag.retriever import query_corpus
 
 load_dotenv()
 
@@ -20,12 +20,6 @@ def fix_case(case: dict) -> dict:
 
 
 def generate_case() -> dict:
-    llm = ChatGroq(
-        model="llama-3.3-70b-versatile",
-        api_key=os.getenv("GROQ_API_KEY"),
-        http_client=httpx.Client(verify=False)
-    )
-
     context = build_case_context()
 
     rag_results = query_corpus(context["rag_query"], n_results=3)
@@ -33,12 +27,12 @@ def generate_case() -> dict:
 
     prompt = f"""You are generating a murder mystery case for an interactive game.
 
-GENRE: {context['genre'].replace('_', ' ').title()}
-WRITING STYLE INSTRUCTION: {context['writing_style']}
+GENRE: {context["genre"].replace("_", " ").title()}
+WRITING STYLE INSTRUCTION: {context["writing_style"]}
 
-SETTING: {context['setting']}
-VICTIM TYPE: {context['victim_type']}
-SUSPECT DYNAMIC: {context['suspect_flavour']}
+SETTING: {context["setting"]}
+VICTIM TYPE: {context["victim_type"]}
+SUSPECT DYNAMIC: {context["suspect_flavour"]}
 
 STYLE INSPIRATION — study the narrative structure, level of detail, and atmosphere 
 in these real mystery excerpts. Do not copy them. Let them inform your tone and specificity:
@@ -104,7 +98,7 @@ Return ONLY the JSON object below, no explanation, no markdown, no preamble:
   ]
 }}"""
 
-    response = llm.invoke(prompt).content.strip()
+    response = get_client().complete(prompt, tier="heavy").strip()
     if response.startswith("```"):
         response = response.split("```")[1]
         if response.startswith("json"):
@@ -120,13 +114,13 @@ if __name__ == "__main__":
     print(f"  Murder:   {case['murder']['method']} in {case['murder']['room']}")
     print(f"  Motive:   {case['murder']['motive']}")
     print(f"  Killer:   Suspect #{case['killer_id']}")
-    print(f"\nSUSPECTS:")
-    for s in case['suspects']:
-        tag = " ← KILLER" if s['id'] == case['killer_id'] else ""
+    print("\nSUSPECTS:")
+    for s in case["suspects"]:
+        tag = " ← KILLER" if s["id"] == case["killer_id"] else ""
         print(f"  [{s['id']}] {s['name']}, {s['age']} — {s['occupation']}{tag}")
-    print(f"\nCLUES:")
-    for c in case['clues']:
-        tag = " (RED HERRING)" if c['is_red_herring'] else " (REAL)"
+    print("\nCLUES:")
+    for c in case["clues"]:
+        tag = " (RED HERRING)" if c["is_red_herring"] else " (REAL)"
         print(f"  [{c['id']}] {c['room']}: {c['description']}{tag}")
-    print(f"\nFull JSON:")
+    print("\nFull JSON:")
     print(json.dumps(case, indent=2))

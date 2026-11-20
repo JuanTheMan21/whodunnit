@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Halcyon Feel Test</title>
+<meta name="theme-color" content="#0d1c22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Courier+Prime:wght@400;700&family=Londrina+Solid:wght@300;400;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="background:#0d1c22">
+<div id="stage" aria-hidden="true"></div>
+<div id="flash"></div>
+<div id="wipe"></div>
+<p id="cap" aria-live="polite"></p>
+<p id="hint" aria-live="polite"></p>
+<div id="safe" aria-hidden="true"></div>
+<button id="lost" class="btn big" type="button" hidden>Tap to resume</button>
+
+<div id="hud">
+  <button id="snd" class="btn small" type="button" aria-pressed="false">Sound off</button>
+  <button id="board" class="btn small" type="button" hidden>Board</button>
+  <button id="back" class="btn small" type="button" hidden>Back</button>
+  <button id="next" class="btn small" type="button" hidden>Next</button>
+  <button id="skip" class="btn small" type="button" hidden>Skip</button>
+</div>
+<button id="cta" class="btn big" type="button" hidden>Continue</button>
+
+<main id="gate">
+  <div class="gate-card">
+    <h1>Halcyon<br>Feel Test</h1>
+    <p class="kicker under">Case No. 0414 &middot; a feel test</p>
+    <p class="best">Best with sound.</p>
+    <div class="gate-btns">
+      <button id="go-sound" class="btn big ink" type="button">Sound on</button>
+      <button id="go-silent" class="btn big" type="button">Play silent</button>
+    </div>
+    <p class="fine">Tap or drag. Every voice line is also shown as text.</p>
+  </div>
+  <p id="loading" role="status">Loading the paper&hellip;</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.4.2/pixi.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="js/case_data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/paper.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/rig.js"></script>
+<script src="js/items.js"></script>
+<script src="js/intro_art.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/room_art.js"></script>
+<script src="js/search.js"></script>
+<script src="js/objection.js"></script>
+<script src="js/talk_plan.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/board_art.js"></script>
+<script src="js/board_strip.js"></script>
+<script src="js/board.js"></script>
+<script src="js/qa.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
