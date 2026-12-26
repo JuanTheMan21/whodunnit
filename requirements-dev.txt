@@ -3,10 +3,10 @@
 #
 # The py_lint hook silently no-ops until ruff is on PATH, so install this first.
 
-ruff==0.14.3
-pytest==8.4.2
-pytest-asyncio==1.2.0
+ruff==0.17.8
+pytest==9.2.0
+pytest-asyncio==1.5.0
 
 # Needed by backend/llm/client.py and its tests. Plain httpx against an
 # OpenAI-compatible /chat/completions; no langchain required.
-httpx==0.28.1
+httpx==0.29.0

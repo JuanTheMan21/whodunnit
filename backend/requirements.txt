@@ -1,4 +1,4 @@
 # Runtime deps for backend/ (the LLM client). Pinned direct deps only.
-httpx==0.28.1
+httpx==0.29.0
 # Optional: lets the integration test read backend/.env.
-python-dotenv==1.2.2
+python-dotenv==1.2.4
