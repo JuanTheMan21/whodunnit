@@ -19,6 +19,15 @@ DEVICES = [
         "touch": False,
     },
     {
+        "id": "galaxy_s",
+        "label": "Galaxy S 360x780 (Chromium, Android)",
+        "browser": "chromium",
+        "viewport": {"width": 360, "height": 780},
+        "touch": True,
+        "scale": 3,
+        "ua": "Mozilla/5.0 (Linux; Android 14; SM-S911B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+    },
+    {
         "id": "small_reduced",
         "label": "375x667 reduced motion (Chromium)",
         "browser": "chromium",
@@ -44,7 +53,9 @@ def context_kwargs(pw, dev: dict) -> dict:
         return kw
     kw = {"viewport": dev["viewport"], "device_scale_factor": 1}
     if dev.get("touch"):
-        kw.update(has_touch=True, is_mobile=True, device_scale_factor=2)
+        kw.update(has_touch=True, is_mobile=True, device_scale_factor=dev.get("scale", 2))
+    if dev.get("ua"):
+        kw["user_agent"] = dev["ua"]
     if dev.get("reduced_motion"):
         kw["reduced_motion"] = dev["reduced_motion"]
     return kw

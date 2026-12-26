@@ -1,423 +1,284 @@
 # WHODUNIT — Task Board
 
-> **Iteration 2 (2026-10-26):** automate the mechanic proof, then build the product.
-> **Loop:** `/prime` → `/build-task T2` → `/checkpoint` → `/clear`
+> **Iteration 3 (2026-11-20):** the game exists (`web/game`, Masala Masters). Now make cases
+> without a human, wrap the case in a game people return to, and launch for ₹0.
+> **Loop:** `/prime` → `/build-task T35` → `/checkpoint` → `/clear`
 >
 > One task per session. Never start a task whose dependencies are not 🟢.
 > Every **Done when** is a command that passes or fails. Nothing is "checked by reading".
+> Builders get a time box (90 min) and run QA on 2 devices while iterating, 5 at the end.
 
 ## Board
 
-| ID | Task | Group | Status | Depends | Size |
-|:---|:-----|:------|:-------|:--------|:-----|
-| T1 | Repo cleanup, snapshot branch, scaffolding v2 | G0 Foundation | 🟢 DONE | — | M |
-| T2 | One LLM client + migrate off dead Groq model | G0 Foundation | 🟢 DONE | — | M |
-| T3 | Dependency manifest + tests to pytest | G0 Foundation | 🟢 DONE | T2 | S |
-| T4 | Clear the ruff lint backlog | G0 Foundation | 🟢 DONE | T3 | S |
-| T5 | Case-as-facts schema | G1 Case engine | 🔴 TODO | T3 | M |
-| T6 | Solver validator (moves the sandbox into `backend/engine/`) | G1 Case engine | 🔴 TODO | T5 | L |
-| T7 | Nightly generation pipeline (LangGraph loop) | G1 Case engine | 🔴 TODO | T2, T6 | L |
-| T8 | Playtest panel — random, exploit, smart | G1 Case engine | 🔴 TODO | T6 | M |
-| T9 | Experiment harness — variants, paired seeds, KPI report | G1 Case engine | 🔴 TODO | T7, T8 | M |
-| T10 | **DECIDE from data:** suspects, budget, card types (OD-1/2/3) | G2 Decide | 🔴 TODO | T9 | M |
-| T11 | **DECIDE:** F3 and F4 definitions (OD-4) | G2 Decide | 🔴 TODO | T6 | M |
-| T12 | **DECIDE from data:** generation model + corpus RAG keep/drop | G2 Decide | 🔴 TODO | T9 | S |
-| T13 | **FREEZE** `docs/SPEC.md` v1.0 | G2 Decide | 🔴 TODO | T10, T11, T12, T22 | S |
-| T14 | Supabase schema, RLS, spoiler-safe accuse | G3 Platform | 🔴 TODO | T13 | M |
-| T15 | Nightly publish job with eval gate (GitHub Actions) | G3 Platform | 🔴 TODO | T7, T14 | M |
-| T16 | Game API v2 on precomputed cases + scoring | G3 Platform | 🔴 TODO | T14 | M |
-| T17 | Design system — `/impeccable init` → `DESIGN.md` | G4 Product | 🔴 TODO | T13 | M |
-| T18 | Character art pipeline + Rive stress states | G4 Product | 🔴 TODO | T17 | L |
-| T19 | Frontend vertical slice — cards, suspects, clue board | G4 Product | 🔴 TODO | T16, T17 | L |
-| T20 | Capacitor iOS + Android builds | G4 Product | 🔴 TODO | T19 | M |
-| T21 | Landing page — "AI agents playtest a murder mystery" | G4 Product | 🔴 TODO | T18 | S |
-| T22 | **DECIDE from data:** interaction mechanics (OD-5) | G2 Decide | 🔴 TODO | T8, T9 | M |
-| T23 | Prototype case 2 (space) + logic redesign from playtest | G2 Decide | 🟢 DONE | — | M |
-| T24 | LLM timeouts vs ~119 s Nemotron generation | G0 Foundation | 🔴 TODO | T2 | S |
-| T25 | Setting-kit + storyboard schema (Nemotron fills kit IDs) | G1 Case engine | 🔴 TODO | T5 | M |
-| T26 | Rebuild Halcyon to daily format v1 + checker v2 + voices | G2 Decide | 🟢 DONE | T27 | L |
-| T27 | Spike: one HyperFrames intro screen (MP4 + live text) | G4 Product | 🟢 DONE | — | S |
-| T28 | Art pipeline pick (portrait/room pool) from research | G4 Product | 🔴 TODO | T27 | M |
-| T29 | Sync DRAFT SPEC.md with daily format v1 + architecture v2 | G2 Decide | 🔴 TODO | — | S |
-| T30 | Fix t11_formula_proposals.md checker-coverage overclaim vs checker v2 | G2 Decide | 🔴 TODO | T26 | S |
-| T31 | Port checker v2 fairness rules into the Python validator | G1 Case engine | 🔴 TODO | T26 | M |
-| T32 | Spike: game feel — engine cinematic, torch search, objection juice | G4 Product | 🟢 DONE | T26 | S |
-| T33 | Spike 2: case board, text-fit layout, iPhone hardening, QA harness | G4 Product | 🟢 DONE | T32 | M |
-| T34 | Full game, new case "Murder on Masala Masters", in the Pixi kit (kit/ + case/ + stage.js split) | G4 Product | 🟢 DONE | T33 | L |
+| ID | Task | Milestone | Status | Depends | Size |
+|:---|:-----|:----------|:-------|:--------|:-----|
+| T35 | Ship Masala v3 (clean 5-device run, publish, Chatterbox re-voice) | M1 Ship v3 | 🟡 PARTIAL (QA + publish done; re-voice left) | — | S |
+| T36 | Kit to ES modules (graphify can see it; real-app structure) | M0 Hygiene | 🔴 TODO | T35 | M |
+| T37 | QA harness: one mutation set, fast/full modes, run budget | M0 Hygiene | 🔴 TODO | T35 | S |
+| T38 | Split `backend/llm/client.py` under 200 lines + Nemotron timeouts | M0 Hygiene | 🔴 TODO | — | S |
+| T39 | Agents, skills and SPEC.md describe the current game | M0 Hygiene | 🔴 TODO | — | S |
+| T40 | Case + stage as JSON with a schema (the generator's contract) | M2 Content engine | 🔴 TODO | T36 | M |
+| T41 | Stage checker: prop ids exist, exhibits reachable, no art tells | M2 Content engine | 🔴 TODO | T40 | S |
+| T42 | Checker callable from Python (one implementation, JSON out) | M2 Content engine | 🔴 TODO | T40 | S |
+| T43 | Generation loop: Nemotron writes a case, checker grades, retry | M2 Content engine | 🔴 TODO | T38, T41, T42 | L |
+| T44 | AI play-test panel: random / greedy / smart bots on `rules.js` | M2 Content engine | 🔴 TODO | T40 | M |
+| T45 | Voice pipeline per case (Chatterbox on GPU, cast from stage) | M2 Content engine | 🔴 TODO | T35, T40 | M |
+| T46 | Theme pack 2: a new setting from the prop/room/face library | M2 Content engine | 🔴 TODO | T36, T40 | L |
+| T47 | **DECIDE from data:** difficulty knobs (strikes, hints, card count) | M2 Content engine | 🔴 TODO | T44, T57 | S |
+| T48 | Lead detective: design note → art, voice, coaching lines | M3 Game shell | 🔴 TODO | T35 | M |
+| T49 | Teaching feedback on strikes (mistake type, never the answer) | M3 Game shell | 🔴 TODO | T48 | S |
+| T50 | Streaks, rank and cosmetic unlocks (local first) | M3 Game shell | 🔴 TODO | T48 | M |
+| T51 | Home screen, daily rotation, countdown, archive | M3 Game shell | 🔴 TODO | T36 | M |
+| T52 | Share card: text grid + image, with streak and rank | M3 Game shell | 🔴 TODO | T50 | S |
+| T53 | Supabase: cases table + server-side confront/accuse (spoiler-safe) | M4 Platform | 🔴 TODO | T40 | M |
+| T54 | Accounts: anonymous by default, optional Google/email, streak sync | M4 Platform | 🔴 TODO | T50, T53 | M |
+| T55 | Nightly publish job: generate → check → play-test → 7-day buffer | M4 Platform | 🔴 TODO | T43, T44, T45, T53 | M |
+| T56 | Hosting: Cloudflare Pages, domain, installable PWA | M4 Platform | 🔴 TODO | T51 | S |
+| T57 | Human play-test, 10–20 people, instrumented | M5 Launch | 🔴 TODO | T35, T58 | S |
+| T58 | Analytics funnel (PostHog) + error monitoring (Sentry) | M5 Launch | 🔴 TODO | T56 | S |
+| T59 | Privacy policy + terms | M5 Launch | 🔴 TODO | T54, T58 | S |
+| T60 | Landing page + 90-second clip | M5 Launch | 🔴 TODO | T56 | S |
+| T61 | Portfolio case study (eval story + funnel numbers) | M5 Launch | 🔴 TODO | T43, T57 | S |
+| T62 | Capacitor iOS + Android builds | Later | ⚪ PARKED | T56 | M |
 
-**Legend** — 🔴 TODO · 🟡 IN PROGRESS · 🟢 DONE · ⚪ BLOCKED
+**Legend** — 🔴 TODO · 🟡 IN PROGRESS · 🟢 DONE · ⚪ BLOCKED / PARKED
 **Size** — S ≈ one session · M ≈ one to two · L ≈ split into sub-tasks when you get there
 
 ## KPIs this board exists to move
 
 | KPI | Target | Produced by |
 |---|---|---|
-| Case validity (exactly one provable killer) | ≥ 90% after repair loop (spec gate ≥ 60% raw) | T7, T9 |
-| Skill gap | smart ≥ 80% solve, random ≤ 25% | T8, T9 |
-| Exploit resistance | exploit ≈ random | T8, T9 |
-| Session length | smart questions-to-solve × 40 s ∈ 10–20 min | T9 |
-| Cost | ≤ free-tier daily request limits per nightly run | T2, T7 |
+| Generator pass rate (checker, first try) | measured; ≥ 95% within 5 retries | T43 |
+| Bot skill gap | smart solves ≥ 90%, random ≤ 10% | T44 |
+| Human solve rate | 40–70% (hard but fair) | T57 |
+| Time to solve | median 8–15 min | T57, T58 |
+| Day-1 return | ≥ 25% of finishers | T58 |
+| Share rate | ≥ 15% of finishers | T52, T58 |
+| Cost | ₹0 beyond the Claude plan and a domain | T43, T55, T56 |
 
 ---
 
-# G0 — Foundation
+# M1 — Ship Masala v3
 
-## T1 · Repo cleanup, snapshot branch, scaffolding v2 — 🟢 DONE
+## T35 · Ship Masala v3
 
-Done 2026-10-26. Everything removed is on `wip/phase-3.5-snapshot` (942d4ee).
-Removed: the PRD, both landing pages, `/search-room`, `rag/pipeline.py`,
-`mcp_server/`, dead tests, the labeler and issue templates, and the generic
-skills. Added: builder, reviewer and eval agents, eight curated skills,
-impeccable and graphify.
+The balanced-cards case, tap → tap → CONFRONT, and the coach card are built in `web/game`.
+The last full run left 4 "nudge runs off the screen" findings, and a later fix-run was
+contended and unreadable. Then re-voice with Juan's picks (memory: voice-cast-picks).
 
-## T2 · One LLM client + migrate off the dead Groq model — 🟢 DONE
-
-> **Shipped scope differs (2026-11-09):** the client is OpenRouter-only. The NVIDIA and Groq
-> fallback below was cut on Juan's call; see DECISION_LOG 2026-11-09.
-
-**Why.** Groq decommissioned `llama-3.3-70b-versatile` on 2026-08-16, so every
-generation call fails today. There are four call sites, each building its own
-`ChatGroq` with `verify=False`.
-
-**Scope.** Create `backend/llm/client.py`, one OpenAI-compatible client:
-- Provider chain: OpenRouter (`nvidia/nemotron-3-ultra-550b-a55b:free`) → NVIDIA
-  build → Groq (`openai/gpt-oss-120b`). Each provider's base URL, key and model
-  come from env, and a provider is skipped when its key is unset.
-- Named tiers `heavy` / `light`, so callers never name a model.
-- Timeout, exponential backoff on 429, then fall through to the next provider.
-- Per-run accounting of requests and tokens, and a `BudgetExceeded` raised at a
-  configurable daily request cap.
-- `INSECURE_TLS=1` is the only way to get `verify=False`. The default is secure.
-
-Migrate `generator.py`, `agents/nodes.py`, `tests/groq_test.py` and
-`phase_3_5_test/generator.py`. Drop `langchain-groq` from requirements.
-Document the new keys in `.env.example`.
+**Scope.** Fix the nudge overflow; one clean full QA run; publish a new artifact; install
+the CUDA build of PyTorch into `web/voices/.venv_cb` (ask first, ~2.5 GB) and re-render the
+22 clips with Chatterbox (narrator stock; Feba, Emran, Bob Indian clone; Juan Kokoro hm_omega).
 
 **Done when.**
-- `pytest -m "not integration"` passes, including mocked-transport tests for
-  fallback, backoff, budget stop and the TLS flag.
-- `grep -rn "llama-3.3\|verify=False\|ChatGroq" backend phase_3_5_test` finds
-  nothing outside `llm/client.py`.
-- `pytest -m integration -k llm` gets one real completion (needs one key).
+- `cd web && python qa/qa_run.py game/index.html --flow v3_win --parallel` and `--flow v3_lose`: 0 findings, 5 devices.
+- `cd web && python qa/qa_mutations.py`: every mutation RED on its own finding, baseline green.
+- `node web/checker/check_case.mjs` all pass; `node web/game/test/rules.test.mjs` all pass.
+- `web/voices/.venv_cb/Scripts/python -c "import torch; assert torch.cuda.is_available()"` passes, and 22 clips exist in `web/game/voices/clips/`.
 
-## T3 · Dependency manifest + tests to pytest — 🟢 DONE
-
-**Done when.** `pip install -r backend/requirements.txt` into a **fresh** venv
-succeeds, `uvicorn main:fastapi_app` starts, and `smoke_test.py` is a pytest test
-marked `integration`. Pins match what actually runs.
-
-## T4 · Clear the ruff lint backlog — 🟢 DONE
-
-**Done when.** `ruff check . && ruff format --check .` passes on the whole tree,
-and CI's `python-lint` job is switched from changed-files to full-tree.
-
-## T24 · LLM timeouts vs ~119 s Nemotron generation
-
-Case generation on Nemotron takes ~119 s (Juan: acceptable). `LLM_TIMEOUT_S`
-defaults to 120 and `smoke_test.py` waits 60 s, so both sit on or under the
-real latency. **Done when** both are configurable, the defaults have headroom
-over a measured p95, and `pytest -m integration` passes twice in a row.
+**Status (2026-11-20).** ✅ QA: v3_win and v3_lose 0 findings on 5 devices; mutations 7/7 RED; checker
+and rules pass. ✅ Published (Kokoro voices): https://claude.ai/artifact/S2n45eoexynsVWXmzcamsh.
+❌ Left: the CUDA torch wheel (2.5 GB) downloads at ~1 MB/s. A plain `pip install torch==2.6.0 --index-url …/cu124`
+is a no-op because the CPU 2.6.0 already satisfies it. Use `torch==2.6.0+cu124 --force-reinstall --no-deps`,
+plus a matching torchaudio `+cu124`. Then `node web/voices/dump_lines.mjs`,
+`.venv_cb/Scripts/python gen_clips_cb.py cb`, `.venv_kokoro/Scripts/python gen_clips_cb.py kokoro`
+(the script is written but has never run), update the `stage.js` voice durations, and re-run QA with `--sound` on iphone_se and desktop_1440.
 
 ---
 
-# G1 — Case engine
+# M0 — Hygiene
 
-## T5 · Case-as-facts schema
+## T36 · Kit to ES modules
 
-**Why.** Contradictions can't be checked fairly in free text. A case becomes data:
-each suspect makes **claims** (who, where, when, with whom), clues **support or
-refute** claims, and the LLM only writes prose for claims. Clashes then fall out
-of the data: two claims that cannot both be true, or a claim refuted by a clue.
+**Why.** The kit's IIFE + `F` global pattern is invisible to graphify (45 files, no symbols)
+and is not how the real app should be structured. No build step: native `<script type="module">`.
 
-**Scope.** Pydantic models in `backend/engine/`. The suspect count and the card
-set are **parameters**, not constants (OD-1 and OD-3 are still open). Also a
-`player_view(case)` projection that structurally cannot contain server-only fields.
+**Done when.**
+- `grep -rL "^export\|^import" web/game/kit --include=*.js` lists nothing.
+- `graphify update . && graphify explain "objection"` returns the objection module with its callers.
+- T35's QA commands still give 0 findings and every mutation RED.
 
-The schema must already carry what the OD-5 Tier 1 mechanics need
-(`docs/MECHANICS.md`), even before they're decided, so they can be tested
-without a rewrite:
-- every claim has `room` + `time_window`, which The Board plots and checks for reachability;
-- the house floor plan as a room adjacency graph with walk times;
-- `objection(claim_a, claim_b | clue)` → `conflict | no_conflict`, the exact verb;
-- a per-line `tell` flag, plus each suspect's non-murder `secret`, so tells have innocent causes;
-- optional unlockable reveals (forensics / wiretap / polygraph) tagged as non-required.
+## T37 · QA harness: one mutation set, fast/full modes
 
-**Done when.** Unit tests prove: clash detection on hand-built fixtures; the
-objection verb on every claim pair of a fixture; an impossible-route detection;
-and that `player_view` output never contains a server-only key for any fixture
-(property test).
+**Why.** Mutations live in five chained files (spike → data → v2 → v3); runs took hours.
 
-## T6 · Solver validator
+**Done when.**
+- `web/qa/qa_mutations*.py` is one data file plus the runner, each under 200 lines.
+- `python qa/qa_run.py … --fast` runs 2 devices; the default runs 5. A run aborts any device after 10 min with an `error` finding.
+- `python qa/qa_mutations.py` finishes in under 20 min on this laptop.
 
-**Why.** "Exactly one provable killer" should be *proven* by enumeration, not
-pattern-matched. This replaces `phase_3_5_test/f1_validator.py`'s check groups
-and retires the 430 duplicated sandbox lines.
+## T38 · Split the LLM client + Nemotron timeouts (was T24)
 
-**Scope.** For each suspect, can a player holding only `player_view` information
-derive guilt via a clash plus a clue? Include formula conformance (F1, F2),
-red-herring fairness, and "more than one route" (≥2 distinct winning pairings).
-Port the validator and harness into `backend/engine/` and delete the
-`phase_3_5_test/` copies (log the decision).
+**Done when.**
+- Every file in `backend/llm/` is under 200 lines; `pytest -m "not integration"` passes.
+- `LLM_TIMEOUT_S` defaults above a measured p95 for a full case generation, and `pytest -m integration -k llm` passes twice in a row.
 
-**Done when.** The self-test fixtures pass: valid, two-killers, zero-killers,
-unfair herring, single-route. `python -m engine.validator --selftest` prints
-`TRUSTWORTHY`. Update the `case-formulas` skill to match.
+## T39 · Agents, skills and SPEC.md describe the current game (was T29, T30)
 
-## T7 · Nightly generation pipeline
-
-**Scope.** A LangGraph graph with real conditional edges:
-`generate → validate → (pass) prewrite_dialogue → publish | (fail) repair → validate`,
-capped at N repairs and then a fresh generate. Dialogue is pre-written per
-card × suspect × stress band. The CLI is `python -m engine.daily --date YYYY-MM-DD --out cases/`.
-
-**Done when.** A recorded-fixture test runs the full graph offline. One live run
-produces a validated case file and reports its request count, which must sit
-under the daily cap.
-
-## T8 · Playtest panel
-
-**Scope.** Three players, all consuming only `player_view`:
-- **random**: taps random cards and accuses at random. No LLM.
-- **exploit**: hammers PRESSURE on one suspect, then accuses the most stressed one. No LLM.
-- **smart**: an LLM (`light` tier) reasoning over the clue board.
-- **tells-only**: accuses whoever showed the most tells. No LLM. This proves tells can't convict alone.
-
-**Done when.** On fixture cases: random solves ≈ 1/N over 1,000 seeds, exploit is
-deterministic, and smart solves a hand-built easy case.
-
-## T9 · Experiment harness
-
-**Scope.** `python -m engine.experiment --variant suspects=4,5 --n 30 --seed 1`.
-It uses paired seeds across variants, separates API, quota and logic failures,
-and writes JSON plus the `eval-runner` report block. It resumes after a quota stop.
-
-**Done when.** A tiny live run (n=3 per arm) produces a complete report, and a
-forced-quota run reports "generated k of n, stopped on quota".
+**Done when.**
+- `grep -rln "frontend/\|phase_3_5_test\|LangGraph\|run_validation\|stress band" .claude docs/SPEC.md CLAUDE.md` finds nothing outside `docs/proposals/` and `DECISION_LOG.md`.
+- `spec-auditor` reports no drift between `docs/SPEC.md` and `web/`.
 
 ---
 
-## T25 · Setting-kit + storyboard schema
+# M2 — Content engine
 
-Per-case variety comes from setting kits (building, 6 rooms with icons,
-weather, palette, death floor, sealed-scene animation) combined with object and
-portrait-part libraries. Nemotron fills a storyboard JSON with kit IDs plus
-text and never draws; the validator rejects unknown IDs. **Done when** the
-schema validates Greyhallow and the T23 space case, and an unknown kit ID is a
-failing unit test.
+## T40 · Case + stage as JSON with a schema (was T5, T25)
 
----
+**Why.** An LLM should emit data, not JavaScript. `case.js` / `stage.js` become `case.json` /
+`stage.json`, loaded by the kit; a JSON Schema states every field the generator must fill.
 
-# G2 — Decide, then freeze
+**Done when.**
+- `web/game/case/case.json` and `stage.json` validate against `web/checker/schema/*.json` (`node web/checker/validate_schema.mjs`).
+- The checker, `rules.test.mjs` and T35's QA run pass on the JSON case.
 
-## T10 · DECIDE from data: OD-1, OD-2, OD-3
+## T41 · Stage checker
 
-`eval-runner` runs 4 vs 5 suspects, budget levels, and 3 card types vs the
-legacy set. Juan picks from the report. **Done when** each OD is folded into spec
-text with a `DECISION_LOG.md` entry that quotes the numbers and has a real
-Rejected line.
+**Done when.** `node web/checker/check_stage.mjs` fails, each on its own rule, for mutated stages
+with: an unknown prop id, an exhibit in a room that does not exist, an exhibit off-frame, and
+one suspect's rig or weapon prop drawn differently (a tell). The shipped stage passes.
 
-## T11 · DECIDE: F3 and F4
+## T42 · Checker callable from Python (was T31)
 
-Claude drafts machine-checkable definitions and Juan approves them, or drops
-them from V1. **Done when** the validator encodes them and the self-test has a
-fixture for each.
+One implementation (JS). Python calls it; it is never ported.
 
-## T12 · DECIDE from data: model + corpus
+**Done when.** `node web/checker/check_case.mjs --json case.json` prints `{ok, checks:[…]}`, and
+`pytest backend/tests/test_checker_bridge.py` passes for one good and one broken case.
 
-Nemotron 3 Ultra vs gpt-oss-120b on validity rate, repair count and requests per
-valid case. Corpus RAG on vs off: if validity and variety don't drop without it,
-delete ChromaDB and sentence-transformers (and PyTorch with them).
+## T43 · Generation loop (was T7, T9, T12)
 
-## T22 · DECIDE from data: interaction mechanics (OD-5)
+Nemotron (OpenRouter, free tier) writes `case.json` + `stage.json` from a theme pack; the checker
+grades; failures go back with the failing check messages; up to 5 tries.
 
-`eval-runner` runs the game with and without each Tier 1 mechanic in
-`docs/MECHANICS.md`, scored by that file's "how each idea gets tested" table.
-Juan picks which ship in V1. **Done when** OD-5 is folded into spec text with the
-numbers quoted, every adopted mechanic has a validator rule and a playtest metric,
-and the session length still lands in 10–20 min.
+**Done when.** `python backend/generate.py --n 20 --theme kitchen` writes a report with: first-try
+pass rate, pass rate within 5 tries, the top failing checks, tokens and wall time per case, and
+API failures counted separately from logic failures.
 
-## T23 · Prototype case 2 (space) + logic redesign from playtest — 🟢 DONE 2026-11-19 (closed by T26)
+## T44 · AI play-test panel (was T8)
 
-Juan's playtest of the Greyhallow artifact (v3.1) found: not cinematic enough;
-confronting one suspect three times gives the killer away; the player isn't told
-how many people lie or how the mechanic works; the reconstruction answers were
-obvious (clock stopped at 10:31, body found in place) and the weapon list held
-items the case never mentioned. Build a **new, separate artifact** with a
-space-themed case and its own setting kit that fixes all four: innocents with
-provable secret lies (a proven lie cracks them but reveals an innocent secret),
-the killer found by combining facts rather than by crack count, an up-front rules
-card ("one killer, N people lie"), reconstruction that needs deduction with
-choices drawn only from introduced items, and CSS/SVG cinematics (no video).
-Any new formula shapes are written up as *proposals* for T11, not settled.
-**Done when** the artifact is published, a browser run plays it to the end with
-no console errors, and every reconstruction choice appears earlier in the case.
+Bots play a case through `kit/rules.js` (no UI): random, greedy (confronts whatever is
+reachable), smart (reasons from proven facts).
 
-**Status 2026-11-18:** The Halcyon Relay artifact is published (v4) and plays to the end with no
-console errors. `check_case.mjs` passes 10/10. The adversarial review says **FIX FIRST**: B1, a
-non-unique killer, because the D-7 → Nadia link rests on a confession. Juan then chose daily
-format v1 (`docs/proposals/daily_format_v1.md`), so the fix lands in T26 rather than as a patch here.
-T23 closes when T26 ships.
+**Done when.** `node web/checker/playtest.mjs web/game/case/case.json --runs 200` reports solve
+rate and mean strikes per bot, and the Masala case meets the bot skill-gap KPI.
 
-## T26 · Rebuild Halcyon to daily format v1 + checker v2 — 🟢 DONE 2026-11-19
+## T45 · Voice pipeline per case
 
-Cut Halcyon to the fixed format: 4 suspects, 4 rooms (a 2×2 map), 1 lie each, 6 exhibits, one
-moment, no clock times, and a reconstruction of Where / With what / The mark. Add the 5-screen
-intro, the first-play guided move and the case sheet strip.
+**Done when.** `stage.json` declares a cast (voice id + engine per speaker), and
+`web/voices/voice_case.py case.json` renders every line, writes the clip durations into the
+stage, and finishes a full case in under 10 min on the GPU.
 
-Checker v2 adds the fairness rules from the format doc: deciding facts come from exhibits,
-innocents' proofs alone don't name the killer, rules are checked for integrity, and the fixed
-counts are enforced. It also resolves the T23 review findings B1, M1–M5, m1–m8.
+## T46 · Theme pack 2 (was T28)
 
-**Voices (Juan, 2026-11-19: "do both in task 26"):**
-- **Kokoro audition:** about 8 voices reading the same 4 suspect lines on one page. Juan picks the
-  4 suspect voices and the narrator by ear.
-- **Voice the case:** the narrator on the 5 intro screens, each suspect's answer when a card is
-  turned, each proven-lie reaction, and the confession. That's about 22 clips.
-- Sound stays off until the player taps it, and every line is also shown as text.
+A new setting (e.g. a country house or a cruise ship): 4 rooms, ~15 props, face settings, a
+palette. **Done when** a second hand-made case on it passes the checker, the stage checker and
+T35's QA flows with 0 findings, without any edit to `web/game/kit/` outside `props/`.
 
-**Done when** `node check_case.mjs` passes on the new case and fails on a broken case for every new
-rule, a browser run plays it to the result with 0 console errors and the voice lines playing, and
-`code-reviewer` reports no BLOCKER.
+## T47 · DECIDE from data: difficulty knobs (was T10, T22)
 
-## T27 · Spike: one HyperFrames intro screen — 🟢 DONE 2026-11-18 (numbers in DECISION_LOG.md)
-
-Render intro screen 1 (the title shot) as a 3–5 s MP4 with HyperFrames, settling on its last
-frame, with the words as live HTML over it and a Next button. Measure file size, render time,
-quality on a phone, and whether rendering is free and local. **Done when** the clip plays inside
-the artifact with live text and a working Next button, and those numbers are logged in
-DECISION_LOG.md.
-
-## T28 · Voice + art pipeline pick
-
-Use `docs/research/toolkit_2026-11.md` to choose the TTS engine (Kokoro is the candidate) for 4
-suspect voices plus a narrator, and the image model and consistency method for portraits and
-rooms. Licences must allow commercial use. **Done when** one suspect line is voiced and one
-portrait is generated at $0, both embedded in the prototype, with licences recorded.
-
-## T29 · Sync DRAFT SPEC.md with daily format v1 + architecture v2
-
-The spec-auditor (2026-11-19) found SPEC.md stale against several of Juan's choices. These are:
-- `docs/proposals/daily_format_v1.md`: 4 suspects, 4 rooms, 1 lie each, 6 exhibits, no clock times,
-  and the Where / With what / Mark reconstruction.
-- `architecture_v2.md`: LangGraph runs the nightly pipeline (judge, bot panel and media stages), and
-  confront and accuse are edge functions.
-- The 5-screen MP4 intro.
-
-The stale parts are the OD-1/2/3/5 text, §3 (the `4→3→2→1` readout), §5 ("3 clues"), §9 (the
-pipeline stages and the "stress band" dialogue), and §8/§10 (intro and art). Record the
-prototype format against each open OD without closing them (T10/T22 still decide). Add the
-exhibit-only fairness rule. **Done when** spec-auditor reports no drift against the three proposal
-docs, and every OD still reads as open.
-
-## T30 · Fix the checker-coverage overclaim in `t11_formula_proposals.md`
-
-That doc claims checker coverage of P2–P5 that the prototype checker never had. Rewrite each claim
-against checker v2's actual check ids (`web/prototypes/halcyon_v1/check_case.mjs`), or mark it as
-not yet checked. **Done when** every coverage claim in the doc names an existing check id that
-fails on a mutation in `test_checker.mjs`, or is explicitly marked "unchecked".
-
-## T31 · Port checker v2's fairness rules into the Python validator
-
-The case generator (`phase_3_5_test/`) should be held to the same rules as the prototype:
-- exhibit-grade facts;
-- innocents-only ≠ killer;
-- integrity;
-- every axis necessary;
-- crime-in-exhibit;
-- the fixed counts;
-- no clock times.
-
-**Done when** `pytest` runs a Python port of each rule against the Halcyon v1 case (passes) and
-against one mutation per rule (fails), mirroring `test_checker.mjs`.
-
-## T32 · Spike: game feel
-
-Juan, 2026-11-19: v1's HyperFrames clips and flat art "look like absolute shit". Greyhallow's motion and
-cut-paper intro were better. The test is one small slice in a real 2D renderer (PixiJS), using
-Halcyon v1 data and keeping Greyhallow's grammar ("paper is laid down"):
-- an in-engine cinematic intro;
-- a torch-beam search of one dark room;
-- one interrogation with expression states and voice;
-- an Objection-style confront with full juice and synthesized sound.
-
-**Done when** the spike is published as an artifact, plays end to end with 0 console errors at
-375×667 and 1440×800, and Juan has judged it by feel next to v4 and Greyhallow. That verdict
-decides whether T25 and T28 build on this template.
-Verdict, 2026-11-20: Juan loves the feel and the music. Two gaps: text overlaps its card, and there is no case board yet. Continued in T33.
-
-## T33 · Spike 2: case board + QA harness
-
-The spike gains a cork Case Board: pinned statements and exhibits, red string drawn when a lie breaks, and the reconstruction strip (Where / With what / The mark / Who). Cards size themselves to their text. The spike is hardened for iPhone Safari: audio unlock, safe areas, touch, a DPR cap. A reusable QA harness lives at web/prototypes/qa/.
-
-**Done when** web/prototypes/qa/qa_run.py passes on the spike with 0 console errors, 0 overlap or overflow findings, 0 stale objects and 0 stuck fades, on WebKit iPhone SE, iPhone 15 portrait and landscape, and on Chromium 1440×800 and reduced motion.
-
-## T34 · Full game in the Pixi kit: Murder on Masala Masters
-
-Juan, 2026-11-20, asked for a new theme and new characters: Feba John, Juan Antony, Bob and Emran Hashmi, with Emran as the killer. The case is masala/case/case.js, which passes check_case v2 19/19, mirrors Halcyon structure for the same difficulty, and has 22 Kokoro clips. The game gets: cinematic, map hub, 4 rooms to search, 4 suspects × 3 cards, objections, board, accuse, result and confession. Code splits into kit/ (generic, reused per case) and case/ (data). Difficulty is identical to v1: the same format and checker, rules, needs, 3 strikes and early hint, and the visuals give no answer away.
-
-**Done when** check_case.mjs passes on the copied case, a node logic test solves the case through kit/rules.js, qa_run.py passes on all T33 devices with a full scripted solve plus a 3-strike loss, and code-reviewer reports no BLOCKER.
-
-## T13 · FREEZE `docs/SPEC.md` v1.0
-
-**Done when** the status line reads FROZEN, an edit is blocked by the hook,
-`/amend-spec` works on a trivial change, and `spec-auditor` reports no drift.
+**Done when** a `DECISION_LOG.md` entry picks strikes, hint policy and card count, citing T44's
+bot numbers and T57's human numbers.
 
 ---
 
-# G3 — Platform
+# M3 — Game shell
 
-## T14 · Supabase schema, RLS, spoiler-safe accuse
+## T48 · Lead detective
 
-Tables `daily_cases` (with the player-view and server-only parts split),
-`player_results` and `streaks`. RLS keeps the server-only part unreadable by
-`anon` and `authenticated`. Accusation is checked in a server function.
-**Done when** an automated test with the anon key cannot read `killer_id` before
-a successful accuse.
+One recurring detective (not per case): narrates the intro and case file, coaches after strikes,
+ranks up with the player. Juan approves a design note first.
 
-## T15 · Nightly publish job with eval gate
+**Done when.** `docs/proposals/detective.md` is approved in `DECISION_LOG.md`; the detective rig
+renders in the intro and on the talk screen; QA flows pass with 0 findings.
 
-A GitHub Actions cron runs T7 and publishes only a validated case. On failure it
-publishes from a banked queue and opens an issue. **Done when** a dry-run workflow
-passes and a forced failure publishes the fallback.
+## T49 · Teaching feedback on strikes
 
-## T16 · Game API v2 + scoring
+**Done when.** A wrong confront shows a mistake-type line (e.g. "that exhibit is about where,
+not what"), and a checker rule fails any hint text that contains a RECON answer or a suspect name
+tied to a lie. A mutation test proves the rule.
 
-Interrogation becomes a lookup into pre-written dialogue. The question budget,
-the clue board and real scoring replace the hardcoded 1000. The one-shot
-WebSocket is retired. **Done when** the API tests cover a full game and
-`code-reviewer` finds no spoiler leak.
+## T50 · Streaks, rank, cosmetics
+
+**Done when.** `node web/game/test/progress.test.mjs` covers streak increment, break, same-day
+replay and rank thresholds; the result screen shows streak and rank (QA 0 findings).
+
+## T51 · Home, daily rotation, countdown, archive
+
+**Done when.** With `?date=YYYY-MM-DD` the game loads that day's case; QA flows cover home →
+today's case → result → archive with 0 findings.
+
+## T52 · Share card
+
+**Done when.** The share text contains no RECON answer or suspect name (a test asserts it), and
+the share image renders at 1080×1350 in the QA run.
 
 ---
 
-# G4 — Product
+# M4 — Platform
 
-## T17 · Design system
+## T53 · Supabase cases + server-side checks (was T14, T16)
 
-`/impeccable init`, then `DESIGN.md`: brand, tokens, type, motion, card anatomy,
-suspect portrait anatomy, and an `apple-hig-expert` audit. **Done when**
-`DESIGN.md` exists and `npx impeccable detect` runs clean on a token showcase page.
+**Done when.** The browser payload for a day's case contains none of `killer`, `lie`, `real`,
+`RULES`, `PROVEN`, `CRIME`, `RECON.a` (a test greps the response); confront and accuse are edge
+functions; RLS tests pass.
 
-## T18 · Character art pipeline + Rive
+## T54 · Accounts
 
-About 25 characters in one locked style, each with calm / nervous / cracking
-expressions, plus Rive state machines driven by stress. Image-model choice is
-part of the task (free tier first). **Done when** a script regenerates the set
-from a style file and `impeccable-finish-reviewer` passes it.
+**Done when.** An anonymous player's streak survives a reload; after Google sign-in it appears on
+a second browser (Playwright test).
 
-## T19 · Frontend vertical slice
+## T55 · Nightly publish job (was T15)
 
-React + TypeScript + Tailwind v4 + Motion. One full daily game on the web: case
-intro → interrogate → clue board → accuse → result. **Done when**
-`npm run lint && npm run build` pass, `impeccable detect` is clean, Playwright
-plays a full game, and `impeccable-finish-reviewer` approves it.
+**Done when.** A GitHub Actions workflow generates, checks, play-tests and voices one case,
+stores it only if every gate passes, and keeps ≥ 7 days queued; a dry run on a fork succeeds.
 
-## T20 · Capacitor iOS + Android
+## T56 · Hosting
 
-**Done when** the Android debug APK builds in CI, an iOS build passes
-(this needs a Mac or a cloud runner, a decision for later), and haptics fire on
-card play.
+**Done when.** The game is served from Cloudflare Pages on the domain, installs as a PWA
+(Lighthouse PWA pass), and loads in under 3 s on a throttled 4G profile.
 
-## T21 · Landing page
+---
 
-The "AI agents playtest a murder mystery" angle, with the real KPI numbers from
-T9 and T10. **Done when** `impeccable detect` is clean and it's deployed.
+# M5 — Launch
+
+## T57 · Human play-test
+
+**Done when.** 10+ sessions are recorded with solve rate, time to solve, strikes and the
+quit point, and summarised in `DECISION_LOG.md`.
+
+## T58 · Analytics + errors
+
+**Done when.** PostHog shows the funnel (open → intro done → first lie broken → accuse → share
+→ return next day) from a test session, and a thrown test error appears in Sentry.
+
+## T59 · Privacy policy + terms
+
+**Done when** both pages are linked from home and sign-in and name every data processor used.
+
+## T60 · Landing page + clip
+
+**Done when** the page is live on the domain with the clip, and Lighthouse scores ≥ 90.
+
+## T61 · Portfolio case study
+
+**Done when** a public write-up includes the checker's rule list with mutation proof, T43's
+pass-rate chart, T44's bot numbers and T57/T58's funnel.
+
+## T62 · Capacitor builds (was T20) — ⚪ PARKED until the web game retains players.
+
+---
+
+# Archive
+
+**Done:** T1 repo scaffolding · T2 LLM client (OpenRouter) · T3 deps + pytest · T4 ruff ·
+T23 Halcyon case 2 + T23 findings · T26 daily format v1 + checker v2 + Kokoro voices ·
+T27 HyperFrames intro spike (dropped for the Pixi kit) · T32 game-feel spike · T33 case board +
+QA harness · T34 Masala Masters in the Pixi kit. Details: `DECISION_LOG.md` and git history.
+
+**Dropped 2026-11-20** (design moved on; superseded by the tasks named):
+T6 Python solver validator (→ T42) · T7 LangGraph generation pipeline (→ T43) · T8/T9 playtest +
+experiment harness (→ T44, T47) · T10/T22 decide mechanics (→ T47) · T11 F3/F4 formulas (checker
+replaced formulas) · T12 corpus RAG (corpus removed) · T13 SPEC freeze (→ T39) · T17 design
+system (`web/game` is the system) · T18 Rive art pipeline (Pixi cut-paper kit) · T19 React
+frontend (→ `web/game`) · T21 old landing page (→ T60) · T24 (→ T38) · T25 (→ T40) ·
+T28 (→ T46) · T29/T30 (→ T39) · T31 (→ T42).

@@ -38,6 +38,7 @@
     const ry = rays(18, P ? 600 : 700); ry.position.set(bx, by); ry.scale.set(0.01); ov.addChild(ry);
     const bn = banner(L); bn.position.set(bx, by); bn.scale.set(3.6); bn.alpha = 0; ov.addChild(bn);
     const lie = F.lieStamp(22); lie.position.set(stmt.w / 2 - lie.bw / 2 - 14, -stmt.h / 2 + lie.th / 2 + 2); /* top-right corner of the card, clear of its words */
+    if (stmt.labelText) F.fit(stmt.labelText, stmt.w - 40 - lie.bw - 14); /* a long role never runs under the stamp */
     lie.scale.set(3.4); lie.alpha = 0; stmt.addChild(lie); S.lieMark = lie; stmt.qaTell = null; /* a broken statement leaves the unbroken-look group */
 
     const tl = gsap.timeline();

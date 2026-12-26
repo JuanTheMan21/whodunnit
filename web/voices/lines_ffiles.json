@@ -1,0 +1,112 @@
+[
+  {
+    "key": "intro.1",
+    "voice": "narrator",
+    "text": "Friday night. Feba's building, back from Mumbai. The F Files. Then the streetlight went out."
+  },
+  {
+    "key": "intro.2",
+    "voice": "narrator",
+    "text": "Emran Hashmi: kitten, white with orange on top, recovering from a scrap and wearing the cone of shame. When the light came back he was in the Courtyard, hurt again. Not badly. He is too proud to say who did it. Four places he could have been: the Rooftop, Feba's Balcony, the Stairwell and the Courtyard. Find out who hurt him."
+  },
+  {
+    "key": "intro.3",
+    "voice": "narrator",
+    "text": "Four in the building tonight. Look closely: three of them have white fur on them somewhere. One has iodine on her hands."
+  },
+  {
+    "key": "intro.4",
+    "voice": "narrator",
+    "text": "Three things were lying around that night: the vada pav (Feba brought back just ONE from Mumbai, for Emran), the catnip and the laser pointer. Only one of them started the fight. Six exhibits are hidden around the building. Find them: they are your proof. And only the Rooftop has fresh tar."
+  },
+  {
+    "key": "intro.5",
+    "voice": "narrator",
+    "text": "Search the four places for exhibits. Ask each suspect where they were, who was with them and what they had. Everyone lies exactly once: catch all four lies with the exhibit that proves each one wrong. Then, on the Board, work out where it happened, what started it and the mark: white fur, iodine or pigeon feathers. Then name who hurt Emran."
+  },
+  {
+    "key": "feba.where",
+    "voice": "feba",
+    "text": "Down in the Courtyard. I heard him from there."
+  },
+  {
+    "key": "feba.with",
+    "voice": "feba",
+    "text": "Nobody I noticed. I only cared about Emran."
+  },
+  {
+    "key": "feba.hands",
+    "voice": "feba",
+    "text": "ONE vada pav, all the way from Mumbai. Just one. It was for him."
+  },
+  {
+    "key": "juan.where",
+    "voice": "juan",
+    "text": "The Rooftop. I go up there to think."
+  },
+  {
+    "key": "juan.with",
+    "voice": "juan",
+    "text": "A ginger cat with a scar. Bob was supposed to show up. She didn't."
+  },
+  {
+    "key": "juan.hands",
+    "voice": "juan",
+    "text": "A vada pav from the stall downstairs. Want a bite?"
+  },
+  {
+    "key": "bob.where",
+    "voice": "bob",
+    "text": "Wherever I please. I'm the mom."
+  },
+  {
+    "key": "bob.with",
+    "voice": "bob",
+    "text": "Frankie. Up on the Rooftop. I was keeping an eye on him."
+  },
+  {
+    "key": "bob.hands",
+    "voice": "bob",
+    "text": "Emran's vada pav. I didn't eat it. I was just guarding it for him."
+  },
+  {
+    "key": "frankie.where",
+    "voice": "frankie",
+    "text": "The Rooftop. My rooftop. Ask anyone."
+  },
+  {
+    "key": "frankie.with",
+    "voice": "frankie",
+    "text": "That kid in the cone. We had words."
+  },
+  {
+    "key": "frankie.hands",
+    "voice": "frankie",
+    "text": "Catnip. Strictly recreational."
+  },
+  {
+    "key": "proof.wrapper",
+    "voice": "frankie",
+    "text": "Finders keepers. It was just lying there. I mean, the kid was in a cone. The vada pav was just lying there."
+  },
+  {
+    "key": "proof.suitcase",
+    "voice": "bob",
+    "text": "Fine. I fell asleep in the suitcase. When I woke up, the vada pav was gone. A mother can't watch every minute."
+  },
+  {
+    "key": "proof.jacket",
+    "voice": "juan",
+    "text": "Fine. I was trying to win Bob over with a laser pointer. She's the one who decides who's allowed around here."
+  },
+  {
+    "key": "proof.sandal",
+    "voice": "feba",
+    "text": "I heard him cry and I climbed the fire escape in market sandals. Don't tell my mother. Or my dean."
+  },
+  {
+    "key": "confession",
+    "voice": "frankie",
+    "text": "The kid had a whole vada pav, all the way from Mumbai. So I took it up to the roof. And he came after me, in that ridiculous cone, all the way up the fire escape. He's braver than he looks. I'll give him that. I'll stay off the wall. For a week."
+  }
+]

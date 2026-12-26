@@ -172,11 +172,11 @@
         const px = B.world.x, py = B.world.y; B.world.x += B.v.x * dt; B.world.y += B.v.y * dt; clampPan(); const f = Math.pow(0.93, dt);
         B.v.x = B.world.x === px ? 0 : B.v.x * f; B.v.y = B.world.y === py ? 0 : B.v.y * f;
       };
-      F.app.ticker.add(tick);
+      F.app.ticker.add(tick); F.ghost.start(B); /* the confront hint (kit/hint_ghost.js) */
       wheel = (e) => { e.preventDefault(); if (B.zoom || B.choose || B.end) return; B.world.x -= e.deltaX / F.scale; B.world.y -= e.deltaY / F.scale; clampPan(); };
       F.app.view.addEventListener("wheel", wheel, { passive: false });
     },
-    stop() { F.guide.unmount(); F.guide.root = null; F.app.ticker.remove(tick); F.app.view.removeEventListener("wheel", wheel); B && B.tl && B.tl.kill(); F.sfx.stopVoice(); },
+    stop() { F.ghost.stop(); F.guide.unmount(); F.guide.root = null; F.app.ticker.remove(tick); F.app.view.removeEventListener("wheel", wheel); B && B.tl && B.tl.kill(); F.sfx.stopVoice(); },
     qaTarget: (k) => {
       const [n, a] = k.split(":");
       if (n === "slot") return { x: B.strip.rects[+a].x + B.strip.sw / 2, y: B.strip.rects[+a].y + B.strip.sh / 2 };

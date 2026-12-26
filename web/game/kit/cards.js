@@ -56,7 +56,7 @@
       c.addChild(Object.assign(F.rectP(w, o.band.h, F.pal.lamp, { jitter: 1.2, shadow: 0, edge: 0 }), { y: -h / 2 + o.band.h / 2 }));
       const lb = F.txt(o.band.text, o.band.size || 30, I, { ls: o.band.ls || 4 }); lb.anchor.set(0.5); lb.position.set(0, -h / 2 + o.band.h / 2 + 1); c.addChild(lb);
     }
-    if (o.label) { const l = F.txt(o.label, 13, I, { font: TYPE, weight: "700", ls: 2 }); l.alpha = 0.7; l.qaFade = true; /* static dim label, not a fade */ l.position.set(-w / 2 + 20, -h / 2 + 12); c.addChild(l); }
+    if (o.label) { const l = F.txt(o.label, 13, I, { font: TYPE, weight: "700", ls: 2 }); F.fit(l, w - 40); l.alpha = 0.7; l.qaFade = true; /* a long role shrinks to the card */ /* static dim label, not a fade */ l.position.set(-w / 2 + 20, -h / 2 + 12); c.addChild(l); c.labelText = l; }
     let si = -1;
     parts.forEach((p, i) => {
       if (p.say) { si = i; return; }

@@ -1,0 +1,22 @@
+[
+ {
+  "key": "intro.4",
+  "voice": "narrator",
+  "text": "Three things were lying around that night: the vada pav (Feba brought back just ONE from Mumbai, for Emran), the catnip and the laser pointer. Only one of them started the fight. Six exhibits are hidden around the building. Find them: they are your proof. And only the Rooftop has fresh tar."
+ },
+ {
+  "key": "feba.hands",
+  "voice": "feba",
+  "text": "ONE vada pav, all the way from Mumbai. Just one. It was for him."
+ },
+ {
+  "key": "bob.hands",
+  "voice": "bob",
+  "text": "Emran's vada pav. I didn't eat it. I was just guarding it for him."
+ },
+ {
+  "key": "proof.suitcase",
+  "voice": "bob",
+  "text": "Fine. I fell asleep in the suitcase. When I woke up, the vada pav was gone. A mother can't watch every minute."
+ }
+]

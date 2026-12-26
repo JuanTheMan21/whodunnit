@@ -38,6 +38,8 @@
       else { pol.position.set(-250, 10); ht.position.set(130, -145); grid.position.set(130, -55); stk.position.set(130, 25); cd.position.set(130, 80); fb.position.set(130, 112); b1.position.set(26, 190); b2.position.set(234, 190); }
       g.alpha = 0; g.scale.set(0.8); S.tl.to(g, { alpha: 1, duration: 0.01 }).to(g.scale, { x: 1, y: 1, duration: 0.5, ease: "back.out(1.6)" }, 0); F.sfx.sting(); F.fx.confetti(L.cx, L.cy - 100, res.solved ? 80 : 20, F.fxLayer, 1);
       gsap.delayedCall(0.9, () => F.settle(true));
+      /* a note for the winner (STAGE.note, data only): a paper card that slides in after the verdict. Never shown on a loss, and a case without a note has none. */
+      if (res.solved && STAGE.note) S.note = gsap.delayedCall(1.8, () => F.ui.modal({ band: STAGE.note.band || "A NOTE", tag: "note card on a scrim", parts: [{ text: STAGE.note.text, size: 30, font: F.font.cut, weight: "900", align: "center" }], buttons: [{ label: "Keep it", tap: "keep note" }] }));
       F.input = { down: (x, y) => {
         if (F.ui.hit(b1, x, y)) { F.sfx.slap(); this.copy(); } else if (F.ui.hit(b2, x, y)) { F.sfx.slap(); this.replay(); }
       }, move: () => {}, up: () => {} };
@@ -49,7 +51,7 @@
       try { navigator.clipboard.writeText(t).then(() => done("Copied to the clipboard."), () => done("Copy failed. Select the result and copy it.")); } catch (e) { done("Copy failed. Select the result and copy it."); }
     },
     replay() { F.sfx.bed(false); F.newGame(); F.go("hub"); },
-    stop() { clearInterval(S.tick); S.pol && S.pol.rig.kill(); F.sfx.stopVoice(); },
+    stop() { S.note && S.note.kill(); clearInterval(S.tick); S.pol && S.pol.rig.kill(); F.sfx.stopVoice(); },
     qaTarget: (k) => { const b = k === "copy" ? S.b1 : S.b2, p = F.frame.toLocal(b.getGlobalPosition()); return { x: p.x, y: p.y }; },
     qaState: () => S && ({ share: shareText(S.res), countdown: S.cd.text, solved: S.res.solved }),
   };

@@ -4,12 +4,17 @@
   const I = () => F.pal.ink;
 
   /* one raised palm, about 40 x 50, origin at the wrist */
-  const hand = (skin, glove, mark, side) => {
+  const hand = (cfg, mark, side) => {
+    const skin = cfg.skin, glove = cfg.hands && cfg.hands.glove, cuff = cfg.hands && cfg.hands.cuff, cat = cfg.species === "cat";
     const c = new PIXI.Container(), base = glove || skin, P = (pts, col, o) => F.polyP(pts, col, { shadow: 0.5, jitter: 0.5, ...o });
+    if (cat) F.rigCat.paw(c, cfg);
+    else {
     [[-15, -26, -0.2], [-5, -32, -0.05], [6, -32, 0.06], [16, -26, 0.2]].forEach(([x, y, r]) => c.addChild(Object.assign(F.rectP(8.5, 25, base, { shadow: 0.4, jitter: 0.4 }), { x, y, rotation: r })));
     c.addChild(Object.assign(F.rectP(10, 24, base, { shadow: 0.4, jitter: 0.4 }), { x: side * -22, y: -2, rotation: side * -0.9 }));
     c.addChild(P([-20, -18, 20, -18, 22, 12, 12, 22, -12, 22, -22, 12], base));
     if (glove) c.addChild(Object.assign(F.rectP(44, 10, F.pal.paper, { shadow: 0.5, jitter: 0.5 }), { y: 26 }));
+    }
+    if (cuff) c.addChild(Object.assign(F.rectP(46, 20, cuff, { shadow: 0.5, jitter: 0.5 }), { y: 30 })); /* a sleeve: it can carry the mark too */
     const m = STAGE.marks[mark];
     if (m) {
       const g = new PIXI.Graphics(); c.addChild(g); c.mark = g;
@@ -18,19 +23,20 @@
       } else {
         g.lineStyle(0); g.beginFill(m.color, 0.95);
         for (let i = 0; i < 26; i++) g.drawCircle(F.rand(-18, 18), F.rand(-34, 18), F.rand(1.2, 3.2));
+        if (cuff) for (let i = 0; i < 16; i++) g.drawCircle(F.rand(-21, 21), F.rand(22, 40), F.rand(1.2, 2.8));
         g.endFill(); g.lineStyle(1.4, I(), 0.4); g.beginFill(m.color, 0.95); g.drawEllipse(-6, -4, 8, 6); g.drawEllipse(10, -18, 5, 7); g.endFill();
       }
     }
     return c;
   };
   F.hands = (id, k = 1) => {
-    const cfg = F.rigCfg(id), mark = CASE.SUS[id] && CASE.SUS[id].mark, glove = cfg.hands && cfg.hands.glove, c = new PIXI.Container();
-    [-1, 1].forEach((s) => { const h = hand(cfg.skin, glove, mark, s); h.position.set(s * 40 * k, 0); h.rotation = s * 0.18; h.scale.set(k); c.addChild(h); });
+    const cfg = F.rigCfg(id), mark = CASE.SUS[id] && CASE.SUS[id].mark, c = new PIXI.Container();
+    [-1, 1].forEach((s) => { const h = hand(cfg, mark, s); h.position.set(s * 40 * k, 0); h.rotation = s * 0.18; h.scale.set(k); c.addChild(h); });
     c.mark = mark; return c;
   };
 
   /* the victim's name: the words before the first comma of the victim scene */
-  F.victimName = () => CASE.scenes.victim.split(",")[0];
+  F.victimName = () => CASE.scenes.victim.split(/[,:]/)[0];
 
   /* a polaroid: 150 x 190 design px at scale 1. o.name = false hides the name; o.hands = false hides the hands. */
   F.polaroid = (id, o = {}) => {

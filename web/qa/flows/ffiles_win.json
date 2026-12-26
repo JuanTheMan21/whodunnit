@@ -1,0 +1,1452 @@
+{
+ "name": "ffiles_win",
+ "steps": [
+  {
+   "name": "gate",
+   "act": "tap",
+   "sel": "#go-silent",
+   "wait": "scene:intro",
+   "audit": false
+  },
+  {
+   "name": "i0_playing",
+   "act": "eval",
+   "js": "window.__qa.intro()",
+   "kind": "intro-chapter",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.chapter === 0 && r.state === 'playing' && !r.cta ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "i0_tap_mid",
+   "act": "tap",
+   "at": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "name": "i0_settled",
+   "act": "eval",
+   "js": "window.__qa.intro()",
+   "kind": "intro-chapter",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.chapter === 0 && r.state === 'settled' && r.ctaText === 'Next' && r.cta && r.ticks.filter((t) => t === 'done').length === 0 && r.ticks[0] === 'now' && r.time >= r.span[0] - 0.05 && r.time <= r.span[1] + 0.05 ? (r.text ? true : 'the chapter text is not on screen: ' + JSON.stringify(r)) : JSON.stringify(r)"
+  },
+  {
+   "name": "i0_waits",
+   "act": "eval",
+   "js": "new Promise((res) => { const a = window.__qa.intro(); setTimeout(() => res({ a, b: window.__qa.intro() }), 4000); })",
+   "kind": "intro-auto-advance",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.b.chapter === 0 && r.b.state === 'settled' && r.a.time === r.b.time && r.b.cta ? true : 'the intro moved on by itself: ' + JSON.stringify(r)"
+  },
+  {
+   "name": "i1_next",
+   "act": "tap",
+   "sel": "#cta"
+  },
+  {
+   "name": "i1_settled",
+   "act": "eval",
+   "js": "window.__qa.intro()",
+   "kind": "intro-chapter",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.chapter === 1 && r.state === 'settled' && r.ctaText === 'Next' && r.cta && r.ticks.filter((t) => t === 'done').length === 1 && r.ticks[1] === 'now' && r.time >= r.span[0] - 0.05 && r.time <= r.span[1] + 0.05 ? (r.text ? true : 'the chapter text is not on screen: ' + JSON.stringify(r)) : JSON.stringify(r)"
+  },
+  {
+   "name": "i2_next",
+   "act": "tap",
+   "sel": "#cta"
+  },
+  {
+   "name": "i2_settled",
+   "act": "eval",
+   "js": "window.__qa.intro()",
+   "kind": "intro-chapter",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.chapter === 2 && r.state === 'settled' && r.ctaText === 'Next' && r.cta && r.ticks.filter((t) => t === 'done').length === 2 && r.ticks[2] === 'now' && r.time >= r.span[0] - 0.05 && r.time <= r.span[1] + 0.05 ? (r.text ? true : 'the chapter text is not on screen: ' + JSON.stringify(r)) : JSON.stringify(r)"
+  },
+  {
+   "name": "i1_back",
+   "act": "tap",
+   "sel": "#back"
+  },
+  {
+   "name": "i1_back_settled",
+   "act": "eval",
+   "js": "window.__qa.intro()",
+   "kind": "intro-chapter",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.chapter === 1 && r.state === 'settled' && r.ctaText === 'Next' && r.cta && r.ticks.filter((t) => t === 'done').length === 1 && r.ticks[1] === 'now' && r.time >= r.span[0] - 0.05 && r.time <= r.span[1] + 0.05 ? (r.text ? true : 'the chapter text is not on screen: ' + JSON.stringify(r)) : JSON.stringify(r)"
+  },
+  {
+   "name": "i2_next",
+   "act": "tap",
+   "sel": "#cta"
+  },
+  {
+   "name": "i2_settled",
+   "act": "eval",
+   "js": "window.__qa.intro()",
+   "kind": "intro-chapter",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.chapter === 2 && r.state === 'settled' && r.ctaText === 'Next' && r.cta && r.ticks.filter((t) => t === 'done').length === 2 && r.ticks[2] === 'now' && r.time >= r.span[0] - 0.05 && r.time <= r.span[1] + 0.05 ? (r.text ? true : 'the chapter text is not on screen: ' + JSON.stringify(r)) : JSON.stringify(r)"
+  },
+  {
+   "name": "i3_next",
+   "act": "tap",
+   "sel": "#cta"
+  },
+  {
+   "name": "i3_settled",
+   "act": "eval",
+   "js": "window.__qa.intro()",
+   "kind": "intro-chapter",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.chapter === 3 && r.state === 'settled' && r.ctaText === 'Next' && r.cta && r.ticks.filter((t) => t === 'done').length === 3 && r.ticks[3] === 'now' && r.time >= r.span[0] - 0.05 && r.time <= r.span[1] + 0.05 ? (r.text ? true : 'the chapter text is not on screen: ' + JSON.stringify(r)) : JSON.stringify(r)"
+  },
+  {
+   "name": "i3_waits",
+   "act": "eval",
+   "js": "new Promise((res) => { const a = window.__qa.intro(); setTimeout(() => res({ a, b: window.__qa.intro() }), 4000); })",
+   "kind": "intro-auto-advance",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.b.chapter === 3 && r.b.state === 'settled' && r.a.time === r.b.time && r.b.cta ? true : 'the intro moved on by itself: ' + JSON.stringify(r)"
+  },
+  {
+   "name": "i4_next",
+   "act": "tap",
+   "sel": "#cta"
+  },
+  {
+   "name": "i4_settled",
+   "act": "eval",
+   "js": "window.__qa.intro()",
+   "kind": "intro-chapter",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.chapter === 4 && r.state === 'settled' && r.ctaText === 'Start the case' && r.cta && r.ticks.filter((t) => t === 'done').length === 4 && r.ticks[4] === 'now' && r.time >= r.span[0] - 0.05 && r.time <= r.span[1] + 0.05 ? (r.text ? true : 'the chapter text is not on screen: ' + JSON.stringify(r)) : JSON.stringify(r)"
+  },
+  {
+   "name": "i4_waits",
+   "act": "eval",
+   "js": "new Promise((res) => { const a = window.__qa.intro(); setTimeout(() => res({ a, b: window.__qa.intro() }), 4000); })",
+   "kind": "intro-auto-advance",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.b.chapter === 4 && r.b.state === 'settled' && r.a.time === r.b.time && r.b.cta ? true : 'the intro moved on by itself: ' + JSON.stringify(r)"
+  },
+  {
+   "name": "hub",
+   "act": "tap",
+   "sel": "#cta",
+   "scene_change": true,
+   "fps": true
+  },
+  {
+   "name": "hub_mark",
+   "act": "eval",
+   "js": "(() => { window.__qa_gc = F.goCount; window.__qa_lc = F.lostCount || 0; return true; })()",
+   "expect": true,
+   "wait": "none",
+   "audit": false
+  },
+  {
+   "name": "hub_gl_lose",
+   "call": "gl.lose",
+   "wait": "none",
+   "shot": false
+  },
+  {
+   "name": "hub_gl_rebuilt",
+   "act": "eval",
+   "js": "new Promise((r) => { let n = 0; const t = setInterval(() => { const ok = F.goCount > window.__qa_gc && window.__qa_settled === true; if (ok || ++n > 100) { clearInterval(t); r({ lost: F.lostCount > window.__qa_lc, rebuilt: F.goCount > window.__qa_gc, settled: window.__qa_settled === true }); } }, 100); })",
+   "assert": "(r) => r.lost && r.rebuilt && r.settled ? true : 'goCount did not grow after the lost context: ' + JSON.stringify(r)",
+   "kind": "context-not-rebuilt",
+   "wait": "none",
+   "audit": false
+  },
+  {
+   "name": "hub_rotated",
+   "act": "viewport",
+   "only": [
+    "desktop_1440",
+    "small_reduced"
+   ]
+  },
+  {
+   "name": "hub_rotated_back",
+   "act": "viewport",
+   "only": [
+    "desktop_1440",
+    "small_reduced"
+   ]
+  },
+  {
+   "name": "guide_step0",
+   "act": "eval",
+   "js": "({ ...window.__qa.guide(), ...window.__qa.guideWhere() })",
+   "wait": "none",
+   "audit": false,
+   "kind": "coach-misplaced",
+   "shot": false,
+   "assert": "(r) => (r.on && r.step === 0 && !r.node) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "help_open",
+   "act": "tap",
+   "sel": "#help"
+  },
+  {
+   "name": "help_replay",
+   "act": "tap",
+   "target": "modal.replay first move"
+  },
+  {
+   "name": "guide_still_on",
+   "act": "eval",
+   "js": "({ ...window.__qa.guide(), ...window.__qa.guideWhere() })",
+   "wait": "none",
+   "audit": false,
+   "kind": "coach-misplaced",
+   "shot": false,
+   "assert": "(r) => (r.on && r.step === 0 && !r.node) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "help_again",
+   "act": "tap",
+   "sel": "#help"
+  },
+  {
+   "name": "help_dismissed",
+   "act": "tap",
+   "at": [
+    0.02,
+    0.5
+   ]
+  },
+  {
+   "name": "cf_hub_snap",
+   "act": "eval",
+   "js": "(() => { window.__qa_snap = JSON.stringify([window.__qa.view(), F.goCount, window.__qa_scene]); return true; })()",
+   "expect": true,
+   "wait": "none",
+   "audit": false,
+   "shot": false
+  },
+  {
+   "name": "cf_hub_open",
+   "act": "tap",
+   "sel": "#file"
+  },
+  {
+   "name": "cf_hub_open_ok",
+   "act": "eval",
+   "js": "window.__qa.caseFile()",
+   "kind": "casefile",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.open && r.sections.length === 5 && r.scroll === 0 ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "cf_hub_drag",
+   "act": "drag",
+   "from": [
+    0.5,
+    0.78
+   ],
+   "to": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "name": "cf_hub_scrolled",
+   "act": "eval",
+   "js": "window.__qa.caseFile()",
+   "kind": "casefile",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.open && r.scroll > 0 ? true : 'the case file did not scroll: ' + JSON.stringify(r)"
+  },
+  {
+   "name": "cf_hub_map",
+   "call": "casefile.scrollTo",
+   "args": [
+    "map"
+   ]
+  },
+  {
+   "name": "cf_hub_crew",
+   "call": "casefile.scrollTo",
+   "args": [
+    "crew"
+   ]
+  },
+  {
+   "name": "cf_hub_evidence",
+   "call": "casefile.scrollTo",
+   "args": [
+    "evidence"
+   ]
+  },
+  {
+   "name": "cf_hub_job",
+   "call": "casefile.scrollTo",
+   "args": [
+    "job"
+   ]
+  },
+  {
+   "name": "cf_hub_close",
+   "act": "tap",
+   "target": "modal.Close"
+  },
+  {
+   "name": "cf_hub_unchanged",
+   "act": "eval",
+   "js": "window.__qa_snap === JSON.stringify([window.__qa.view(), F.goCount, window.__qa_scene])",
+   "kind": "state-changed",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r === true ? true : 'game state or scene changed'"
+  },
+  {
+   "name": "talk_feba_early",
+   "act": "tap",
+   "target": "hub.sus:bob",
+   "scene_change": true
+  },
+  {
+   "name": "early_coach_ask",
+   "act": "eval",
+   "js": "({ ...window.__qa.guide(), ...window.__qa.guideWhere() })",
+   "wait": "none",
+   "audit": false,
+   "kind": "coach-card",
+   "shot": false,
+   "assert": "(r) => (r.node && r.step === 0 && /Bob/.test(r.has)) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "early_ask_where",
+   "act": "tap",
+   "target": "talk.card:with"
+  },
+  {
+   "name": "early_coach_after_ask",
+   "act": "eval",
+   "js": "({ ...window.__qa.guide(), ...window.__qa.guideWhere() })",
+   "wait": "none",
+   "audit": false,
+   "kind": "coach-misplaced",
+   "shot": false,
+   "assert": "(r) => (!r.node) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "early_back",
+   "act": "tap",
+   "target": "#back",
+   "sel": "#back",
+   "scene_change": true
+  },
+  {
+   "name": "hub_coach_search",
+   "act": "eval",
+   "js": "({ ...window.__qa.guide(), ...window.__qa.guideWhere() })",
+   "wait": "none",
+   "audit": false,
+   "kind": "coach-card",
+   "shot": false,
+   "assert": "(r) => (r.node && r.step === 1 && /Balcony/.test(r.has)) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "room_rooftop",
+   "act": "tap",
+   "target": "hub.room:Rooftop",
+   "scene_change": true
+  },
+  {
+   "name": "studio_no_coach",
+   "act": "eval",
+   "js": "({ ...window.__qa.guide(), ...window.__qa.guideWhere() })",
+   "wait": "none",
+   "audit": false,
+   "kind": "coach-misplaced",
+   "shot": false,
+   "assert": "(r) => (!r.node) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "search_mark",
+   "act": "eval",
+   "js": "(() => { window.__qa_gc = F.goCount; window.__qa_lc = F.lostCount || 0; return true; })()",
+   "expect": true,
+   "wait": "none",
+   "audit": false
+  },
+  {
+   "name": "search_gl_lose",
+   "call": "gl.lose",
+   "wait": "none",
+   "shot": false
+  },
+  {
+   "name": "search_gl_rebuilt",
+   "act": "eval",
+   "js": "new Promise((r) => { let n = 0; const t = setInterval(() => { const ok = F.goCount > window.__qa_gc && window.__qa_settled === true; if (ok || ++n > 100) { clearInterval(t); r({ lost: F.lostCount > window.__qa_lc, rebuilt: F.goCount > window.__qa_gc, settled: window.__qa_settled === true }); } }, 100); })",
+   "assert": "(r) => r.lost && r.rebuilt && r.settled ? true : 'goCount did not grow after the lost context: ' + JSON.stringify(r)",
+   "kind": "context-not-rebuilt",
+   "wait": "none",
+   "audit": false
+  },
+  {
+   "name": "search_rotated",
+   "act": "viewport",
+   "only": [
+    "desktop_1440",
+    "small_reduced"
+   ]
+  },
+  {
+   "name": "search_rotated_back",
+   "act": "viewport",
+   "only": [
+    "desktop_1440",
+    "small_reduced"
+   ]
+  },
+  {
+   "name": "find_bones",
+   "act": "tap",
+   "target": "search.find:WRAPPER",
+   "torch": true
+  },
+  {
+   "name": "find_bones_keep",
+   "act": "tap",
+   "target": "modal.keep searching"
+  },
+  {
+   "name": "find_sandal",
+   "call": "search.find",
+   "args": [
+    "SANDAL"
+   ]
+  },
+  {
+   "name": "find_sandal_back",
+   "act": "tap",
+   "target": "modal.back to the set",
+   "scene_change": true
+  },
+  {
+   "name": "room_courtyard",
+   "act": "tap",
+   "target": "hub.room:Courtyard",
+   "scene_change": true
+  },
+  {
+   "name": "weapons_present",
+   "act": "eval",
+   "js": "window.__qa.state()",
+   "kind": "weapons",
+   "wait": "none",
+   "audit": false,
+   "shot": true,
+   "assert": "(r) => JSON.stringify(r.reach.map((x) => x[0])) === JSON.stringify(['vadapav', 'catnip', 'laser']) && r.reach.every((x) => x[1] && !x[2]) ? true : JSON.stringify(r.reach)"
+  },
+  {
+   "name": "weapons_tap_vadapav",
+   "act": "tap",
+   "target": "search.reach:vadapav",
+   "torch": true,
+   "wait": "none"
+  },
+  {
+   "name": "weapons_tap_catnip",
+   "act": "tap",
+   "target": "search.reach:catnip",
+   "torch": true,
+   "wait": "none"
+  },
+  {
+   "name": "weapons_tap_laser",
+   "act": "tap",
+   "target": "search.reach:laser",
+   "torch": true,
+   "wait": "none"
+  },
+  {
+   "name": "weapons_not_pickable",
+   "act": "eval",
+   "js": "(() => ({ f: window.__qa.view().found.length, m: !!F.current.modal }))()",
+   "kind": "weapons",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.f === 2 && !r.m ? true : 'tapping a lying-around prop picked something up: ' + JSON.stringify(r)"
+  },
+  {
+   "name": "find_notes",
+   "call": "search.find",
+   "args": [
+    "NOTES"
+   ]
+  },
+  {
+   "name": "find_notes_keep",
+   "act": "tap",
+   "target": "modal.keep searching"
+  },
+  {
+   "name": "find_collar",
+   "call": "search.find",
+   "args": [
+    "COLLAR"
+   ]
+  },
+  {
+   "name": "find_collar_back",
+   "act": "tap",
+   "target": "modal.back to the set",
+   "scene_change": true
+  },
+  {
+   "name": "room_balcony",
+   "act": "tap",
+   "target": "hub.room:Balcony",
+   "scene_change": true
+  },
+  {
+   "name": "balcony_coach",
+   "act": "eval",
+   "js": "({ ...window.__qa.guide(), ...window.__qa.guideWhere() })",
+   "wait": "none",
+   "audit": false,
+   "kind": "coach-card",
+   "shot": false,
+   "assert": "(r) => (r.node && r.step === 1) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "find_suitcase",
+   "act": "tap",
+   "target": "search.find:SUITCASE",
+   "torch": true
+  },
+  {
+   "name": "find_suitcase_back",
+   "act": "tap",
+   "target": "modal.back to the set",
+   "scene_change": true
+  },
+  {
+   "name": "room_stairwell",
+   "act": "tap",
+   "target": "hub.room:Stairwell",
+   "scene_change": true
+  },
+  {
+   "name": "find_jacket",
+   "act": "tap",
+   "target": "search.find:JACKET",
+   "torch": true
+  },
+  {
+   "name": "find_jacket_back",
+   "act": "tap",
+   "target": "modal.back to the set",
+   "scene_change": true
+  },
+  {
+   "name": "all_rooms_checked",
+   "act": "eval",
+   "js": "window.__qa.state().tiles.every((t) => t[1])",
+   "wait": "none",
+   "audit": false,
+   "kind": "state",
+   "expect": true
+  },
+  {
+   "name": "all_found",
+   "act": "eval",
+   "js": "window.__qa.view().found.length === 6",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  },
+  {
+   "name": "talk_feba",
+   "act": "tap",
+   "target": "hub.sus:bob",
+   "scene_change": true
+  },
+  {
+   "name": "feba_ask_where",
+   "act": "tap",
+   "target": "talk.card:where"
+  },
+  {
+   "name": "feba_ask_with",
+   "act": "tap",
+   "target": "talk.card:with"
+  },
+  {
+   "name": "feba_ask_hands",
+   "act": "tap",
+   "target": "talk.card:hands"
+  },
+  {
+   "name": "cf_talk_snap",
+   "act": "eval",
+   "js": "(() => { window.__qa_snap = JSON.stringify([window.__qa.view(), F.goCount, window.__qa_scene]); return true; })()",
+   "expect": true,
+   "wait": "none",
+   "audit": false,
+   "shot": false
+  },
+  {
+   "name": "cf_talk_open",
+   "act": "tap",
+   "sel": "#file"
+  },
+  {
+   "name": "cf_talk_open_ok",
+   "act": "eval",
+   "js": "window.__qa.caseFile()",
+   "kind": "casefile",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.open && r.sections.length === 5 && r.scroll === 0 ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "cf_talk_drag",
+   "act": "drag",
+   "from": [
+    0.5,
+    0.78
+   ],
+   "to": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "name": "cf_talk_scrolled",
+   "act": "eval",
+   "js": "window.__qa.caseFile()",
+   "kind": "casefile",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.open && r.scroll > 0 ? true : 'the case file did not scroll: ' + JSON.stringify(r)"
+  },
+  {
+   "name": "cf_talk_map",
+   "call": "casefile.scrollTo",
+   "args": [
+    "map"
+   ]
+  },
+  {
+   "name": "cf_talk_crew",
+   "call": "casefile.scrollTo",
+   "args": [
+    "crew"
+   ]
+  },
+  {
+   "name": "cf_talk_evidence",
+   "call": "casefile.scrollTo",
+   "args": [
+    "evidence"
+   ]
+  },
+  {
+   "name": "cf_talk_job",
+   "call": "casefile.scrollTo",
+   "args": [
+    "job"
+   ]
+  },
+  {
+   "name": "cf_talk_close",
+   "act": "tap",
+   "at": [
+    0.005,
+    0.5
+   ]
+  },
+  {
+   "name": "cf_talk_unchanged",
+   "act": "eval",
+   "js": "window.__qa_snap === JSON.stringify([window.__qa.view(), F.goCount, window.__qa_scene])",
+   "kind": "state-changed",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r === true ? true : 'game state or scene changed'"
+  },
+  {
+   "name": "guide_step1",
+   "act": "eval",
+   "js": "({ ...window.__qa.guide(), ...window.__qa.guideWhere() })",
+   "wait": "none",
+   "audit": false,
+   "kind": "coach-card",
+   "shot": false,
+   "assert": "(r) => (r.node && r.step === 2 && /Bob/.test(r.has)) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "feba_hold",
+   "act": "tap",
+   "target": "talk.chip:bob.with"
+  },
+  {
+   "name": "guide_step3",
+   "act": "eval",
+   "js": "({ ...window.__qa.guide(), ...window.__qa.guideWhere() })",
+   "wait": "none",
+   "audit": false,
+   "kind": "coach-card",
+   "shot": false,
+   "assert": "(r) => (r.node && r.step === 3 && /suitcase/i.test(r.has)) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "held_state",
+   "act": "eval",
+   "js": "window.__qa.state()",
+   "wait": "none",
+   "audit": false,
+   "kind": "confront-gesture",
+   "shot": false,
+   "assert": "(r) => r.selS === 'bob.with' && !r.confront ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "feba_stage",
+   "act": "tap",
+   "target": "talk.tray:SUITCASE"
+  },
+  {
+   "name": "guide_step4",
+   "act": "eval",
+   "js": "({ ...window.__qa.guide(), ...window.__qa.guideWhere() })",
+   "wait": "none",
+   "audit": false,
+   "kind": "coach-card",
+   "shot": false,
+   "assert": "(r) => (r.node && r.step === 4 && /CONFRONT/.test(r.has)) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "feba_sizes",
+   "act": "eval",
+   "js": "window.__qa.confront()",
+   "wait": "none",
+   "audit": false,
+   "kind": "confront-button",
+   "shot": false,
+   "assert": "(r) => r && r.go && r.cancel && r.go.w >= 44 && r.go.h >= 44 && r.cancel.w >= 44 && r.cancel.h >= 44 ? true : 'confront buttons missing or under 44px: ' + JSON.stringify(r)"
+  },
+  {
+   "name": "staged_state",
+   "act": "eval",
+   "js": "window.__qa.state()",
+   "wait": "none",
+   "audit": false,
+   "kind": "confront-gesture",
+   "shot": false,
+   "assert": "(r) => r.staged === 'SUITCASE' && window.__qa.view().strikes === 0 && window.__qa.view().proofs.length === 0 ? true : 'staging must not decide anything: ' + JSON.stringify(r)"
+  },
+  {
+   "name": "feba_cancel",
+   "act": "tap",
+   "target": "talk.cancel"
+  },
+  {
+   "name": "cancelled_state",
+   "act": "eval",
+   "js": "window.__qa.state()",
+   "wait": "none",
+   "audit": false,
+   "kind": "confront-gesture",
+   "shot": false,
+   "assert": "(r) => !r.staged && !r.confront && r.selS === 'bob.with' ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "feba2_stage",
+   "act": "tap",
+   "target": "talk.tray:SUITCASE"
+  },
+  {
+   "name": "feba2_sizes",
+   "act": "eval",
+   "js": "window.__qa.confront()",
+   "wait": "none",
+   "audit": false,
+   "kind": "confront-button",
+   "shot": false,
+   "assert": "(r) => r && r.go && r.cancel && r.go.w >= 44 && r.go.h >= 44 && r.cancel.w >= 44 && r.cancel.h >= 44 ? true : 'confront buttons missing or under 44px: ' + JSON.stringify(r)"
+  },
+  {
+   "name": "feba2_confront",
+   "act": "tap",
+   "target": "talk.confront"
+  },
+  {
+   "name": "feba_proven",
+   "act": "tap",
+   "target": "modal.keep going"
+  },
+  {
+   "name": "guide_done",
+   "act": "eval",
+   "js": "window.__qa.guide()",
+   "wait": "none",
+   "audit": false,
+   "assert": "(r) => r.on === false ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "feba_again_pick",
+   "act": "tap",
+   "target": "talk.chip:bob.with"
+  },
+  {
+   "name": "again_stage",
+   "act": "tap",
+   "target": "talk.tray:SUITCASE"
+  },
+  {
+   "name": "again_confront",
+   "act": "tap",
+   "target": "talk.confront"
+  },
+  {
+   "name": "again_no_strike",
+   "act": "eval",
+   "js": "window.__qa.view().strikes === 0 && window.__qa.view().proofs.length === 1",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  },
+  {
+   "name": "feba_back",
+   "act": "tap",
+   "sel": "#back",
+   "scene_change": true
+  },
+  {
+   "name": "talk_emran",
+   "act": "tap",
+   "target": "hub.sus:frankie",
+   "scene_change": true
+  },
+  {
+   "name": "emran_ask_where",
+   "act": "tap",
+   "target": "talk.card:where"
+  },
+  {
+   "name": "emran_ask_with",
+   "act": "tap",
+   "target": "talk.card:with"
+  },
+  {
+   "name": "emran_ask_hands",
+   "act": "tap",
+   "target": "talk.card:hands"
+  },
+  {
+   "name": "emran_pick",
+   "act": "tap",
+   "target": "talk.chip:frankie.hands"
+  },
+  {
+   "name": "emran_proof_drag",
+   "act": "drag_target",
+   "from_target": "talk.tray:WRAPPER",
+   "to_target": "talk.chip:frankie.hands",
+   "wait": "none",
+   "audit": false,
+   "shot": false
+  },
+  {
+   "name": "emran_modal_up",
+   "act": "eval",
+   "js": "new Promise((r) => { let n = 0; const t = setInterval(() => { if ((F.current && F.current.modal) || ++n > 80) { clearInterval(t); r(!!(F.current && F.current.modal)); } }, 200); })",
+   "wait": "none",
+   "audit": false,
+   "kind": "confront-gesture",
+   "shot": false,
+   "assert": "(r) => r === true ? true : 'the drag shortcut did not prove the lie'"
+  },
+  {
+   "name": "emran_proven",
+   "act": "tap",
+   "target": "modal.keep going"
+  },
+  {
+   "name": "emran_back",
+   "act": "tap",
+   "sel": "#back",
+   "scene_change": true
+  },
+  {
+   "name": "talk_juan",
+   "act": "tap",
+   "target": "hub.sus:juan",
+   "scene_change": true
+  },
+  {
+   "name": "juan_ask_where",
+   "act": "tap",
+   "target": "talk.card:where"
+  },
+  {
+   "name": "juan_ask_with",
+   "act": "tap",
+   "target": "talk.card:with"
+  },
+  {
+   "name": "juan_ask_hands",
+   "act": "tap",
+   "target": "talk.card:hands"
+  },
+  {
+   "name": "juan_pick",
+   "act": "tap",
+   "target": "talk.chip:juan.hands"
+  },
+  {
+   "name": "juan_stage",
+   "act": "tap",
+   "target": "talk.tray:JACKET"
+  },
+  {
+   "name": "juan_sizes",
+   "act": "eval",
+   "js": "window.__qa.confront()",
+   "wait": "none",
+   "audit": false,
+   "kind": "confront-button",
+   "shot": false,
+   "assert": "(r) => r && r.go && r.cancel && r.go.w >= 44 && r.go.h >= 44 && r.cancel.w >= 44 && r.cancel.h >= 44 ? true : 'confront buttons missing or under 44px: ' + JSON.stringify(r)"
+  },
+  {
+   "name": "juan_confront",
+   "act": "tap",
+   "target": "talk.confront"
+  },
+  {
+   "name": "juan_proven",
+   "act": "tap",
+   "target": "modal.keep going"
+  },
+  {
+   "name": "juan_back",
+   "act": "tap",
+   "sel": "#back",
+   "scene_change": true
+  },
+  {
+   "name": "talk_bob",
+   "act": "tap",
+   "target": "hub.sus:feba",
+   "scene_change": true
+  },
+  {
+   "name": "bob_ask_where",
+   "act": "tap",
+   "target": "talk.card:where"
+  },
+  {
+   "name": "bob_ask_with",
+   "act": "tap",
+   "target": "talk.card:with"
+  },
+  {
+   "name": "bob_ask_hands",
+   "act": "tap",
+   "target": "talk.card:hands"
+  },
+  {
+   "name": "bob_pick_wrong",
+   "act": "tap",
+   "target": "talk.chip:feba.where"
+  },
+  {
+   "name": "bob_miss_stage",
+   "act": "tap",
+   "target": "talk.tray:COLLAR"
+  },
+  {
+   "name": "bob_miss_sizes",
+   "act": "eval",
+   "js": "window.__qa.confront()",
+   "wait": "none",
+   "audit": false,
+   "kind": "confront-button",
+   "shot": false,
+   "assert": "(r) => r && r.go && r.cancel && r.go.w >= 44 && r.go.h >= 44 && r.cancel.w >= 44 && r.cancel.h >= 44 ? true : 'confront buttons missing or under 44px: ' + JSON.stringify(r)"
+  },
+  {
+   "name": "bob_miss_confront",
+   "act": "tap",
+   "target": "talk.confront"
+  },
+  {
+   "name": "one_strike",
+   "act": "eval",
+   "js": "window.__qa.view().strikes === 1",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  },
+  {
+   "name": "four_proofs",
+   "act": "eval",
+   "js": "window.__qa.view().proofs.length === 3 && window.__qa.view().strikes === 1",
+   "wait": "none",
+   "audit": false,
+   "kind": "state",
+   "shot": false,
+   "assert": "(r) => r === true ? true : 'proofs/strikes wrong'"
+  },
+  {
+   "name": "bob_back",
+   "act": "tap",
+   "sel": "#back",
+   "scene_change": true
+  },
+  {
+   "name": "board_open",
+   "act": "tap",
+   "sel": "#board",
+   "scene_change": true,
+   "initial_view": [
+    "desktop_1440"
+   ]
+  },
+  {
+   "name": "board_strings_3",
+   "act": "eval",
+   "js": "window.__qa.strings()",
+   "wait": "none",
+   "audit": false,
+   "kind": "board-string",
+   "shot": false,
+   "assert": "(r) => r === 3 ? true : 'strings drawn: ' + r + ', expected 3 (one per proven lie, never aimed)'"
+  },
+  {
+   "name": "reveal_bob",
+   "call": "board.reveal",
+   "args": [
+    "feba.where"
+   ]
+  },
+  {
+   "name": "board_select_bob",
+   "act": "tap",
+   "target": "board.card:feba.where"
+  },
+  {
+   "name": "board_selected",
+   "act": "eval",
+   "js": "({ sel: F.scenes.board.qa.sel(), c: window.__qa.confront() })",
+   "wait": "none",
+   "audit": false,
+   "kind": "confront-gesture",
+   "shot": false,
+   "assert": "(r) => r.sel === 'feba.where' && !r.c ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "board_strings_selected",
+   "act": "eval",
+   "js": "window.__qa.strings()",
+   "wait": "none",
+   "audit": false,
+   "kind": "board-string",
+   "shot": false,
+   "assert": "(r) => r === 3 ? true : 'strings drawn: ' + r + ', expected 3 (one per proven lie, never aimed)'"
+  },
+  {
+   "name": "reveal_sink",
+   "call": "board.reveal",
+   "args": [
+    "ex:SANDAL"
+   ]
+  },
+  {
+   "name": "board_stage_sink",
+   "act": "tap",
+   "target": "board.ex:SANDAL"
+  },
+  {
+   "name": "board_sizes",
+   "act": "eval",
+   "js": "window.__qa.confront()",
+   "wait": "none",
+   "audit": false,
+   "kind": "confront-button",
+   "shot": false,
+   "assert": "(r) => r && r.go && r.cancel && r.go.w >= 44 && r.go.h >= 44 && r.cancel.w >= 44 && r.cancel.h >= 44 ? true : 'confront buttons missing or under 44px: ' + JSON.stringify(r)"
+  },
+  {
+   "name": "board_strings_staged",
+   "act": "eval",
+   "js": "window.__qa.strings()",
+   "wait": "none",
+   "audit": false,
+   "kind": "board-string",
+   "shot": false,
+   "assert": "(r) => r === 3 ? true : 'strings drawn: ' + r + ', expected 3 (one per proven lie, never aimed)'"
+  },
+  {
+   "name": "board_confront",
+   "act": "tap",
+   "target": "board.confront",
+   "wait": "none"
+  },
+  {
+   "name": "board_proven_ok",
+   "act": "tap",
+   "target": "modal.OK"
+  },
+  {
+   "name": "board_strings_4",
+   "act": "eval",
+   "js": "window.__qa.strings()",
+   "wait": "none",
+   "audit": false,
+   "kind": "board-string",
+   "shot": false,
+   "assert": "(r) => r === 4 ? true : 'strings drawn: ' + r + ', expected 4 (one per proven lie, never aimed)'"
+  },
+  {
+   "name": "board_four_proofs",
+   "act": "eval",
+   "js": "window.__qa.view().proofs.length === 4 && window.__qa.view().strikes === 1",
+   "wait": "none",
+   "audit": false,
+   "kind": "state",
+   "shot": false,
+   "assert": "(r) => r === true ? true : 'proofs/strikes wrong'"
+  },
+  {
+   "name": "board_zoom",
+   "act": "tap",
+   "target": "board.card:feba.where"
+  },
+  {
+   "name": "board_zoom_closed",
+   "act": "tap",
+   "target": "board.card:feba.where"
+  },
+  {
+   "name": "cf_board_early_snap",
+   "act": "eval",
+   "js": "(() => { window.__qa_snap = JSON.stringify([window.__qa.view(), F.goCount, window.__qa_scene]); return true; })()",
+   "expect": true,
+   "wait": "none",
+   "audit": false,
+   "shot": false
+  },
+  {
+   "name": "cf_board_early_open",
+   "act": "tap",
+   "sel": "#file"
+  },
+  {
+   "name": "cf_board_early_open_ok",
+   "act": "eval",
+   "js": "window.__qa.caseFile()",
+   "kind": "casefile",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.open && r.sections.length === 5 && r.scroll === 0 ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "cf_board_early_drag",
+   "act": "drag",
+   "from": [
+    0.5,
+    0.78
+   ],
+   "to": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "name": "cf_board_early_scrolled",
+   "act": "eval",
+   "js": "window.__qa.caseFile()",
+   "kind": "casefile",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.open && r.scroll > 0 ? true : 'the case file did not scroll: ' + JSON.stringify(r)"
+  },
+  {
+   "name": "cf_board_early_map",
+   "call": "casefile.scrollTo",
+   "args": [
+    "map"
+   ]
+  },
+  {
+   "name": "cf_board_early_crew",
+   "call": "casefile.scrollTo",
+   "args": [
+    "crew"
+   ]
+  },
+  {
+   "name": "cf_board_early_evidence",
+   "call": "casefile.scrollTo",
+   "args": [
+    "evidence"
+   ]
+  },
+  {
+   "name": "cf_board_early_job",
+   "call": "casefile.scrollTo",
+   "args": [
+    "job"
+   ]
+  },
+  {
+   "name": "cf_board_early_close",
+   "act": "tap",
+   "target": "modal.Close"
+  },
+  {
+   "name": "cf_board_early_unchanged",
+   "act": "eval",
+   "js": "window.__qa_snap === JSON.stringify([window.__qa.view(), F.goCount, window.__qa_scene])",
+   "kind": "state-changed",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r === true ? true : 'game state or scene changed'"
+  },
+  {
+   "name": "board_pan",
+   "act": "drag",
+   "from": [
+    0.8,
+    0.45
+   ],
+   "to": [
+    0.8,
+    0.2
+   ]
+  },
+  {
+   "name": "board_chooser",
+   "act": "tap",
+   "target": "board.slot:0"
+  },
+  {
+   "name": "board_chooser_dismissed",
+   "act": "tap",
+   "at": [
+    0.12,
+    0.2
+   ]
+  },
+  {
+   "name": "slot0",
+   "act": "tap",
+   "target": "board.slot:0"
+  },
+  {
+   "name": "slot0_pick",
+   "act": "tap",
+   "target": "board.opt:1"
+  },
+  {
+   "name": "slot1",
+   "act": "tap",
+   "target": "board.slot:1"
+  },
+  {
+   "name": "slot1_pick",
+   "act": "tap",
+   "target": "board.opt:0"
+  },
+  {
+   "name": "slot2",
+   "act": "tap",
+   "target": "board.slot:2"
+  },
+  {
+   "name": "slot2_pick",
+   "act": "tap",
+   "target": "board.opt:0"
+  },
+  {
+   "name": "slot3",
+   "act": "tap",
+   "target": "board.slot:3"
+  },
+  {
+   "name": "slot3_pick",
+   "act": "tap",
+   "target": "board.opt:3"
+  },
+  {
+   "name": "cf_board_snap",
+   "act": "eval",
+   "js": "(() => { window.__qa_snap = JSON.stringify([window.__qa.view(), F.goCount, window.__qa_scene]); return true; })()",
+   "expect": true,
+   "wait": "none",
+   "audit": false,
+   "shot": false
+  },
+  {
+   "name": "cf_board_open",
+   "act": "tap",
+   "sel": "#file"
+  },
+  {
+   "name": "cf_board_replay",
+   "act": "tap",
+   "target": "modal.Replay intro",
+   "scene_change": true
+  },
+  {
+   "name": "cf_board_end",
+   "call": "intro.end"
+  },
+  {
+   "name": "cf_board_last",
+   "act": "eval",
+   "js": "window.__qa.intro()",
+   "kind": "intro-chapter",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r.chapter === 4 && r.ctaText === 'Start the case' ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "cf_board_start",
+   "act": "tap",
+   "sel": "#cta",
+   "scene_change": true
+  },
+  {
+   "name": "cf_board_back_same",
+   "act": "eval",
+   "js": "window.__qa_snap === JSON.stringify([window.__qa.view(), F.goCount - 2, window.__qa_scene])",
+   "kind": "state-changed",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => r === true ? true : 'the board did not come back with the same game state'"
+  },
+  {
+   "name": "cf_board_slots",
+   "act": "eval",
+   "js": "window.__qa.view().slots",
+   "kind": "state-changed",
+   "wait": "none",
+   "audit": false,
+   "shot": false,
+   "assert": "(r) => JSON.stringify(r) === JSON.stringify([1, 0, 0, 'frankie']) ? true : JSON.stringify(r)"
+  },
+  {
+   "name": "board_scroll_end",
+   "call": "board.pan",
+   "args": [
+    0,
+    -9000
+   ]
+  },
+  {
+   "name": "board_no_feedback",
+   "act": "eval",
+   "js": "JSON.stringify(window.__qa.view().slots) === JSON.stringify([1, 0, 0, 'frankie'])",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  },
+  {
+   "name": "accuse",
+   "act": "tap",
+   "target": "board.accuse",
+   "scene_change": true,
+   "wait": "settled"
+  },
+  {
+   "name": "result",
+   "act": "tap",
+   "sel": "#cta",
+   "scene_change": true
+  },
+  {
+   "name": "result_win",
+   "act": "eval",
+   "js": "window.__qa.state().solved === true && /Next case in \\d\\d:\\d\\d/.test(window.__qa.state().countdown)",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  },
+  {
+   "name": "note_up",
+   "act": "eval",
+   "js": "new Promise((r) => { let n = 0; const t = setInterval(() => { if ((F.current && F.current.modal) || ++n > 60) { clearInterval(t); r(!!(F.current && F.current.modal)); } }, 200); })",
+   "wait": "none",
+   "audit": false,
+   "kind": "note",
+   "shot": true,
+   "expect": true
+  },
+  {
+   "name": "note_keep",
+   "act": "tap",
+   "target": "modal.keep note"
+  },
+  {
+   "name": "result_copy",
+   "act": "tap",
+   "target": "result.copy"
+  },
+  {
+   "name": "result_replay",
+   "act": "tap",
+   "target": "result.replay",
+   "scene_change": true
+  },
+  {
+   "name": "replay_fresh",
+   "act": "eval",
+   "js": "window.__qa.view().found.length === 0 && !window.__qa.view().over",
+   "wait": "none",
+   "audit": false,
+   "expect": true
+  }
+ ]
+}

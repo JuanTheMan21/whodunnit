@@ -4,6 +4,9 @@ window.F = window.F || {};
   const rmq = matchMedia("(prefers-reduced-motion: reduce)");
   F.pal = { ...STAGE.pal };
   F.reduced = () => rmq.matches;
+  /* player-visible words a case may reword (STAGE.words); the defaults are neutral */
+  const WORDS = { culprit: "THE CULPRIT", named: "You named the culprit.", mapHead: "THE MAP", lineupHead: "THE SUSPECTS", backToMap: "Back to the map" };
+  F.word = (k) => (STAGE.words && STAGE.words[k]) || WORDS[k];
   F.QA = /[?&]qa\b/.test(location.search); /* the QA hooks (__qa, __qa_app, __spike) exist only under ?qa */
   F.snd = false;
   F.ff = false; /* true while the intro timeline fast-forwards, so cues stay quiet */
@@ -158,7 +161,19 @@ window.F = window.F || {};
   F.caption = (t) => { const el = F.$("#cap"); if (!t) return el.classList.remove("on"); el.textContent = t; el.classList.add("on"); };
   F.hint = (t) => { const el = F.$("#hint"); if (!t) return el.classList.remove("on"); el.textContent = t; el.classList.add("on"); };
   /* HUD buttons a scene wants: { board, back, next, skip, help, file (the case file), snd, cta } */
-  F.hud = (o) => { ["board", "back", "next", "skip", "help", "file", "snd"].forEach((k) => { F.$("#" + k).hidden = !o[k]; }); F.$("#cta").hidden = !o.cta; F.$("#back").classList.remove("dock"); F.$("#cta").classList.remove("pulse"); };
+  F.hud = (o) => { ["board", "back", "next", "skip", "help", "file", "snd"].forEach((k) => { F.$("#" + k).hidden = !o[k]; }); F.$("#cta").hidden = !o.cta; F.$("#back").classList.remove("dock"); F.$("#cta").classList.remove("pulse"); F.boardReady(); };
+  /* one lie per suspect: once every suspect's lie is broken, the Board button glows and the screens say to accuse */
+  F.allBroken = () => !!F.game && F.game.view().proofs.length >= CASE.ORDER.length;
+  /* once per game, on the first map screen: the Board button pops and a label under it says what the Board is for */
+  F.boardTip = (text) => {
+    const b = F.$("#board"); if (F.tipShown || F.QA || b.hidden) return; F.tipShown = true;
+    const r = b.getBoundingClientRect(), d = document.createElement("div"), w = Math.min(240, innerWidth - 32);
+    d.className = "boardtip"; d.textContent = text; d.style.width = w + "px";
+    d.style.left = Math.max(16, Math.min(innerWidth - w - 16, r.left + r.width / 2 - w / 2)) + "px"; d.style.top = r.bottom + 12 + "px";
+    document.body.appendChild(d); b.classList.add("pop");
+    setTimeout(() => { d.classList.add("off"); b.classList.remove("pop"); setTimeout(() => d.remove(), 600); }, 6500);
+  };
+  F.boardReady = () => F.$("#board").classList.toggle("ready", !F.$("#board").hidden && F.allBroken());
 
   /* Scenes: { name, start(root, arg), stop() } registered in F.scenes. */
   F.scenes = {};

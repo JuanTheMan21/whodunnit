@@ -6,9 +6,15 @@
 
   const searched = (room) => { const v = F.game.view(), ids = F.room.exhibits(room); return ids.length > 0 && ids.every((id) => v.found.includes(id)); };
 
-  /* the forensic tent marker for the body: A-frame, yellow, numbered */
+  /* the marker on the room where the case began: a forensic tent (A-frame, yellow, numbered) unless STAGE.map.marker is "paw" */
   const marker = () => {
     const c = new PIXI.Container();
+    if (STAGE.map.marker === "paw") { /* a paw print on a yellow disc: where the hurt one was found */
+      c.addChild(F.ellP(24, 24, pal.lamp, { jitter: 0.6, shadow: 1, n: 26 }));
+      c.addChild(Object.assign(F.ellP(11, 9, I, { shadow: 0, edge: 0, n: 16 }), { y: 7 }));
+      [[-12, -7], [-4, -13], [4, -13], [12, -7]].forEach(([x, y]) => c.addChild(Object.assign(F.ellP(4.2, 5.2, I, { shadow: 0, edge: 0, n: 12 }), { x, y })));
+      return c;
+    }
     c.addChild(F.polyP([-18, 24, -12, -22, 12, -22, 18, 24], pal.lamp, { jitter: 0.8, shadow: 1 }));
     c.addChild(F.polyP([-30, 26, 30, 26, 30, 32, -30, 32], pal.ink, { jitter: 0.4, shadow: 0.5 }));
     const t = F.txt("1", 30, I); t.anchor.set(0.5); t.position.set(0, 2); c.addChild(t); return c;
@@ -33,7 +39,7 @@
 
       /* the map */
       const tw = P ? 246 : 300, th = P ? 196 : 150, gx = 18, mapW = 2 * tw + gx, mx = P ? (L.W - mapW) / 2 : 40, my = top + Math.max(106, ((t) => (t ? F.ui.coach(new PIXI.Container(), t, 0, F.guide.dismiss).h + 38 : 0))(F.guide.text({ scene: "hub" })));
-      const lab = F.txt("THE SET", 16, pal.paper, { font: TYPE(), weight: "700", ls: 3 }); lab.alpha = 0.8; lab.qaFade = true; lab.position.set(mx + 4, my - 26); root.addChild(lab);
+      const lab = F.txt(F.word("mapHead"), 16, pal.paper, { font: TYPE(), weight: "700", ls: 3 }); lab.alpha = 0.8; lab.qaFade = true; lab.position.set(mx + 4, my - 26); root.addChild(lab);
       CASE.rooms.forEach((room, i) => {
         const col = i % STAGE.map.cols, row = Math.floor(i / STAGE.map.cols), x = mx + col * (tw + gx) + tw / 2, y = my + row * (th + gx) + th / 2;
         const c = new PIXI.Container(); c.position.set(x, y); c.rotation = STAGE.map.tilt[i] || 0; root.addChild(c);
@@ -50,7 +56,7 @@
       const k = P ? 0.8 : 1, pw = 150 * k, ph = 190 * k, ly = P ? my + 2 * th + gx + 60 + ph / 2 : 0;
       const lx = (i) => (P ? (L.W - 4 * pw - 3 * 8) / 2 + pw / 2 + i * (pw + 8) : 880 + (i % 2) * 190);
       const lyy = (i) => (P ? ly : my + 4 + ph / 2 + 24 + Math.floor(i / 2) * (ph + 30));
-      const lb2 = F.txt("THE FOUR ON SET", 16, pal.paper, { font: TYPE(), weight: "700", ls: 3 }); lb2.alpha = 0.8; lb2.qaFade = true; lb2.anchor.set(P ? 0 : 0.5, 0); root.addChild(lb2);
+      const lb2 = F.txt(F.word("lineupHead"), 16, pal.paper, { font: TYPE(), weight: "700", ls: 3 }); lb2.alpha = 0.8; lb2.qaFade = true; lb2.anchor.set(P ? 0 : 0.5, 0); root.addChild(lb2);
       lb2.position.set(P ? mx + 4 : 880 + 95, P ? ly - ph / 2 - 28 : my - 26); if (!P) lb2.anchor.set(0.5, 0);
       CASE.ORDER.forEach((id, i) => {
         const pol = F.polaroid(id); pol.scale.set(k); pol.position.set(lx(i), lyy(i)); pol.rotation = (i % 2 ? 1 : -1) * 0.03; root.addChild(pol); pol.cacheAsBitmap = true; /* a still photo: drawn once */
@@ -62,10 +68,12 @@
       const n = Object.keys(CASE.EV).length, by = P ? ly + ph / 2 + 22 : my + 2 * th + gx + 22;
       const ct = F.stackCard(P ? 360 : 360, [{ text: `EXHIBITS FOUND  ${v.found.length} / ${n}`, size: P ? 20 : 22, font: TYPE(), weight: "700", ls: 1, align: "center" }], { top: 12, bottom: 12, pad: 12, shadow: 1 });
       ct.position.set(P ? L.cx : mx + mapW / 2, by + ct.h / 2); ct.qaBox = "counter"; root.addChild(ct); F.lay(tl, ct, 0.9, { x: 0, y: 40, r: 0.04 }, 0.4);
-      const nudge = F.txt("Tap a room to search. Tap a suspect to talk.", P ? 16 : 22, pal.paper, { font: TYPE(), weight: "700", ls: 0.5, wrap: 640, align: "center" });
-      nudge.anchor.set(0.5, 0); nudge.position.set(ct.x, ct.y + ct.h / 2 + 12); nudge.qaBox = "nudge"; nudge.visible = !F.guide.text({ scene: "hub" }); root.addChild(nudge);
+      const done = F.allBroken(), nt = done ? "Every lie is broken. Open the Board and make your accusation." : "Tap a room to search. Tap a suspect to talk.";
+      const nudge = F.txt(nt, P ? 16 : 22, done ? pal.lamp : pal.paper, { font: TYPE(), weight: "700", ls: 0.5, wrap: P ? 560 : 640, align: "center" });
+      nudge.anchor.set(0.5, 0); nudge.position.set(ct.x, ct.y + ct.h / 2 + 12); nudge.qaBox = "nudge"; nudge.visible = done || !F.guide.text({ scene: "hub" }); root.addChild(nudge);
       S.top = top; this.coach();
       tl.call(() => F.settle(true), null, 1.5);
+      tl.call(() => F.boardTip("The Board is where you think it through. Every exhibit and broken lie lands there."), null, 1.6);
       F.input = { down: (x, y) => this.tap(x, y), move: () => {}, up: () => {} };
     },
     coach() {

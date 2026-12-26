@@ -35,7 +35,7 @@
     });
     T.got = [];
     found.forEach((id) => { T.got.push(id); const n = items.make(id); items.fit(n, BOX()); T.place(id, n); });
-    root.alpha = 0; F.uiLayer.addChild(root); T.shown = false; T.sel = null;
+    root.alpha = 0; F.uiLayer.addChild(root); T.shown = false; T.sel = null; T.mark();
   };
   T.show = () => { if (T.shown) return; T.shown = true; T.root.y += 60; gsap.to(T.root, { alpha: 1, y: F.L.tray.y, duration: 0.6, ease: "back.out(1.4)" }); };
   T.place = (id, node) => {
@@ -60,6 +60,17 @@
     T.sel = id; const g = T.ring; g.clear(); if (!id) return;
     const s = T.slots.find((q) => q.id === id); if (!s) return;
     g.lineStyle(5, I(), 1); g.drawRoundedRect(s.lx - F.L.tray.pitch / 2 + 3, s.ly - F.L.tray.pitch / 2 + 3, F.L.tray.pitch - 6, F.L.tray.pitch - 6, 6);
+  };
+  /* exhibits that already broke a lie are crossed out and dimmed (still in the tray; reusing one is never a strike for being used) */
+  /* the ids come from the confront the player just won (talk.js), never from the answer data */
+  T.mark = (id) => {
+    if (T.usedFor !== F.game) { T.usedFor = F.game; T.used = new Set(); }
+    if (id) T.used.add(id);
+    T.slots.forEach((s) => {
+      if (!s.node || s.used || !T.used.has(s.id)) return;
+      s.used = true; s.node.alpha = 0.45; const h = BOX() / 2 - 6, x = new PIXI.Graphics(); x.qaFade = true; x.qaOver = "used-exhibit cross";
+      x.lineStyle(6, F.pal.red, 0.9); x.moveTo(-h, -h); x.lineTo(h, h); x.moveTo(h, -h); x.lineTo(-h, h); x.position.set(s.lx, s.ly); T.root.addChild(x); s.cross = x;
+    });
   };
   T.slotAt = (x, y) => T.slots.find((s) => s.node && Math.abs(x - s.x) < F.L.tray.pitch / 2 && Math.abs(y - s.y) < F.L.tray.pitch / 2);
   T.slotOf = (id) => T.slots.find((q) => q.id === id);

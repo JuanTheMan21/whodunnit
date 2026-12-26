@@ -1,0 +1,26 @@
+[
+ {
+  "key": "intro.4",
+  "voice": "narrator",
+  "secs": 13.6,
+  "render_s": 14.6
+ },
+ {
+  "key": "feba.hands",
+  "voice": "feba",
+  "secs": 5.3,
+  "render_s": 6.1
+ },
+ {
+  "key": "bob.hands",
+  "voice": "bob",
+  "secs": 4.6,
+  "render_s": 4.8
+ },
+ {
+  "key": "proof.suitcase",
+  "voice": "bob",
+  "secs": 6.6,
+  "render_s": 6.4
+ }
+]

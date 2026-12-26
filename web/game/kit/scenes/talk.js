@@ -23,7 +23,7 @@
   };
   /* the held answer wears a red outline (a sibling, so the card itself is built exactly like every other) */
   const markStmt = () => { if (S.ol) { S.ol.destroy(); S.ol = null; } const c = S.stmt; if (!c || !S.selS || S.stmtKey !== S.selS) return; const ol = (S.ol = new PIXI.Graphics()); ol.lineStyle(6, pal.red, 1); ol.drawRect(-c.w / 2 + 3, -c.h / 2 + 3, c.w - 6, c.h - 6); ol.position.set(c.x, c.y); ol.qaOver = "hollow selection outline"; ol.qaFade = true; S.root.addChild(ol); };
-  const addLie = (c) => { const l = F.lieStamp(22); l.position.set(c.w / 2 - l.bw / 2 - 14, -c.h / 2 + l.th / 2 + 1); c.addChild(l); l.qaFade = true; l.alpha = 1; };
+  const addLie = (c) => { const l = F.lieStamp(22); l.position.set(c.w / 2 - l.bw / 2 - 14, -c.h / 2 + l.th / 2 + 1); c.addChild(l); l.qaFade = true; l.alpha = 1; if (c.labelText) F.fit(c.labelText, c.w - 40 - l.bw - 14); /* a long role never runs under the stamp */ };
 
   /* every exhibit pulses alike while the scene waits; when it stops they all return to rest together */
   const pulse = (on) => { S.pulse = on; if (!on) S.T.slots.forEach((q) => { if (q.node && !S.drag) q.node.scale.set(q.node.base); }); };
@@ -72,6 +72,7 @@
       prompt(idle()); this.coach();
       tl.call(() => { pulse(true); }, null, 1.2);
       later(1.4, () => F.settle(true));
+      F.ghostTalk && F.ghostTalk.start(S); /* the confront hint (kit/hint_talk.js) */
 
       S.tick = () => { if (S.T.glowG) S.T.glowG.alpha = S.glow && !S.busy ? 0.7 + 0.3 * Math.sin(performance.now() / 220) : 0; if (S.pulse && !S.busy) { const k = 1 + 0.05 * Math.sin(performance.now() / 180); S.T.slots.forEach((s) => { if (s.node && !S.drag && s !== S.staged) s.node.scale.set(s.node.base * k); }); } }; /* every exhibit pulses alike */
       F.app.ticker.add(S.tick);
@@ -179,7 +180,7 @@
     resolve(out, n, s) {
       const T = S.T, rig = S.rig, pl = S.pl; T.select(null);
       if (out.kind === "proven") {
-        S.selS = null; markStmt(); F.guide.sel = null; F.guide.tick();
+        S.selS = null; markStmt(); F.guide.sel = null; F.guide.tick(); S.usedEx = s.id;
         pl.uy = pl.qTop + S.stmt.h * 0.4; pl.ry = pl.qTop + S.stmt.h * 0.8 + 10;
         return F.objection(S, out, n, s, () => this.proven(out));
       }
@@ -206,10 +207,10 @@
     after() {
       S.proving = false;
       const st = F.game.statement(S.stmtKey); showAnswer(st, false); if (S.q) { S.q.destroy({ children: true }); S.q = null; }
-      refreshChips(); S.busy = false; pulse(true); prompt("Pinned to the board. Question them more, or go back."); this.coach(); F.settle(true);
+      refreshChips(); S.busy = false; pulse(true); F.tray.mark(S.usedEx); S.usedEx = null; prompt(F.allBroken() ? "That's every lie broken. Open the Board to make your accusation." : "Pinned to the board. Question them more, or go back."); F.boardReady(); this.coach(); F.settle(true);
     },
     stop() {
-      F.app.ticker.remove(S.tick); S.rig && S.rig.kill(); S.tl && S.tl.kill(); S.askTl && S.askTl.kill(); S.say && S.say.tl.kill(); S.objTl && S.objTl.kill(); S.ov && S.ov.destroy({ children: true }); F.guide.unmount(); F.guide.root = null; S.drag = null;
+      F.ghostTalk && F.ghostTalk.stop(); F.app.ticker.remove(S.tick); S.rig && S.rig.kill(); S.tl && S.tl.kill(); S.askTl && S.askTl.kill(); S.say && S.say.tl.kill(); S.objTl && S.objTl.kill(); S.ov && S.ov.destroy({ children: true }); F.guide.unmount(); F.guide.root = null; S.drag = null;
       F.sfx.stopVoice(); gsap.killTweensOf(F.uiLayer); S.rig && gsap.killTweensOf(S.med);
     },
     qaTarget: (k) => {

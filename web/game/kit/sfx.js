@@ -88,7 +88,7 @@
      buffer on the unlocked context is not. The iPhone's silent switch mutes WebAudio too; nothing in code can override it.
      S.voice returns { dur, played }; dur is seconds. S.active() counts voice sources still playing (a QA hook). */
   const DUR = STAGE.voices, raw = {}, bufs = {}, pend = {}; let decoding = false, vtok = 0;
-  Object.keys(DUR).forEach((n) => { raw[n] = fetch(`voices/clips/${n}.mp3`).then((r) => r.arrayBuffer()).catch(() => null); }); /* bytes only; decoding waits for the unlock */
+  Object.keys(DUR).forEach((n) => { raw[n] = fetch(`${STAGE.voiceDir || "voices/clips/"}${n}.mp3`).then((r) => r.arrayBuffer()).catch(() => null); }); /* bytes only; decoding waits for the unlock */
   const decode = (data) => new Promise((res, rej) => { const p = ctx.decodeAudioData(data, res, rej); if (p && p.then) p.then(res, rej); }); /* callback form for old Safari */
   S.loadVoices = () => {
     if (decoding || !ctx) return; decoding = true;

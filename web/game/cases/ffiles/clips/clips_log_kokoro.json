@@ -1,0 +1,26 @@
+[
+ {
+  "key": "juan.where",
+  "voice": "juan",
+  "secs": 3.2,
+  "render_s": 1.1
+ },
+ {
+  "key": "juan.with",
+  "voice": "juan",
+  "secs": 5.2,
+  "render_s": 1.5
+ },
+ {
+  "key": "juan.hands",
+  "voice": "juan",
+  "secs": 4.2,
+  "render_s": 1.3
+ },
+ {
+  "key": "proof.jacket",
+  "voice": "juan",
+  "secs": 7.3,
+  "render_s": 2.1
+ }
+]

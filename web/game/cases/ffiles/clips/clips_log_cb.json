@@ -1,0 +1,110 @@
+[
+ {
+  "key": "intro.1",
+  "voice": "narrator",
+  "secs": 4.9,
+  "render_s": 9.3
+ },
+ {
+  "key": "intro.2",
+  "voice": "narrator",
+  "secs": 14.6,
+  "render_s": 13.9
+ },
+ {
+  "key": "intro.3",
+  "voice": "narrator",
+  "secs": 6.1,
+  "render_s": 5.4
+ },
+ {
+  "key": "intro.4",
+  "voice": "narrator",
+  "secs": 12.0,
+  "render_s": 11.7
+ },
+ {
+  "key": "intro.5",
+  "voice": "narrator",
+  "secs": 10.8,
+  "render_s": 9.8
+ },
+ {
+  "key": "feba.where",
+  "voice": "feba",
+  "secs": 2.8,
+  "render_s": 6.6
+ },
+ {
+  "key": "feba.with",
+  "voice": "feba",
+  "secs": 3.2,
+  "render_s": 3.6
+ },
+ {
+  "key": "feba.hands",
+  "voice": "feba",
+  "secs": 4.8,
+  "render_s": 4.9
+ },
+ {
+  "key": "bob.where",
+  "voice": "bob",
+  "secs": 2.2,
+  "render_s": 2.8
+ },
+ {
+  "key": "bob.with",
+  "voice": "bob",
+  "secs": 3.9,
+  "render_s": 5.1
+ },
+ {
+  "key": "bob.hands",
+  "voice": "bob",
+  "secs": 2.8,
+  "render_s": 3.9
+ },
+ {
+  "key": "frankie.where",
+  "voice": "frankie",
+  "secs": 2.7,
+  "render_s": 3.9
+ },
+ {
+  "key": "frankie.with",
+  "voice": "frankie",
+  "secs": 2.3,
+  "render_s": 3.3
+ },
+ {
+  "key": "frankie.hands",
+  "voice": "frankie",
+  "secs": 2.1,
+  "render_s": 3.4
+ },
+ {
+  "key": "proof.wrapper",
+  "voice": "frankie",
+  "secs": 5.8,
+  "render_s": 7.1
+ },
+ {
+  "key": "proof.suitcase",
+  "voice": "bob",
+  "secs": 5.9,
+  "render_s": 6.3
+ },
+ {
+  "key": "proof.sandal",
+  "voice": "feba",
+  "secs": 6.4,
+  "render_s": 6.6
+ },
+ {
+  "key": "confession",
+  "voice": "frankie",
+  "secs": 13.9,
+  "render_s": 15.0
+ }
+]

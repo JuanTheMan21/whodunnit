@@ -1,0 +1,20 @@
+[
+ {
+  "key": "intro.1a",
+  "voice": "narrator",
+  "secs": 3.1,
+  "render_s": 5.8
+ },
+ {
+  "key": "intro.1b",
+  "voice": "narrator",
+  "secs": 0.9,
+  "render_s": 2.0
+ },
+ {
+  "key": "intro.1c",
+  "voice": "narrator",
+  "secs": 1.5,
+  "render_s": 2.3
+ }
+]

@@ -81,7 +81,7 @@
       const info = F.game.exhibit(e.id), pos = { x: e.x, y: e.y }, left = S.ex.filter((q) => !S.found[q.id]).length;
       F.hitstop(90); F.sfx.sting(); F.fx.sparkle(e.x, e.y, 30); F.flash(0.18); F.settle(false); S.settledOnce = true;
       gsap.fromTo(e.node.scale, { x: e.s * 1.35, y: e.s * 1.35 }, { x: e.s, y: e.s, duration: 0.25, ease: "back.out(3)" });
-      const btns = left ? [{ label: "Keep searching", tap: "keep searching" }, { label: "Back to the set", color: pal.paper, tap: "back to the set", fn: () => { S.leave = true; } }] : [{ label: "Back to the set", tap: "back to the set", fn: () => { S.leave = true; } }];
+      const btns = left ? [{ label: "Keep searching", tap: "keep searching" }, { label: F.word("backToMap"), color: pal.paper, tap: "back to the set", fn: () => { S.leave = true; } }] : [{ label: F.word("backToMap"), tap: "back to the set", fn: () => { S.leave = true; } }];
       S.modal = F.ui.modal({ band: `EXHIBIT ${info.no} FOUND`, tag: "EXHIBIT FOUND card on a scrim", locked: true, noSettle: true, parts: [{ text: info.title, size: 40, font: F.font.cut, weight: "900", gap: 10 }, { text: info.t, size: 22, weight: "700" }], buttons: btns,
         onclose: () => {
           S.modal = null; e.node.visible = false; F.guide.refresh(); F.sfx.whoosh(); const tl = F.tray.add(e.id, pos, e.s * 1.1, e.node.rotation);

@@ -28,12 +28,13 @@
       black.width = black.height = 4000; black.position.set(-1500, -1500); black.tint = pal.ink; black.visible = false; black.qaOver = "the cut to black"; root.addChild(black);
       spot.width = L.W * 2.2; spot.height = L.H * 2.2; spot.visible = false; spot.qaFade = true; spot.qaOver = "spotlight vignette"; root.addChild(spot);
       const crew = layer(), ev = layer(), jb = layer(), mid = layer(), top = layer(); /* captions and the title sit above every chapter */
-      N.stagelights.lamps.forEach((l, i) => N.stagelights.setOn(i, false)); N.onair.setOn(false);
+      const lamp = N[cfg.lights], sign = N[cfg.sign], pan = N[cfg.flare], tb = N[cfg.focus], vcfg = cfg.victim, bir = N[vcfg.at]; /* the set pieces this case's intro plays with: each one is optional except the focus and the victim anchor */
+      if (lamp) lamp.lamps.forEach((l, i) => lamp.setOn(i, false)); if (sign) sign.setOn(false);
 
       /* chapter 0: the set is laid down, lights clack on, ON AIR glows, photos slap, smoke, black */
       F.lay(tl, set, 0.1, { x: 0, y: -140, r: 0 }, 0.8); cue(F.sfx.whoosh, 0.15);
-      N.stagelights.lamps.forEach((l, i) => { const t = 1.3 + i * 0.32; tl.set(l.lens, { alpha: 1 }, t).set(l.beam, { alpha: 1 }, t); cue(F.sfx.clack, t); });
-      tl.set(N.onair.lit, { alpha: 1 }, 3.4).set(N.onair.glow, { alpha: 0.5 }, 3.4).set(N.onair.text, { alpha: 1 }, 3.4); cue(() => { F.sfx.hum(); F.sfx.bed(true); F.sfx.tension(0.2); }, 3.4);
+      if (lamp) lamp.lamps.forEach((l, i) => { const t = 1.3 + i * 0.32; tl.set(l.lens, { alpha: 1 }, t).set(l.beam, { alpha: 1 }, t); cue(F.sfx.clack, t); });
+      if (sign) tl.set(sign.lit, { alpha: 1 }, 3.4).set(sign.glow, { alpha: 0.5 }, 3.4).set(sign.text, { alpha: 1 }, 3.4); cue(() => { F.sfx.hum(); F.sfx.bed(true); F.sfx.tension(0.2); }, 3.4);
       const cap = (c, a, b) => { top.addChild(c); c.visible = false; tl.set(c, { visible: true }, a); F.lay(tl, c, a, { x: 0, y: 40, r: 0.02 }, 0.5); hide(tl, c, b); };
       cap(IA.caption(IA.text(ch[0].text[0]), "c0"), 0.9, 8.4);
       const tit = IA.split(IA.text(cfg.title), P ? 3 : 2), ts = P ? 112 : 150, gap = ts * 0.86, ty = (P ? 300 : 250) - ((tit.length - 1) * gap) / 2;
@@ -46,23 +47,26 @@
         cue(() => { F.sfx.slap(); F.shake(7, 0.25); F.fx.puff(px(i), py(i) + 60 * k, photos); }, t + 0.16);
       });
       /* smoke: the pan flares, puffs billow out of it and cover the set */
-      const pan = N.cookstation, fl = IA.flare(pan.x, pan.y - 60 * pan.scale.x, P ? 0.9 : 1.3); fl.scale.set(0.01); fl.visible = false; smoke.addChild(fl);
-      tl.set(fl, { visible: true }, 8.4).to(fl.scale, { x: 1, y: 1, duration: 0.18, ease: "back.out(3)" }, 8.4).set(fl, { visible: false }, 9.0); cue(() => { F.sfx.sizzle(1.5); F.flash(0.7); F.punch(0.05, 0.5); }, 8.4);
-      for (let i = 0; i < B.puffs; i++) {
+      if (pan) { const fl = IA.flare(pan.x, pan.y - 60 * pan.scale.x, P ? 0.9 : 1.3); fl.scale.set(0.01); fl.visible = false; smoke.addChild(fl);
+      tl.set(fl, { visible: true }, 8.4).to(fl.scale, { x: 1, y: 1, duration: 0.18, ease: "back.out(3)" }, 8.4).set(fl, { visible: false }, 9.0); cue(() => { F.sfx.sizzle(1.5); F.flash(0.7); F.punch(0.05, 0.5); }, 8.4); }
+      else cue(() => { F.flash(0.5); F.punch(0.04, 0.4); }, 8.4); /* no flare in this set: the beat is a flash */
+      for (let i = 0; pan && i < B.puffs; i++) {
         const p = IA.puff(F.rand(90, 140) * (P ? 0.8 : 1.1)), a = (i / B.puffs) * 6.283, d = i < 4 ? 20 : F.rand(80, 360), tx = i < 4 ? pan.x : L.cx + Math.cos(a) * d * (P ? 1 : 2.2), ty2 = i < 4 ? pan.y - 80 : L.cy + Math.sin(a) * d * (P ? 1.9 : 1.2), t = 8.6 + i * 0.12;
         p.position.set(pan.x, pan.y - 60); p.scale.set(0.05); p.visible = false; smoke.addChild(p);
         tl.set(p, { visible: true }, t).to(p, { x: tx, y: ty2, duration: 0.9, ease: "power2.out" }, t).to(p.scale, { x: 1, y: 1, duration: 0.9, ease: "back.out(1.3)" }, t);
       }
       cue(F.sfx.whoosh, 8.8);
       cap(IA.caption(ch[0].text.map(IA.text).join("\n\n"), "c0b"), 8.4, at[1]); /* both lines of the chapter stay up while it waits */
-      tl.set(N.onair.lit, { alpha: 0.25 }, 10.5).set(N.onair.glow, { alpha: 0 }, 10.5).set(N.onair.text, { alpha: 0.55 }, 10.5); cue(() => { F.sfx.thunk(); F.shake(10, 0.3); F.sfx.bed(false); }, 10.5);
+      if (sign) tl.set(sign.lit, { alpha: 0.25 }, 10.5).set(sign.glow, { alpha: 0 }, 10.5).set(sign.text, { alpha: 0.55 }, 10.5);
+      if (lamp && cfg.lightsOut) lamp.lamps.forEach((l, i) => tl.set(l.lens, { alpha: 0.2 }, 10.5 - i * 0.05).set(l.beam, { alpha: 0 }, 10.5 - i * 0.05)); /* the lamps themselves go out */
+      cue(() => { F.sfx.thunk(); F.shake(10, 0.3); F.sfx.bed(false); }, 10.5);
       tl.set(black, { visible: true }, 10.75); hide(tl, photos, 10.75); hide(tl, smoke, 10.75);
 
       /* chapter 1: push in on the judging table, then the case title is cut in */
-      const t1 = at[1], tb = N.judgetable, bir = N.biryani, vic = F.prop("victim"); vic.position.set(bir.x, bir.y - 12 * bir.scale.x); vic.scale.set(bir.scale.x * 0.95); vic.visible = false; world.addChild(vic);
+      const t1 = at[1], vic = F.prop(vcfg.prop); vic.position.set(bir.x, bir.y + vcfg.dy * bir.scale.x); vic.scale.set(bir.scale.x * vcfg.s); vic.visible = false; world.addChild(vic);
       world.qaClip = world; /* the camera crops the set on purpose */
-      const zoom = P ? 1.8 : 1.9, tcx = tb.x, tcy = tb.y - 40 * tb.scale.x, sy = L.cy - (P ? 60 : 40);
-      N.stagelights.lamps.forEach((l, i) => tl.set(l.beam, { alpha: 0 }, t1));
+      const zoom = cfg.zoom ? cfg.zoom[P ? "p" : "l"] : P ? 1.8 : 1.9, tcx = tb.x, tcy = tb.y - 40 * tb.scale.x, sy = cfg.focusY ? cfg.focusY[P ? "p" : "l"] : L.cy - (P ? 60 : 40);
+      if (lamp) lamp.lamps.forEach((l, i) => tl.set(l.beam, { alpha: 0 }, t1));
       tl.set(world.pivot, { x: tcx, y: tcy }, t1).set(world.position, { x: tcx, y: tcy }, t1).set(vic, { visible: true }, t1).set(black, { visible: false }, t1).set(spot, { visible: true }, t1).set(spot.position, { x: L.cx, y: sy }, t1);
       tl.set(spot, { alpha: 1 }, t1); cue(() => { F.sfx.tension(0.35); F.sfx.bed(true); F.sfx.whoosh(); }, t1 + 0.2);
       tl.to(world.position, { x: L.cx, y: sy, duration: len[1] - 2.2, ease: "power3.inOut" }, t1 + 0.2).to(world.scale, { x: zoom, y: zoom, duration: len[1] - 2.2, ease: "power3.inOut" }, t1 + 0.2);
@@ -83,14 +87,16 @@
       const t3 = at[3], keys = Object.keys(CASE.EV); ev.visible = false; tl.set(ev, { visible: true }, t3); const evb = new PIXI.Sprite(F.tex.sq); evb.width = evb.height = 4000; evb.position.set(-1500, -1500); evb.tint = pal.hatch; ev.addChild(evb);
       const rc = STAGE.reach, rq = F.game.recon().find((r) => r.key === rc.key), etx = IA.text(ch[3].text[0]).toLowerCase(), vd = F.sfx.dur(ch[3].voice), exL = new PIXI.Container(); ev.addChild(exL);
       const nameAt = (k) => { const i = etx.indexOf(rq.opts[k].toLowerCase()); return t3 + 0.3 + vd * (i < 0 ? (k + 1) / (rq.opts.length + 1) : i / etx.length); }, exAt = (() => { const i = etx.indexOf("exhibits"); return Math.max(nameAt(2) + 1.2, i < 0 ? nameAt(2) + 2.5 : t3 + 0.3 + vd * (i / etx.length) - 0.4); })(), wL = new PIXI.Container();
-      keys.forEach((id, i) => { const c = F.boardArt.exhibit(id), x = P ? L.cx + ((i % 3) - 1) * 170 : L.cx + (i - 2.5) * 200, y = P ? 250 + Math.floor(i / 3) * 200 : 270; c.position.set(x, y); c.rotation = (i % 2 ? 1 : -1) * 0.03; c.scale.set(P ? 1.05 : 1.1); exL.addChild(c); c.visible = false; tl.set(c, { visible: true }, exAt + i * 0.3); F.lay(tl, c, exAt + i * 0.3, { x: 0, y: -80, r: 0.1 }, 0.4); cue(F.sfx.slap, exAt + 0.25 + i * 0.3); });
+      /* on a phone the two rows of exhibit tiles shrink to stay above the caption, however long its text is */
+      const cm = IA.caption(IA.text(ch[3].text[0]), "c3m"), capTopE = cm.y - cm.h / 2, y0 = Math.max(F.hudBottom() + 14, 30) + 32, kx = P ? Math.min(1.05, (capTopE - 12 - y0 - 12) / (2 * 161)) : 1.1, tight = P && 250 + 200 + 85 > capTopE - 12; /* the old rows end at y 535 */ cm.destroy({ children: true });
+      keys.forEach((id, i) => { const c = F.boardArt.exhibit(id), x = P ? L.cx + ((i % 3) - 1) * 170 : L.cx + (i - 2.5) * 200, y = tight ? y0 + 80.5 * kx + Math.floor(i / 3) * (161 * kx + 12) : P ? 250 + Math.floor(i / 3) * 200 : 270; c.position.set(x, y); c.rotation = (i % 2 ? 1 : -1) * 0.03; c.scale.set(P ? kx : 1.1); exL.addChild(c); c.visible = false; tl.set(c, { visible: true }, exAt + i * 0.3); F.lay(tl, c, exAt + i * 0.3, { x: 0, y: -80, r: 0.1 }, 0.4); cue(F.sfx.slap, exAt + 0.25 + i * 0.3); });
       /* the six exhibits are laid down when the narrator reaches them, after the weapons counter is cleared away */
       cue(F.sfx.whoosh, exAt - 0.5); ev.addChild(wL); tl.to(wL, { y: -260, rotation: 0.12, duration: 0.4, ease: "power3.in" }, exAt - 0.5); hide(tl, wL, exAt - 0.05);
       /* the three labels are one height (the tallest), with the words centred, so none looks different from the others */
       const lw = P ? 150 : 220, lsz = P ? 20 : 26, lo = { top: 8, bottom: 8, pad: 8, shadow: 1 }, lh = Math.max(...rq.opts.map((o) => F.stackLayout(lw, [{ text: o, size: lsz, align: "center", weight: "800" }], lo).h));
       const mkLabel = (o) => { const c = F.stackCard(lw, [{ text: o, size: lsz, align: "center", weight: "800" }], { ...lo, minH: lh }), t = c.children[c.children.length - 1]; t.y += (lh - c.lay.h) / 2; return c; };
       /* the counter sits between the progress ticks and the caption, whatever the screen: props and labels shrink together to fit */
-      const c3 = IA.caption(IA.text(ch[3].text[0]), "c3"), capTop = c3.y - c3.h / 2, tkyTop = Math.max(F.hudBottom() + 14, 30) + 22, bench = F.prop("prepcounter"), gx0 = P ? 165 : 270;
+      const c3 = IA.caption(IA.text(ch[3].text[0]), "c3"), capTop = c3.y - c3.h / 2, tkyTop = Math.max(F.hudBottom() + 14, 30) + 22, bench = F.prop(rc.counter || "prepcounter"), gx0 = P ? 165 : 270;
       let cs = P ? 1.25 : 1.9, isz = P ? 130 : 170, by = Math.min(P ? 490 : 340, capTop - 12 - lh / 2 - 46 * cs);
       const fit = Math.min(1, (by - tkyTop) / isz); cs *= fit; isz *= fit; by = Math.min(P ? 490 : 340, capTop - 12 - lh / 2 - 46 * cs); const gx = Math.min(gx0, Math.max(gx0 * fit, lw + 12));
       bench.scale.set(cs); bench.position.set(L.cx, by + 40 * cs); bench.qaOver = "the counter lies under the things on it"; wL.addChild(bench); F.lay(tl, bench, t3 + 0.3, { x: 0, y: 90, r: 0 }, 0.5);

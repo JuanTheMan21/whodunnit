@@ -16,6 +16,9 @@
 
   const enable = () => document.querySelectorAll(".gate-btns .btn").forEach((b) => (b.disabled = false));
   const ready = async () => {
+    /* the page chrome (gate, buttons) takes the case palette: for a case that sets none, these equal the CSS defaults */
+    const css = (n, c) => document.documentElement.style.setProperty(n, "#" + c.toString(16).padStart(6, "0")), P = STAGE.pal;
+    css("--night", P.night); css("--night-2", P.night2); css("--field", P.field); css("--field-ink", P.fieldInk); css("--ink", P.ink); css("--paper", P.paper); css("--lamp", P.lamp); css("--chilli", P.red);
     $("#gate-title").innerHTML = F.introArt.split(CASE.title, 2).map(F.esc).join("<br>");
     $("#gate-kicker").textContent = `${STAGE.theme.gateKicker} · Case No. ${CASE.id}`; document.title = CASE.title;
     const fonts = ['900 100px "Londrina Solid"', '800 20px "Archivo"', '700 20px "Courier Prime"', '400 20px "Londrina Solid"'];

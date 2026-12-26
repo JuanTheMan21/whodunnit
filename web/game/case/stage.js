@@ -7,6 +7,8 @@ window.STAGE = {
     ink: 0x15191c, paper: 0xf6eedb, warm: 0xf8dc8a, lamp: 0xf2b01e, red: 0xd63a26,
     field: 0x2aa7a0, field2: 0x1f8a85, fieldInk: 0x0e3d3f, night: 0x0b1719, night2: 0x16303a, hatch: 0x15474d,
   },
+  /* player-visible words the kit takes from the case */
+  words: { culprit: "THE KILLER", named: "You named the killer.", mapHead: "THE SET", lineupHead: "THE FOUR ON SET", backToMap: "Back to the set" },
   /* the "kitchen" retune of the synth bed */
   music: { root: 98, gain: 0.07, lfo: 0.42, lp: [260, 760], beat: [1900, 1000], simmer: 0.014, voices: [[1, "triangle", 0], [1, "sawtooth", 9], [1.5, "sine", 0], [2.01, "triangle", -7]] },
   /* recorded clips in voices/clips/<key>.mp3, with fallback durations in seconds (used while the clip is not decoded) */
@@ -93,6 +95,8 @@ window.STAGE = {
      (a narrated chapter lasts as long as its clip). beats: how many studio lights, smoke puffs. */
   intro: {
     set: "Studio Kitchen",
+    /* set pieces the cold open plays with: lamps that clack on, a sign that glows, a pan that flares, the thing the camera pushes in on, and the victim prop on its anchor */
+    lights: "stagelights", sign: "onair", flare: "cookstation", focus: "judgetable", victim: { prop: "victim", at: "biryani", dy: -12, s: 0.95 },
     beats: { lights: 6, puffs: 16 }, title: "title.1",
     chapters: [
       { id: "open", voice: "intro.1", min: 12, text: ["title.0", "title.2"] },

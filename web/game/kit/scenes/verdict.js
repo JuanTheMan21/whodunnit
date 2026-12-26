@@ -49,7 +49,7 @@
       const holder = new PIXI.Container(), mk = new PIXI.Graphics(); mk.beginFill(0xffffff); mk.drawCircle(0, 0, r - 2); mk.endFill(); med.addChild(mk); holder.mask = mk;
       const rig = (S.rig = F.makeRig(k)); rig.root.scale.set(r / 128); rig.root.position.set(0, -r * 0.1); holder.addChild(rig.root); med.addChild(holder); rig.idle();
       rig.set(res.solved ? "cracked" : "smug", 0.4); if (res.solved) rig.sweatDrip(true);
-      const lab = F.txt(CASE.SUS[k].name.toUpperCase() + (res.solved ? " · CONFESSES" : " · THE KILLER"), 20, pal.paper, { font: TYPE(), weight: "700", ls: 2 }); lab.anchor.set(0.5, 0); lab.position.set(mx, my + r + 34); lab.qaBox = "klabel"; F.fit(lab, P ? 440 : 400); bg2.addChild(lab);
+      const lab = F.txt(CASE.SUS[k].name.toUpperCase() + (res.solved ? " · CONFESSES" : " · " + F.word("culprit")), 20, pal.paper, { font: TYPE(), weight: "700", ls: 2 }); lab.anchor.set(0.5, 0); lab.position.set(mx, my + r + 34); lab.qaBox = "klabel"; F.fit(lab, P ? 440 : 400); bg2.addChild(lab);
       const tl = (S.tl2 = gsap.timeline()); F.lay(tl, med, 0, { x: 0, y: 40, r: -0.1 }, 0.5); F.sfx.sting(); F.fx.sparkle(mx, my, 30);
       const cw = P ? 476 : 600, cx = P ? L.cx : 930, cTop = P ? my + r + 54 : Math.max(60, F.hudBottom() + 8), maxH = P ? 330 : 400;
       const bc = F.fitCard(`${CASE.SUS[k].name.toUpperCase()} · CONFESSION`, CASE.BREAK, cw, { size: 26, min: 18, maxH, say: true, top: 32, bottom: 16 }); bc.position.set(cx, cTop + bc.h / 2); bc.qaBox = "break"; bc.qaAllow = []; bg2.addChild(bc);
@@ -61,7 +61,7 @@
     },
     reasons(bc, cx, cTop, cw) {
       const L = F.L, P = L.portrait, res = S.res, root = S.root, tl = (S.tl3 = gsap.timeline());
-      const items = [...res.why.map((q, i) => ({ l: STAGE.slots[i].toUpperCase(), t: `${q.answer}. ${q.why}`, ok: res.marks[i] })), { l: STAGE.slots[3].toUpperCase(), t: res.marks[3] ? `${CASE.SUS[CASE.killer].name}. You named the killer.` : `${CASE.SUS[CASE.killer].name} did it. You named someone else.`, ok: res.marks[3] }];
+      const items = [...res.why.map((q, i) => ({ l: STAGE.slots[i].toUpperCase(), t: `${q.answer}. ${q.why}`, ok: res.marks[i] })), { l: STAGE.slots[3].toUpperCase(), t: res.marks[3] ? `${CASE.SUS[CASE.killer].name}. ${F.word("named")}` : `${CASE.SUS[CASE.killer].name} did it. You named someone else.`, ok: res.marks[3] }];
       const gw = P ? cw : (cw - 12) / 2, gx = (i) => (P ? cx : cx + (i % 2 ? 1 : -1) * (gw / 2 + 6)), size = P ? 22 : 22;
       gsap.to(bc, { x: bc.x - L.W, rotation: -0.3, duration: 0.45, ease: "power3.in", onComplete: () => bc.destroy({ children: true }) }); /* the confession is swept away; the reasons take its place */
       let y = cTop;

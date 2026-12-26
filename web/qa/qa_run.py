@@ -117,7 +117,11 @@ def parallel(a, html, flow, out) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("html")
+    ap.add_argument(
+        "html",
+        nargs="?",
+        help="page to audit (default: game/index_ffiles.html for ffiles_* flows, else game/index.html)",
+    )
     ap.add_argument("--flow", default="spike")
     ap.add_argument("--devices")
     ap.add_argument("--out", help="output folder (default qa/out/<flow>)")
@@ -126,7 +130,12 @@ def main() -> int:
     )
     ap.add_argument("--parallel", action="store_true", help="one process per device, merged report")
     a = ap.parse_args()
-    html = pathlib.Path(a.html).resolve()
+    html = pathlib.Path(
+        a.html
+        or QA.parent
+        / "game"
+        / ("index_ffiles.html" if a.flow.startswith("ffiles") else "index.html")
+    ).resolve()
     flow, out = (
         qa_steps.load_flow(QA, a.flow),
         (pathlib.Path(a.out) if a.out else QA / "out" / a.flow),
