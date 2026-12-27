@@ -28,7 +28,7 @@ def main() -> int:
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome", args=FLAGS)
         page = browser.new_context(**SCREENS["phone"]).new_page()
-        page.goto("http://localhost:8091/")
+        page.goto("http://localhost:8091/?bare")
         page.wait_for_function("window.noel", timeout=40000)
         page.evaluate(SOLVED)
         for i in range(runs):

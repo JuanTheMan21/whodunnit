@@ -12,15 +12,23 @@ that holds the answers and checks the player's guesses. Cloudflare Pages runs bo
 npx wrangler login
 ```
 
+Accounts and scores have their own setup: see `supabase/README.md`.
+
 ## Every time there are new cases
 
-1. Build the site. `--first` is the launch day; after the first build it is remembered and cannot move:
+1. Take each new case's pictures (with `npx http-server web/toon -p 8091` running):
+
+```powershell
+python web/toon/build/pictures.py cases casegen_out/stock
+```
+
+2. Build the site. `--first` is the launch day; after the first build it is remembered and cannot move:
 
 ```powershell
 cd backend; python -m casegen.publish --first 2026-12-28 --voice
 ```
 
-2. Upload it. Run this from the `dist` folder, because that is where Cloudflare looks for `functions`:
+3. Upload it. Run this from the `dist` folder, because that is where Cloudflare looks for `functions`:
 
 ```powershell
 cd dist; npx wrangler pages deploy site --project-name whodunit

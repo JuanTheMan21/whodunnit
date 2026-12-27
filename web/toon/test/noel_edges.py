@@ -70,7 +70,7 @@ def main() -> int:
         browser = pw.chromium.launch(channel="chrome", args=FLAGS)
         page = browser.new_context(**SCREENS["phone"]).new_page()
         page.on("pageerror", lambda e: bad.append(f"page error: {e}"))
-        page.goto("http://localhost:8091/")
+        page.goto("http://localhost:8091/?bare")
         page.locator("#start").click(timeout=40000)
         began = time.monotonic()
         page.wait_for_function("noel.film.shot === 'hall'", timeout=20000)
@@ -101,16 +101,6 @@ def main() -> int:
         state = page.evaluate("noel.state")
         if state["heard"] != ["emran.last"] or state["found"] != ["SNOW"]:
             bad.append(f"carrying on lost progress: {state}")
-        # any other case offers the way back to today's, whatever today is
-        page.goto(f"{page.url.split('?')[0]}?case=fog-warning")
-        page.wait_for_function("window.noel?.C.id === 'fog-warning'", timeout=40000)
-        if page.locator("#other").is_visible():
-            page.locator("#other").click()
-            page.wait_for_function(
-                "window.noel && window.noel.C.id !== 'fog-warning'", timeout=40000
-            )
-        elif page.locator("#day").inner_text() == "":
-            bad.append("another day's case offers no way back to today's")
         if page.evaluate(WIDE):
             bad.append("the page scrolls sideways")
         browser.close()

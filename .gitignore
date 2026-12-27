@@ -32,3 +32,9 @@ dist/
 casegen_out/
 # Recordings of generated cases hold the confessions, and this repository is public
 web/toon/voice/*-[0-9]*/
+# Posters are taken from the cases by web/toon/build/pictures.py
+web/toon/poster/
+# Impeccable: keep its design notes, not its caches and screenshots
+.impeccable/hook.cache.json
+.impeccable/questions/
+.impeccable/review/

@@ -4,8 +4,15 @@
 <meta charset="utf-8">
 <title>Whodunit: a Murder a Day</title>
 <meta name="claude:search" content="A playable cartoon murder mystery set in a snowed-in church on Christmas Eve, drawn like a comic book. Watch the opening film, tap to walk through the vestry, nave and bell tower, question four suspects, search for evidence, pin lies to proof on a case board, then accuse and chase the killer. Each suspect tells one lie. A 3D detective game.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A new cartoon murder mystery every day. Four suspects, one lie each, one killer. Free, and about 15 minutes.">
+<meta property="og:title" content="Whodunit: a Murder a Day">
+<meta property="og:description" content="Four suspects, one lie each, one killer. A new case every day.">
+<meta name="theme-color" content="#24122b">
+<meta name="apple-mobile-web-app-title" content="Whodunit">
+<link rel="icon" href="app/icon-180.png">
+<link rel="apple-touch-icon" href="app/icon-180.png">
+<link rel="manifest" href="app/manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Modak&display=swap">
 <style>
 :root { color-scheme: light; --ink: #24122b; --cream: #fbe6b8; --paper: #fff3d4; --chilli: #ec2f22; --turmeric: #ffb01f; --teal: #0a5f56; --night: #223c88; }
@@ -150,7 +157,9 @@ button.strong:disabled { background: #dcc9a0; color: #6b5560; box-shadow: none; 
 #title h1 { max-width: min(9ch, 100%); font-size: clamp(56px, 10vw, 124px); text-wrap: balance; line-height: 0.84; color: var(--cream); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 4px 6px 0 var(--ink); }
 #title p { max-width: 36ch; color: var(--paper); font-size: 20px; text-shadow: 0 0 6px var(--ink), 0 1px 2px var(--ink); }
 #title div { display: flex; gap: 14px; flex-wrap: wrap; }
-#day { font-weight: 800; font-size: 20px; color: var(--turmeric); min-height: 1.2em; }
+#home, #mute { padding: 0; width: 48px; display: grid; place-items: center; flex: none; }
+#home svg, #mute svg { width: 26px; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+#mute .off, #mute[aria-pressed="true"] .on { display: none; } #mute[aria-pressed="true"] .off { display: inline; }
 #title button { font-size: 21px; padding: 11px 28px 8px; }
 #loading { position: fixed; inset: 0; display: grid; place-content: center; background: var(--night); color: var(--cream); font: 400 34px "Modak", system-ui; }
 
@@ -224,10 +233,8 @@ body:not([data-mode="walk"]) #roomname { visibility: hidden; }
   #title h1 { font-size: 58px; } #title { gap: 8px; } .bar { padding-block: 6px; } #board footer { min-height: 58px; padding-block: 7px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
-  #pickbox { display: block; margin-top: 14px; font-size: 15px; color: var(--paper); }
-  #pickbox[hidden] { display: none; }
-  #pick { font: inherit; color: #1d1410; background: #fff6df; border: 3px solid #1d1410; border-radius: 10px; padding: 8px 10px; max-width: 100%; min-height: 44px; }
 </style>
+<link rel="stylesheet" href="app/app.css">
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }
 </script>
@@ -236,7 +243,7 @@ body:not([data-mode="walk"]) #roomname { visibility: hidden; }
 <canvas id="view" aria-label="The scene of the crime, cut open at the front"></canvas>
 <div id="hud">
   <div id="goal" role="status"></div>
-  <div id="tools"><div id="candles" role="img"></div><button id="mute" type="button">Sound on</button><button id="openboard" class="strong" type="button">Case board</button></div>
+  <div id="tools"><button id="home" type="button" aria-label="Leave the case for now" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5 8 12l6.500 7"/></svg></button><div id="candles" role="img"></div><button id="mute" type="button" aria-label="Turn sound off" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button><button id="openboard" class="strong" type="button">Case board</button></div>
 </div>
 <div id="rooms"></div>
 <button id="left" class="edge" type="button" hidden aria-label="Something to find on the left"></button>
@@ -265,13 +272,12 @@ body:not([data-mode="walk"]) #roomname { visibility: hidden; }
 <div id="roomname" aria-hidden="true"></div>
 <div id="burst" aria-hidden="true"><svg viewBox="-110 -80 220 160"><polygon fill="#ffb01f" stroke="#24122b" stroke-width="6" stroke-linejoin="round" points="0,-74 18,-46 50,-66 52,-38 92,-44 74,-16 106,0 74,16 92,46 52,38 48,68 18,46 0,76 -18,46 -50,66 -52,38 -92,44 -74,16 -106,0 -74,-16 -92,-46 -52,-38 -48,-68 -18,-46"/></svg><span></span></div>
 <section id="title">
-  <p id="day"></p>
   <h1 id="titlename">Silent Night</h1>
   <p id="titletext">Snowed in on Christmas Eve, and somebody has killed Santa.</p>
-  <div><button id="start" class="strong" type="button">Begin</button><button id="resume" type="button" hidden>Carry on</button><button id="other" type="button"></button></div>
-  <label id="pickbox" hidden>Play any case <select id="pick"></select></label>
+  <div><button id="start" class="strong" type="button">Begin</button><button id="resume" type="button" hidden>Carry on</button></div>
 </section>
 <div id="loading">Lighting the candles</div>
-<script type="module" src="src/noel.js"></script>
+<div id="app" hidden></div>
+<script type="module" src="app/app.js"></script>
 </body>
 </html>

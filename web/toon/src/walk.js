@@ -130,6 +130,7 @@ export function readInput(el, { onTap, onKey, onStick }) {
   const keys = new Set(), stick = { id: null, x0: 0, y0: 0, x: 0, y: 0, live: false };
   const DIR = { a: [-1, 0], arrowleft: [-1, 0], d: [1, 0], arrowright: [1, 0], w: [0, -1], arrowup: [0, -1], s: [0, 1], arrowdown: [0, 1] };
   addEventListener("keydown", (e) => {
+    if (e.target.closest?.("#app, dialog")) return; // typing in the app is not walking
     const k = e.key.toLowerCase(), button = e.target.closest?.("button, a");
     if (button && (k === "enter" || k === " ")) return;
     if (DIR[k]) { keys.add(k); e.preventDefault(); } else if (!e.repeat && onKey(k)) e.preventDefault();

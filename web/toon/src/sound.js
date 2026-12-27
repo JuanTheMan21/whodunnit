@@ -12,7 +12,7 @@ export function createSound(effects, songs, voices = "voice", known = null) {
   return {
     start() {
       if (ctx) return;
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      ctx = window.whodunit?.audio ?? new (window.AudioContext || window.webkitAudioContext)(); // the app opens one during the tap, or phones stay silent
       out = ctx.createGain(); out.connect(ctx.destination); out.gain.value = muted ? 0 : 1;
       music = ctx.createGain(); music.gain.value = 0.42; music.connect(out);
       [...effects, ...songs].forEach((n) => load(file(n)));

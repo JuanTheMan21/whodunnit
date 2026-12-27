@@ -1,1 +1,1 @@
-{ "first": "2026-12-27", "order": ["silent-night", "fog-warning"] }
+{ "first": "2026-12-27", "order": ["silent-night", "fog-warning"], "about": { "silent-night": ["Silent Night", "Snowed in on Christmas Eve, and somebody has killed Santa. He had a list, and everybody was on it."], "fog-warning": ["Fog Warning", "A ferry is stuck in the fog, and somebody has killed the captain. He knew too much about his crew."] } }

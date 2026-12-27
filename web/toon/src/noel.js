@@ -20,15 +20,15 @@ import { createSound } from "./sound.js";
 import { buildPlace } from "./stage.js";
 import { createPress, lights } from "./style.js";
 import { readTime } from "./talk.js";
-import { brag, streak, today } from "./today.js";
+import { today } from "./today.js";
 import { Ground, readInput, Walker } from "./walk.js";
 
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const picked = () => { try { return sessionStorage.getItem("whodunit-case"); } catch { return null; } };
 const read = (f) => fetch(f).then((r) => (r.ok ? r.json() : Promise.reject(new Error(f))));
+const shell = window.whodunit; // the app around the game; without it (?case= or ?bare) the game stands alone, for the tests
 const DAYS = await read("days.json"), NOW = today(DAYS);
-const name = (new URLSearchParams(location.search).get("case") ?? picked() ?? NOW.id).replace(/[^a-z0-9-]/g, "");
+const name = (shell?.id ?? new URLSearchParams(location.search).get("case") ?? NOW.id).replace(/[^a-z0-9-]/g, "");
 const [full, recorded, shared] = await Promise.all([read(`case/${name}.json`), read(`voice/${name}/words.json`).catch(() => ({})), read("voice/every/words.json").catch(() => ({}))]);
 const asker = askerFor(full), C = asker.C;
 const film = { shots: shotsFor(C) };
@@ -255,21 +255,10 @@ function nab(a) {
     card({ img: pictures[a.id], title: "Caught!", sub: C.suspects[a.id].name, text: `“${C.ending.confession}”`, tone: "broken", buttons: [["Close the case", closeCase, "strong"]] });
   }, 1500);
 }
-/** Solved days, kept on this device. Only today's case counts towards a streak. */
-const solved = () => { try { return JSON.parse(localStorage.getItem("whodunit-days")) ?? []; } catch { return []; } };
-function run() { return streak(solved(), NOW.number); }
-function mark() { if (name !== NOW.id || solved().includes(NOW.number)) return; try { localStorage.setItem("whodunit-days", JSON.stringify([...solved(), NOW.number])); } catch { /* private window */ } }
-async function share(lost) {
-  const text = brag({ number: name === NOW.id ? NOW.number : 0, title: C.title, secs: state.secs, lost, run: name === NOW.id ? run() : 0, link: location.origin + location.pathname });
-  const b = [...$("cardbuttons").children].find((x) => x.textContent === "Share");
-  try { if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); b.textContent = "Copied"; } }
-  catch (e) { if (e.name !== "AbortError") b.textContent = "Couldn't share"; }
-}
 function closeCase() {
-  mark();
   const m = Math.floor(state.secs / 60), s = Math.floor(state.secs % 60), lost = 5 - state.candles + state.relit * 5;
   hush(); sound.play("toll", 0.6); sound.say(every(MONTY.end)); player.act = "tip";
-  card({ img: pictures[BODY], title: "Case closed", sub: `${m} min ${s} s, ${lost ? `${lost} candle${lost > 1 ? "s" : ""} lost` : "no candles lost"}`, text: C.ending.explain, why: `Monty: “${MONTY.end}”`, tone: "near", buttons: [["Share", () => share(lost), "strong"], ["Play again", () => { state = fresh(); save(); begin(); }], ["Watch the opening", () => { state = fresh(); save(); opening(); }]] });
+  card({ img: pictures[BODY], title: "Case closed", sub: `${m} min ${s} s, ${lost ? `${lost} candle${lost > 1 ? "s" : ""} lost` : "no candles lost"}`, text: C.ending.explain, why: `Monty: “${MONTY.end}”`, tone: "near", buttons: [...(shell ? [["See my score", () => shell.solved({ id: name, secs: state.secs, lost }), "strong"]] : []), ["Play again", () => { state = fresh(); save(); begin(); }], ["Watch the opening", () => { state = fresh(); save(); opening(); }]] });
 }
 
 /* ---------- moving ---------- */
@@ -322,6 +311,7 @@ const input = readInput($("view"), {
   onTap,
   onKey(k) {
     if (film_.on && k === "escape") { film_.skip(); return true; }
+    if (away) return false;
     if (k === "escape") { if (mode === "board" || (mode === "card" && !chase.runner)) { walkOn(); return true; } return false; }
     if (k === "b" || k === "tab") { if (mode === "walk") { openBoard(); return true; } return false; }
     return k === "e" || k === "enter" || k === " " ? action() : false;
@@ -450,27 +440,25 @@ $("act").onclick = action;
 $("openboard").onclick = () => openBoard();
 for (const side of ["left", "right"]) $(side).onclick = () => { if (edge[side]?.runner) chase.hunt(true); else if (edge[side]) goTo(edge[side]); };
 let muted = false;
-$("mute").onclick = () => { muted = !muted; sound.mute(muted); $("mute").textContent = muted ? "Sound off" : "Sound on"; };
+function mute(on) { muted = on; sound.mute(on); $("mute").setAttribute("aria-pressed", String(on)); $("mute").setAttribute("aria-label", on ? "Turn sound on" : "Turn sound off"); }
+mute(shell?.muted ?? false);
+$("mute").onclick = () => { mute(!muted); shell?.mute(muted); };
+$("home").hidden = !shell; $("home").onclick = () => shell.leave();
 $("rooms").replaceChildren(...Object.entries(C.rooms).map(([id, label], i) => { const b = document.createElement("button"); b.type = "button"; b.dataset.room = id; b.append(label, document.createElement("b")); b.onclick = () => { target = null; chase.hunt(false); me.go([PLAN[i].centre, 1.2]); sound.play("tap", 0.4); }; return b; }));
-$("start").onclick = () => { sound.start(); state = fresh(); save(); opening(); };
-$("resume").onclick = async () => {
+const start = () => { sound.start(); state = fresh(); save(); opening(); };
+/** Pick up a game left half way. Resolves to false if the server can't be reached. */
+async function carryOn() {
   sound.start();
   // the page forgets what it earned when it closes, so ask again for each lie already broken
   try { for (const [key, e] of Object.entries(saved.broken)) { const got = await asker.test(key, e); learn(C, e, got); if (got.clip) secretClips[`${key.split(".")[0]}_caught`] = got.clip; } }
-  catch { $("resume").textContent = "No connection. Try again"; return; }
-  state = saved; begin();
-};
-const other = name === NOW.id ? NOW.before : NOW.id;
-$("other").hidden = !other; $("other").textContent = other === NOW.id ? "Today's case" : "Yesterday's case";
-if (name === NOW.id) $("day").textContent = `Case ${NOW.number}, ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" })}${run() > 1 ? `. ${run()} days in a row` : ""}`;
-const visit = (id) => { try { sessionStorage.setItem("whodunit-case", id); } catch { /* the address still says it */ } const to = new URL(location.href); if (to.searchParams.has("case")) { to.searchParams.set("case", id); location.href = to.href; } else location.reload(); };
-$("other").onclick = () => visit(other);
-if (DAYS.titles) { // only the private preview lists every case
-  $("pick").append(...Object.entries(DAYS.titles).map(([id, title]) => new Option(title, id, false, id === name)));
-  $("pickbox").hidden = false; $("pick").onchange = () => visit($("pick").value);
+  catch { return false; }
+  state = saved; begin(); return true;
 }
+$("start").onclick = start;
+$("resume").onclick = async () => { if (!(await carryOn())) $("resume").textContent = "No connection. Try again"; };
 $("resume").hidden = !(saved && (saved.heard.length || saved.found.length));
-document.addEventListener("visibilitychange", () => sound.pause(document.hidden));
+let away = false; // the player is out in the app, and the game waits where it was
+document.addEventListener("visibilitychange", () => sound.pause(document.hidden || away));
 
 /* ---------- which room is this ---------- */
 let inRoom = null;
@@ -533,4 +521,10 @@ $("loading").hidden = true;
 setMode("title");
 hud();
 renderer.setAnimationLoop(frame);
-window.noel = { get mode() { return mode; }, get state() { return state; }, me, C: full, cast, spots, film: film_, screen: onScreen, things, renderer, chase, get runner() { return chase.runner; }, get target() { return target; }, pictures };
+if (shell) shell.game = {
+  id: name, start, carryOn, mute,
+  /** Pick up exactly where the player left the room, without loading anything. */
+  pause(on) { away = on; if (on && mode !== "title" && mode !== "film") save(); sound.pause(on); if (!on) clock.getDelta(); renderer.setAnimationLoop(on ? null : frame); },
+  get going() { return mode !== "title"; },
+};
+window.noel = { player, get mode() { return mode; }, get state() { return state; }, me, C: full, cast, spots, film: film_, screen: onScreen, things, renderer, chase, get runner() { return chase.runner; }, get target() { return target; }, pictures };

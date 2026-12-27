@@ -1,7 +1,7 @@
 # The cartoon toolkit
 
 A daily murder mystery built from one JSON file per case. No build step: characters, places and
-props are drawn by code. `index.html?case=NAME` plays `case/NAME.json`.
+props are drawn by code. `index.html` opens the app; `index.html?case=NAME` plays `case/NAME.json` alone.
 
 ## The locked format
 
@@ -31,7 +31,9 @@ After any lie breaks, the same three lines appear for that suspect: **Said**, **
 | `src/worlds.js` | ten worlds: rooms, furniture, outfits, victims and the sealed door of each |
 | `src/people.js` | the eight suspects and the forty outfits they can wear |
 | `src/seal.js`, `src/server.js`, `src/ask.js` | splits a case into an open and a sealed half, and answers the player's guesses |
-| `src/today.js`, `days.json` | which case is today's, streaks, and the text a player shares |
+| `src/today.js`, `days.json` | which case is today's |
+| `app/` | the app around the game: today, the stamp album, score, streak, sharing, sign-in (`supabase/README.md`) |
+| `build/pictures.py` | Monty's poses and each case's poster, photographed from the game's own models |
 | `src/layout.js` | the one floor plan every place shares |
 | `src/opening.js` | makes the opening film from the case; `src/film.js` shoots it |
 | `src/board.js`, `src/file.js` | case board, floor plan, suspect summaries, accusation |
@@ -71,6 +73,7 @@ npx http-server web/toon -p 8091                      # play
 node web/toon/src/fair.js web/toon/case/*.json        # are the cases fair, and how long do they take?
 node --test web/toon/test/*.test.mjs                  # fairness, movement, flour days
 python web/toon/test/noel.py SHOTS_DIR [desktop phone landscape] [case=fog-warning]
+python web/toon/test/app.py SHOTS_DIR [phone short small] # every page of the app, into the game and back
 python web/toon/test/noel_edges.py                    # film, stray taps, candles, replays, resuming
 python web/toon/test/noel_chase.py                    # nobody may ever be stuck in the chase
 python web/toon/test/play.py SHOTS_DIR                # the flour game

@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Monty on a plain green ground, one pose at a time, for build/pictures.py to cut out. ?act=tip&t=1.2&turn=0.3 -->
+<html lang="en">
+<meta charset="utf-8"><title>Monty's portraits</title>
+<style>body{margin:0;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }
+</script>
+<canvas id="view"></canvas>
+<script type="module">
+import * as THREE from "three";
+import { createActor } from "../src/cast.js";
+import { createPress, lights } from "../src/style.js";
+const q = new URLSearchParams(location.search), num = (k, d) => +(q.get(k) ?? d);
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("view"), antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(devicePixelRatio); renderer.setSize(innerWidth, innerHeight, false); renderer.shadowMap.enabled = true;
+const scene = new THREE.Scene(); lights(scene, 4);
+const a = createActor("sleuth"); a.fps = 60; a.yaw = num("turn", 0.3); a.act = q.get("act") ?? "idle"; scene.add(a.root);
+if (q.get("doing")) a.doing(q.get("doing"));
+for (let t = 0.02; t < num("t", 1); t += 0.02) a.update(t, !q.has("doing") && a.act === "idle");
+const camera = new THREE.PerspectiveCamera(14, innerWidth / innerHeight, 1, 60); camera.layers.enable(1);
+const y = num("y", 0.95), far = num("tall", 2.2) / 2 / Math.tan((7 * Math.PI) / 180);
+camera.position.set(0, y + far * 0.05, far); camera.lookAt(0, y, 0);
+const press = createPress(renderer); press.resize(); press.look.rayA.value.set(0x00ff00); press.look.rayB.value.set(0x00ff00); press.print(scene, camera);
+window.ready = true;
+</script>

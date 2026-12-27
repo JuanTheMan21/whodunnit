@@ -88,6 +88,9 @@ def put(case: Path, salt: str, site: Path) -> dict:
     (site / "case" / case.name).write_text(json.dumps(open_, ensure_ascii=False), "utf-8")
     home = site / "voice" / case.stem
     home.mkdir(parents=True, exist_ok=True)
+    (site / "poster").mkdir(exist_ok=True)
+    for name in (f"{case.stem}.webp", f"{case.stem}-wide.webp"):
+        shutil.copy2(TOON / "poster" / name, site / "poster")
     keys = sorted(k for k in needed(case) if "/" not in k)
     for k in keys:
         shutil.copy2(
@@ -123,6 +126,9 @@ def main() -> None:
         if gone := missing(f):
             print(f"left out {f.stem}: {len(gone)} lines are not recorded yet")
             continue
+        if len(list((TOON / "poster").glob(f"{f.stem}*.webp"))) < 2:
+            print(f"left out {f.stem}: it has no poster (web/toon/build/pictures.py cases)")
+            continue
         ready.append(f)
     kept = (
         args.stock / "calendar.json"
@@ -138,7 +144,7 @@ def main() -> None:
     for d in (site, lib, api):
         d.mkdir(parents=True, exist_ok=True)
     shutil.copy2(TOON / "index.html", site)
-    for name in ("src", "sound"):
+    for name in ("src", "sound", "app"):
         shutil.copytree(TOON / name, site / name, dirs_exist_ok=True)
     shutil.copytree(TOON / "voice" / "every", site / "voice" / "every", dirs_exist_ok=True)
     sealed = {f.stem: put(f, old["salt"], site) for f in ready}
@@ -152,9 +158,10 @@ def main() -> None:
     cases = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in ready}
     alike = {k: {c.get("world", k), c["victim"]["look"], c["title"]} for k, c in cases.items()}
     plan = calendar(old, args.first, [f.stem for f in ready], alike)
+    about = {k: [c["title"], c["tagline"]] for k, c in cases.items()}
     args.stock.mkdir(parents=True, exist_ok=True)
     kept.write_text(json.dumps(plan | {"salt": old["salt"]}), encoding="utf-8")
-    (site / "days.json").write_text(json.dumps(plan) + "\n", encoding="utf-8")
+    (site / "days.json").write_text(json.dumps(plan | {"about": about}) + "\n", encoding="utf-8")
     size = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file()) / 1e6
     print(f"{len(plan['order'])} days ready from {plan['first']}, {size:.0f} MB in {DIST}")
 

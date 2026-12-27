@@ -381,3 +381,18 @@ The running record of *what* was decided, *why*, and *what was rejected* — cap
 - **Decision:** A fourth reader, the proofreader, looks for what a person had been mending: a title that points at a suspect, one minute described two ways, the same story told twice, and odd words. The writer mends what any reader finds; a case still faulty after three repairs is thrown away.
 - **Why:** Those faults passed every check because no reader had been asked about them. The lines once mended by hand are now its exam, kept out of the public repo because they hold answers.
 - **Rejected:** Asking one judge for everything (long lists of duties made them object to sound lines). DeepEval and LiteLLM for now: DeepEval would put the same questions to the same models, and our client already waits and retries when a model is busy.
+
+### The app opens on today's crime scene, and nobody signs in to play
+- **Decision:** Three tabs (Today, Cases, You) around the game, on the same page. Play is one tap. Sign-in is offered only after a case is solved, as a way to keep the streak. Monty is in the app as pictures taken from the game's own model.
+- **Why:** Each step before the first case loses players, and a streak is worth saving only once there is one.
+- **Rejected:** A login page first. A separate marketing page. A React app: the game has no build step, and this needs none.
+
+### Score, rank and streak
+- **Decision:** 1000 points, less 75 for a lost candle and 10 for each full minute past ten, never under 300. Points add up to ranks, Nosy Neighbour to Better Than Monty. Monty covers one missed day a week. A friend is dared with a link that carries the case and the score, and no name. "Better than X%" shows only after ten other people have played.
+- **Why:** A dare gives a friend a reason to open the link, and one covered day keeps a long streak from ending over one busy evening.
+- **Rejected:** A public leaderboard (the browser reports its own time, so it can be cheated). Coins, lives and a shop.
+
+### Supabase for accounts and counts, Cloudflare for the site
+- **Decision:** Supabase holds sign-in, solved cases and anonymous funnel counts in Postgres. Cloudflare serves the game and the small function that holds the answers. The game works when Supabase is down.
+- **Why:** Free at this size, and nothing to run.
+- **Rejected:** Microservices (one person, one small app). Firebase (the funnel is a question for SQL).
