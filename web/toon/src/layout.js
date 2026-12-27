@@ -36,3 +36,27 @@ export function solidsFor(C) {
 }
 /** { room id: [from, to] } */
 export const roomsFor = (C) => Object.fromEntries(Object.keys(C.rooms).map((id, i) => [id, [PLAN[i].from, PLAN[i].to]]));
+
+/**
+ * Stand furniture along a wall by its real size, so nothing ever overlaps. pieces: [{ name, left, right }], how far each
+ * reaches from its middle. taken: where props already stand. wanted: names that must be there, because evidence is on
+ * them. Whatever does not fit is left out, never squeezed in. Returns the pieces that fit, each with its x.
+ */
+export function lineUp(pieces, from, to, taken, wanted, gap = 0.16, prop = 0.42) {
+  const edges = [...taken].sort((a, b) => a - b), spans = [];
+  let left = from;
+  for (const t of edges) { spans.push([left, t - prop]); left = t + prop; }
+  spans.push([left, to]);
+  const room = spans.map(([a, b]) => ({ a, free: b - a, held: [] })), out = [];
+  const wide = (p) => p.left + p.right, order = [...pieces].sort((p, q) => wanted.has(q.name) - wanted.has(p.name));
+  for (const p of order) {
+    const spot = room.filter((r) => r.free >= wide(p) + gap).sort((r, s) => s.free - r.free)[0];
+    if (spot) { spot.held.push(p); spot.free -= wide(p) + gap; }
+  }
+  for (const r of room) {
+    const spare = (r.free + gap * r.held.length) / (r.held.length + 1);
+    let x = r.a;
+    for (const p of r.held.sort((p, q) => pieces.indexOf(p) - pieces.indexOf(q))) { x += spare + p.left; out.push({ ...p, x }); x += p.right; }
+  }
+  return out;
+}

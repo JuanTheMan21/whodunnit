@@ -5,6 +5,8 @@ import * as THREE from "three";
 import { INK } from "./style.js";
 
 const css = (c, dim = 1) => (c.startsWith("#") ? c : `#${new THREE.Color(INK[c]).multiplyScalar(dim).getHexString()}`);
+// every murder is at night, so every view outside is a night view
+const NIGHT = "#26439a", DUSK = "#4b3f9c", CLOUD = "#8f9bd8";
 const LINE = "#1d1030";
 
 function brush(g) {
@@ -24,7 +26,7 @@ function brush(g) {
   return p;
 }
 const sheet = (p, W, H, fill) => p.rect(fill, -10, -10, W + 20, H + 20, 0);
-const cloud = (p, x, y, s) => p.shape("white", (g) => { g.moveTo(x - 60 * s, y); g.arc(x - 35 * s, y - 12 * s, 26 * s, 2.6, 5); g.arc(x, y - 26 * s, 34 * s, 3.6, 5.9); g.arc(x + 38 * s, y - 10 * s, 26 * s, 4.4, 7); g.closePath(); });
+const cloud = (p, x, y, s) => p.shape(CLOUD, (g) => { g.moveTo(x - 60 * s, y); g.arc(x - 35 * s, y - 12 * s, 26 * s, 2.6, 5); g.arc(x, y - 26 * s, 34 * s, 3.6, 5.9); g.arc(x + 38 * s, y - 10 * s, 26 * s, 4.4, 7); g.closePath(); });
 const leaf = (p, x, y, long, turn, fill) => { p.g.save(); p.g.translate(x, y); p.g.rotate(turn); p.shape(fill, (g) => { g.moveTo(0, 0); g.quadraticCurveTo(long * 0.5, -long * 0.3, long, 0); g.quadraticCurveTo(long * 0.5, long * 0.3, 0, 0); }); p.path([[8, 0], [long * 0.8, 0]], 3); p.g.restore(); };
 /** The same view through a row of windows, so half the outside worlds cost one line each. */
 function windows(p, W, n, wide, y, tall, round, view) {
@@ -33,7 +35,7 @@ function windows(p, W, n, wide, y, tall, round, view) {
     p.shape("cream", () => frame(15)); p.inside(() => frame(0), view); p.shape(null, () => frame(0));
   }
 }
-const waves = (p, W, H, y, night) => { sheet(p, W, H, night ? "#26439a" : "sky"); p.hills(night ? "navy" : "teal", y + 14, 12, 28, W, H); p.hills(night ? "#1c3f86" : "#0c8c7e", y + 60, 12, 36, W, H, 40); };
+const waves = (p, W, H, y) => { sheet(p, W, H, NIGHT); p.hills("navy", y + 14, 12, 28, W, H); p.hills("#1c3f86", y + 60, 12, 36, W, H, 40); };
 const street = (p, W, H, low) => {
   sheet(p, W, H, "#26439a"); p.disc("cream", W * 0.78, 70, 34);
   p.each(Math.ceil(W / 70), (i, a, b) => {
@@ -45,12 +47,12 @@ const street = (p, W, H, low) => {
 const snowfield = (p, W, H, y) => { sheet(p, W, H, "#26439a"); p.hills("sky", y + 40, 70, 95, W, H); p.hills("white", y + 95, 34, 70, W, H, 50); p.each(40, (_i, a, b) => p.disc("white", a * W, b * H, 4, 4, 0)); };
 
 const PAINT = {
-  portholes(p, W, H) { p.each(5, (i) => p.path([[0, 60 + i * 95], [W, 60 + i * 95]], 3)); windows(p, W, Math.round(W / 230), 110, 95, 110, true, () => waves(p, W, H, 150, true)); },
-  sea(p, W, H) { waves(p, W, H, H * 0.5, false); cloud(p, W * 0.25, 110, 1.2); cloud(p, W * 0.7, 160, 0.9); p.rect("white", W * 0.5 + 30, H * 0.44, 34, 36); p.poly("chilli", [[W * 0.5, H * 0.51], [W * 0.5 + 90, H * 0.51], [W * 0.5 + 72, H * 0.59], [W * 0.5 + 14, H * 0.59]]); },
+  portholes(p, W, H) { p.each(5, (i) => p.path([[0, 60 + i * 95], [W, 60 + i * 95]], 3)); windows(p, W, Math.round(W / 230), 110, 95, 110, true, () => waves(p, W, H, 150)); },
+  sea(p, W, H) { waves(p, W, H, H * 0.5); p.disc("cream", W * 0.86, 84, 38); cloud(p, W * 0.25, 110, 1.2); cloud(p, W * 0.7, 160, 0.9); p.rect("white", W * 0.5 + 30, H * 0.44, 34, 36); p.poly("chilli", [[W * 0.5, H * 0.51], [W * 0.5 + 90, H * 0.51], [W * 0.5 + 72, H * 0.59], [W * 0.5 + 14, H * 0.59]]); },
   jungle(p, W, H) {
-    sheet(p, W, H, "#8fd06a"); p.hills("#5fae35", H * 0.5, 70, 80, W, H);
+    sheet(p, W, H, "#1f5a63"); p.disc("cream", W * 0.7, 90, 38); p.hills("#1f7a4a", H * 0.5, 70, 80, W, H);
     p.each(Math.ceil(W / 150), (i, a) => { const x = i * 160 + a * 60; p.poly("brown", [[x - 28, H], [x - 16, -10], [x + 16, -10], [x + 28, H]]); });
-    p.hills("#3f8a2a", H * 0.78, 60, 46, W, H, 30);
+    p.hills("#14603a", H * 0.78, 60, 46, W, H, 30);
     p.each(Math.ceil(W / 34), (i, a, b) => leaf(p, i * 36, -6, 90 + a * 60, 0.7 + b * 1.7, i % 2 ? "leaf" : "teal"));
     p.each(4, (i, a) => p.disc(i % 2 ? "chilli" : "pink", W * (0.1 + a * 0.8), H * 0.72 - i * 14, 15));
   },
@@ -59,7 +61,7 @@ const PAINT = {
     p.rect("brown", -10, -10, W + 20, 36);
     p.each(Math.ceil(W / 90), (i) => p.shape("chilli", (g) => { g.moveTo(i * 90, 26); g.arc(i * 90 + 45, 26, 45, Math.PI, 0, true); g.closePath(); }));
   },
-  treetops(p, W, H) { sheet(p, W, H, "sky"); cloud(p, W * 0.3, 100, 1.1); cloud(p, W * 0.8, 170, 0.8); p.hills("teal", H * 0.5, 80, 110, W, H); p.hills("leaf", H * 0.66, 60, 60, W, H, 20); p.hills("#3f8a2a", H * 0.8, 44, 36, W, H, 50); for (const [k, y] of [[0.5, 120], [0.58, 150]]) p.path([[W * k - 22, y - 10], [W * k, y], [W * k + 22, y - 10]]); },
+  treetops(p, W, H) { sheet(p, W, H, NIGHT); p.disc("cream", W * 0.56, 76, 36); cloud(p, W * 0.3, 100, 1.1); cloud(p, W * 0.8, 170, 0.8); p.hills("#1f5f8a", H * 0.5, 80, 110, W, H); p.hills("#1f7a4a", H * 0.66, 60, 60, W, H, 20); p.hills("#14603a", H * 0.8, 44, 36, W, H, 50); for (const [k, y] of [[0.5, 120], [0.58, 150]]) p.path([[W * k - 22, y - 10], [W * k, y], [W * k + 22, y - 10]]); },
   stars(p, W, H) {
     sheet(p, W, H, "#15204f");
     p.each(Math.ceil(W / 7), (i, a, b) => p.disc(i % 6 ? "white" : "turmeric", a * W, ((b * 53) % 1) * H, i % 9 ? 3 : 6, undefined, 0));
@@ -84,8 +86,8 @@ const PAINT = {
   planks(p, W, H, wall) { p.each(Math.ceil(W / 62), (i, a) => { p.rect(css(wall, i % 2 ? 1 : 0.86), i * 62, -10, 62, H + 20, 4); p.disc("ink", i * 62 + 31, 60 + a * 140, 4, 7, 0); }); p.rect("brown", -10, 96, W + 20, 22); p.disc("chilli", W * 0.5, 170, 48); for (const a of [0.8, 2.4, 3.9, 5.5]) p.disc("white", W * 0.5 + Math.cos(a) * 36, 170 + Math.sin(a) * 36, 11, 11, 0); p.disc(css(wall), W * 0.5, 170, 24); },
   boards(p, W, H, wall) { p.each(Math.ceil(W / 62), (i, a) => { p.rect(css(wall, i % 2 ? 1 : 0.86), i * 62, -10, 62, H + 20, 4); p.disc("ink", i * 62 + 31, 60 + a * 140, 4, 7, 0); }); p.rect("brown", -10, 96, W + 20, 22); },
   nightsky(p, W, H) { sheet(p, W, H, "#1b2a63"); p.each(Math.ceil(W / 14), (i, a, b) => p.disc(i % 5 ? "white" : "turmeric", a * W, ((b * 53) % 1) * H * 0.6, i % 7 ? 3 : 6, undefined, 0)); p.disc("cream", W * 0.72, 92, 44); p.hills("navy", H * 0.62, 40, 90, W, H); p.hills("teal", H * 0.72, 26, 60, W, H, 40); },
-  river(p, W, H) { sheet(p, W, H, "#ffd9a0"); p.disc("turmeric", W * 0.35, H * 0.38, 52); p.hills("plum", H * 0.44, 50, 100, W, H); p.hills("leaf", H * 0.5, 30, 44, W, H, 30); p.rect("sky", -10, H * 0.52, W + 20, H); p.each(12, (_i, a, b) => { const y = H * 0.57 + b * H * 0.2; p.path([[a * W, y], [a * W + 50, y]], 5, "white"); }); },
-  riverwindow(p, W, H, wall) { p.each(Math.ceil(W / 60), (i) => p.disc(css(wall, 0.84), i * 60 + 30, 40 + (i % 2) * 260, 10, 10, 0)); windows(p, W, Math.max(2, Math.round(W / 300)), 170, 75, 150, false, () => { sheet(p, W, H, "sky"); p.hills("leaf", 165, 30, 40, W, H); p.rect("teal", -10, 175, W + 20, H); }); },
+  river(p, W, H) { sheet(p, W, H, DUSK); p.disc("cream", W * 0.35, H * 0.38, 52); p.hills("plum", H * 0.44, 50, 100, W, H); p.hills("#14603a", H * 0.5, 30, 44, W, H, 30); p.rect("#2f6fc4", -10, H * 0.52, W + 20, H); p.each(12, (_i, a, b) => { const y = H * 0.57 + b * H * 0.2; p.path([[a * W, y], [a * W + 50, y]], 5, "white"); }); },
+  riverwindow(p, W, H, wall) { p.each(Math.ceil(W / 60), (i) => p.disc(css(wall, 0.84), i * 60 + 30, 40 + (i % 2) * 260, 10, 10, 0)); windows(p, W, Math.max(2, Math.round(W / 300)), 170, 75, 150, false, () => { sheet(p, W, H, NIGHT); p.disc("cream", W * 0.5, 105, 20); p.hills("#14603a", 165, 30, 40, W, H); p.rect("#1f5f8a", -10, 175, W + 20, H); }); },
   skyline(p, W, H) { windows(p, W, Math.max(1, Math.round(W / 380)), 280, 60, 190, false, () => street(p, W, H, 230)); },
   city(p, W, H) { street(p, W, H, H * 0.62); const wire = (x) => 60 + Math.abs(Math.sin((x / W) * Math.PI * 2)) * 44; p.path(Array.from({ length: 40 }, (_, i) => [(i * W) / 39, wire((i * W) / 39)])); p.each(Math.round(W / 60) + 1, (i) => p.disc(["chilli", "turmeric", "pink", "sky"][i % 4], i * 60, wire(i * 60) + 14, 12, 15)); },
   trainwindows(p, W, H, wall) { p.rect(css(wall, 0.8), -10, H - 150, W + 20, 200); p.rect("turmeric", -10, 18, W + 20, 14); windows(p, W, Math.round(W / 210), 145, 62, 125, false, () => snowfield(p, W, H, 62)); },
@@ -95,7 +97,7 @@ const PAINT = {
     const signs = [(x, y) => { p.disc("white", x, y, 24, 14); p.disc("ink", x, y, 9); }, (x, y) => p.poly("teal", [[x - 22, y + 20], [x, y - 24], [x + 22, y + 20]]), (x, y) => { p.disc("chilli", x, y - 14, 11, 13); p.path([[x, y], [x, y + 26]], 8); p.path([[x - 16, y + 6], [x + 16, y + 6]], 8); }, (x, y) => p.path([[x - 24, y], [x - 12, y - 14], [x, y], [x + 12, y - 14], [x + 24, y]], 7, "navy"), (x, y) => p.disc("turmeric", x, y, 18)];
     for (let r = 0; r < 4; r++) for (let x = 30, k = r; x < W - 20; x += 66, k++) signs[k % 5](x, 66 + r * 92);
   },
-  beach(p, W, H) { sheet(p, W, H, "sky"); p.disc("turmeric", W * 0.75, 90, 42); cloud(p, W * 0.3, 110, 1); p.rect("teal", -10, H * 0.46, W + 20, H); p.each(9, (_i, a, b) => { const y = H * 0.5 + b * 50; p.path([[a * W, y], [a * W + 44, y]], 5, "white"); }); p.hills("cream", H * 0.7, 18, 120, W, H); p.poly("white", [[W * 0.45, H * 0.45], [W * 0.45, H * 0.45 - 90], [W * 0.45 + 56, H * 0.45 - 8]]); },
+  beach(p, W, H) { sheet(p, W, H, DUSK); p.disc("cream", W * 0.75, 90, 42); cloud(p, W * 0.3, 110, 1); p.rect("#1f5f8a", -10, H * 0.46, W + 20, H); p.each(9, (_i, a, b) => { const y = H * 0.5 + b * 50; p.path([[a * W, y], [a * W + 44, y]], 5, "white"); }); p.hills("cream", H * 0.7, 18, 120, W, H); p.poly("white", [[W * 0.45, H * 0.45], [W * 0.45, H * 0.45 - 90], [W * 0.45 + 56, H * 0.45 - 8]]); },
   curtains(p, W, H) { p.each(Math.ceil(W / 58), (i) => p.rect(i % 2 ? "#c81f16" : "chilli", i * 58, -10, 58, H + 20, 4)); const n = Math.ceil(W / 150) + 1, drape = (g, i, y) => { g.moveTo(i * 150 - 75, y); g.quadraticCurveTo(i * 150, y + 160, i * 150 + 75, y); }; p.each(n, (i) => p.shape("#a51810", (g) => drape(g, i, -10))); p.each(n, (i) => { p.g.beginPath(); drape(p.g, i, -6); p.g.lineWidth = 9; p.g.strokeStyle = css("turmeric"); p.g.stroke(); }); },
   ropes(p, W, H) { for (let y = 0, r = 0; y < H; y += 46, r++) for (let x = r % 2 ? -40 : 0; x < W; x += 80) p.rect("#234e98", x, y, 80, 46, 3); p.each(Math.ceil(W / 90), (i, a) => { const x = i * 94 + 30, y = 120 + a * 130; p.path([[x, -10], [x, y]], 13); p.path([[x, -10], [x, y]], 6, "cream"); p.rect("brown", x - 15, y, 30, 40, 5, 6); }); },
 };

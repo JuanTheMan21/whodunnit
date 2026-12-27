@@ -14,12 +14,23 @@ const clock = (t) => { const [h, m] = String(t).split(":").map(Number); return h
 const kind = (C, k) => Object.entries(C.exhibits).filter(([, x]) => x.kind === k);
 const real = (C, id, t) => C.suspects[id].truth[FIELD[t]];
 
-/** Who has no alibi, who could reach the weapon, and who is on both lists. Read from the exhibits only. */
-export function solve(C) {
-  const ids = Object.keys(C.suspects), X = Object.values(C.exhibits);
-  const alone = ids.filter((id) => !X.some((x) => x.places?.[id] && x.places[id] !== C.scene));
-  const reach = ids.filter((id) => (C.exhibits[C.weapon]?.reach ?? ids).includes(id));
-  return { alone, reach, both: alone.filter((id) => reach.includes(id)) };
+/**
+ * Who could still have done it, going only by what the given exhibits show. It is never told how the case is meant to be
+ * solved: it knows six kinds of fact and applies whichever turn up. Leaving `shown` out means every exhibit.
+ *   killedIn, reallyAt   where and when it happened, whatever the body and the watch suggest
+ *   places, earlier      who was seen where, at the time on the watch and at the real time
+ *   reach, stain, lentTo what the weapon says about whoever used it
+ */
+export function solve(C, shown = Object.keys(C.exhibits)) {
+  const ids = Object.keys(C.suspects), X = shown.map((e) => C.exhibits[e]), W = shown.includes(C.weapon) ? C.exhibits[C.weapon] : {};
+  const crime = X.find((x) => x.killedIn)?.killedIn ?? C.scene, early = X.some((x) => x.reallyAt);
+  const placed = (id) => X.map((x) => (early ? x.earlier : x.places)?.[id]).find(Boolean);
+  const alone = ids.filter((id) => (placed(id) ?? crime) === crime);
+  const names = X.find((x) => x.aliases)?.aliases, hands = Object.assign({}, ...X.map((x) => x.stained ?? {}));
+  // a code name leads to a secret word, and a word leads to a person only once that person's secret has been found
+  const word = names?.[W.lentTo], known = word && ids.some((o) => C.suspects[o].secret.word === word && shown.includes(C.suspects[o].secret.proof));
+  const could = ids.filter((id) => (!W.reach || W.reach.includes(id)) && (!W.stain || !Object.keys(hands).length || hands[id] === W.stain) && (!known || C.suspects[id].secret.word === word));
+  return { alone, reach: could, both: alone.filter((id) => could.includes(id)) };
 }
 
 /** A careful first-time player, in minutes: reading aloud speed, walking, choosing, and thinking about each lie. */
@@ -82,8 +93,7 @@ const checks = {
         if (t !== s.lie && !agrees) no(`${id}.${t} counts as true, but really: ${JSON.stringify(real(C, id, t))}`);
       }
     }
-    if (C.suspects[C.killer].lie !== "where") no("the killer must lie about where they were");
-    if (Object.values(C.suspects).filter((s) => s.lie === "where").length < FORMAT.whereLies) no(`at least ${FORMAT.whereLies} suspects must lie about where they were, or that lie gives the killer away`);
+    if (!Object.entries(C.suspects).some(([id, s]) => id !== C.killer && s.lie === "where")) no("an innocent suspect must lie about where they were, or that lie gives the killer away");
   },
 
   questionsMatter(C, no) {
@@ -105,8 +115,8 @@ const checks = {
       if (x.kind === "lie" && !p) { no(`${e}.how must be one of ${Object.keys(PROOFS).join(", ")}`); continue; }
       if (p?.props && !p.props.includes(x.prop)) no(`${e}: a ${x.prop} cannot be a ${x.how}`);
       if (!p?.watches && (x.places || new RegExp(`\\b${C.moment}\\b`).test(x.text))) no(`${e} says what happened at ${C.moment}, but a ${x.prop} cannot know that: only a camera, a recording or a time stamp can`);
-      for (const at of Object.values(x.places ?? {})) if (at !== x.room) no(`${e} is in the ${x.room}, so it cannot place anybody in the ${at}`);
-      if (x.how === "camera" && !/dark/i.test(x.text)) no(`${e} must say that the camera can see in the dark`);
+      for (const at of Object.values(x.places ?? {})) if (at !== x.room && !(x.how === "stamp" && x.twin === at && x.text.includes(`twin in the ${C.rooms[at]}`))) no(`${e} is in the ${x.room}, so it cannot place anybody in the ${at}`);
+      if (x.how === "camera" && x.places && !/dark/i.test(x.text)) no(`${e} must say that the camera can see in the dark`);
       if (x.closed && x.how !== "barrier") no(`${e} rules out an outsider, so it must be a barrier`);
     }
   },
@@ -119,8 +129,10 @@ const checks = {
       if (together && !saw && !S[a].truth.missed?.[b]) no(`${a} and ${b} were both in the ${S[a].truth.at}, but nothing explains why ${a} did not notice ${b}`);
       if (!together && saw) no(`${a} saw ${b}, who was in another room`);
     }
-    const there = Object.keys(S).filter((id) => S[id].truth.at === C.scene);
-    if (there.length !== 1 || there[0] !== C.killer) no(`only the killer may be in the ${C.scene} at ${C.moment}; it had ${there.join(", ") || "nobody"}`);
+    const X = Object.values(C.exhibits), crime = X.find((x) => x.killedIn)?.killedIn ?? C.scene;
+    if (X.some((x) => x.reallyAt)) return; // the watch is wrong, so nobody need be there at the time it shows
+    const there = Object.keys(S).filter((id) => S[id].truth.at === crime);
+    if (there.length !== 1 || there[0] !== C.killer) no(`only the killer may be in the ${crime} at ${C.moment}; it had ${there.join(", ") || "nobody"}`);
   },
 
   exhibitsAreTrue(C, no) {
@@ -129,7 +141,24 @@ const checks = {
       if (!x.text.includes(C.moment)) no(`${e} gives ${who} an alibi, but its text never says ${C.moment}`);
       if (!x.text.includes(C.suspects[who]?.name)) no(`${e} gives ${who} an alibi, but its text never names them`);
     }
-    if (!C.exhibits[kind(C, "body")[0][0]].text.includes(C.moment)) no(`the body must show the time, ${C.moment}`);
+    const B = kind(C, "body")[0][1];
+    if (!B.text.includes(C.moment)) no(`the body must show the time, ${C.moment}`);
+    if (B.reallyAt) {
+      const ahead = clock(C.moment) - clock(B.reallyAt);
+      if (ahead <= 0 || !B.text.includes(`${ahead} MINUTES FAST`)) no("the body must say how fast the watch runs");
+      if (C.suspects[C.killer].truth.at === C.scene) no("the killer must be somewhere else when the watch says it happened");
+      for (const [id, s] of Object.entries(C.suspects)) if (clock(s.truth.last.at) >= clock(B.reallyAt)) no(`${id} spoke to the victim after the real time of the murder`);
+    }
+    for (const [e, x] of Object.entries(C.exhibits)) {
+      for (const [who, at] of Object.entries(x.earlier ?? {})) {
+        if (who === C.killer) no(`${e} gives the killer an alibi for the real time`);
+        if (at !== x.room || !x.text.includes(C.suspects[who].name)) no(`${e} cannot show that ${who} was in the ${at} earlier`);
+      }
+      if (x.killedIn && x.killedIn !== C.scene && (x.room !== x.killedIn || !/watch/.test(x.text) || !/missing/.test(B.text))) no(`${e} must show that the victim fell in the ${x.killedIn}, with the thing missing from the body`);
+      for (const [id, stain] of Object.entries(x.stained ?? {})) if (!x.text.includes(C.suspects[id].name) || !x.text.includes(stain)) no(`${e} must say that ${id} has ${stain} on something of theirs`);
+      if (x.stain && !x.text.includes(x.stain)) no(`${e} must say what is on the handle`);
+      if (x.lentTo && (!x.text.includes(x.lentTo) || !B.text.includes(x.lentTo))) no(`${e} and the victim's list must both use the name ${x.lentTo}`);
+    }
   },
 
   everyLieHasItsProof(C, no) {
@@ -143,6 +172,7 @@ const checks = {
       if (!x.so) no(`${e} needs "so": one sentence saying why the lie is broken`);
       const said = s.says.where.claim.at;
       if (t === "where" && x.denies !== said && !(x.places?.[id] && x.places[id] !== said)) no(`${e} does not show that ${id} was not in the ${said}`);
+      for (const [key, why] of Object.entries(x.also ?? {})) { const [o, q] = key.split("."); if (C.suspects[o]?.lie !== q || !why) no(`${e} also breaks "${key}", which is not that suspect's lie`); }
     }
     for (const id of Object.keys(C.suspects)) if (broken.filter((b) => b === id).length !== 1) no(`${id}'s lie needs exactly one exhibit that breaks it`);
   },
@@ -154,7 +184,9 @@ const checks = {
       if (!word || !text || !C.exhibits[proof]) { no(`${id}.secret needs a word, a text and an exhibit as proof`); continue; }
       if (seen.has(word)) no(`two suspects share the secret "${word}"`);
       seen.add(word);
-      if (!body.includes(word) || !body.includes(s.name)) no(`the body must link ${s.name} to the secret word "${word}"`);
+      const alias = kind(C, "body")[0][1].aliases, called = alias && Object.keys(alias).find((a) => alias[a] === word);
+      if (alias ? !called || !body.includes(`${called}: ${word}`) : !body.includes(word) || !body.includes(s.name)) no(`the body must link ${s.name} to the secret word "${word}"`);
+      if (alias && body.includes(s.name)) no(`the list of code names must not name ${s.name}`);
       if (id !== C.killer && C.exhibits[proof].breaks !== `${id}.${s.lie}` && !(C.exhibits[proof].kind === "weapon" && proof !== C.weapon)) no(`${id}'s secret must be shown by the exhibit that breaks their lie, or by a note with a wrong weapon`);
       if (id === C.killer && proof === C.weapon) no("the killer's secret must not be proved by the weapon itself");
     }
@@ -168,7 +200,7 @@ const checks = {
       if (!x.guilty || !x.text.includes(x.guilty)) no(`${e}.guilty must be the words in its text that make it look like the weapon`);
       if (e === C.weapon) {
         if (x.clear) no("the real weapon must not be ruled out");
-        if (x.reach?.length !== FORMAT.reach) no(`exactly ${FORMAT.reach} suspects must be able to reach the real weapon`);
+        if (x.reach && x.reach.length !== FORMAT.reach) no(`exactly ${FORMAT.reach} suspects must be able to reach the real weapon, or anybody`);
         for (const id of x.reach ?? []) if (!x.text.includes(C.suspects[id]?.name)) no(`${e} must say that ${id} could reach it`);
       } else if (!x.clear || !x.text.includes(x.clear)) no(`${e}.clear must be the words in its text that rule it out`);
     }
@@ -176,32 +208,34 @@ const checks = {
 
   oneKillerLeft(C, no) {
     const { alone, reach, both } = solve(C);
-    if (alone.length !== FORMAT.noAlibi) no(`${FORMAT.noAlibi} suspects must have no alibi, not ${alone.length} (${alone.join(", ")})`);
     if (both.length !== 1 || both[0] !== C.killer) no(`alibis and reach leave ${both.join(", ") || "nobody"}, not only ${C.killer}`);
-    if (alone.every((id) => reach.includes(id))) no("the alibis and the weapon point at the same people, so one of them is no help");
-    if (!Object.values(C.exhibits).some((x) => x.closed)) no("no exhibit rules out an outsider (closed: true)");
+    if (alone.length > 1 && alone.every((id) => reach.includes(id))) no("the alibis and the weapon point at the same people, so one of them is no help");
+    for (const e of Object.keys(C.exhibits)) if (solve(C, [e]).both.join() === C.killer) no(`${e} alone names the killer`);
+    if (!C.shut && !Object.values(C.exhibits).some((x) => x.closed)) no("nothing rules out an outsider: it needs an exhibit (closed: true) or a film that says so (shut: true)");
+    if (C.shut && !/way out was locked/.test(C.film.inside)) no("the film must say that the way out was locked");
     for (const [e, x] of Object.entries(C.exhibits)) if (new RegExp(`${C.suspects[C.killer].name} (killed|did it|murdered)`, "i").test(x.text)) no(`${e} gives the killer away`);
   },
 
   noHiddenProofs(C, no) {
     // a careful player must never lose a chance for a pairing the exhibits really support
-    const ok = (key, e) => C.exhibits[e].breaks === key || C.near[`${key}|${e}`];
+    const breaks = (key, x) => x.breaks === key || !!x.also?.[key], ok = (key, e) => breaks(key, C.exhibits[e]) || C.near[`${key}|${e}`];
     for (const [id, s] of Object.entries(C.suspects)) for (const [e, x] of Object.entries(C.exhibits)) {
-      if (x.places?.[id] && x.places[id] !== s.says.where.claim.at && x.breaks !== `${id}.where`) no(`${e} already disproves ${id}'s "where", but only counts against ${x.breaks}`);
+      if (x.places?.[id] && x.places[id] !== s.says.where.claim.at && !breaks(`${id}.where`, x)) no(`${e} already disproves ${id}'s "where", but only counts against ${x.breaks}`);
       if (x.places?.[id] && !ok(`${id}.where`, e)) no(`${e} says where ${id} was, so ${id}.where|${e} needs a hint in "near"`);
       for (const o of s.says.saw.claim.saw) if (x.places?.[o] && !ok(`${id}.saw`, e)) no(`${e} says where ${o} was, so ${id}.saw|${e} needs a hint in "near"`);
+      if (s.lie === "saw" && s.says.saw.claim.saw.some((o) => x.places?.[o] && x.places[o] !== s.says.where.claim.at) && !breaks(`${id}.saw`, x)) no(`${e} shows that ${id} cannot have noticed anybody there, but does not count`);
       if (x.kind === "lie" && x.breaks.startsWith(`${id}.`)) continue;
       if (s.secret.proof === e && !T.some((t) => C.near[`${id}.${t}|${e}`])) no(`${e} shows ${id}'s secret, so it needs a hint in "near" with one of their answers`);
     }
     // one exhibit can disprove two people at once: if it breaks a lie it is not paired with, the player was right
     for (const [id, s] of Object.entries(C.suspects)) if (s.lie === "where") for (const [e, x] of Object.entries(C.exhibits)) {
       const said = s.says.where.claim.at;
-      if (x.breaks !== `${id}.where` && (x.denies === said || (x.closed && said === "outside"))) no(`${e} also proves that ${id} was not in the ${said}, but only counts against ${x.breaks}`);
+      if (!breaks(`${id}.where`, x) && ((x.denies === said && (x.about ?? id) === id) || (x.closed && said === "outside"))) no(`${e} also proves that ${id} was not in the ${said}, but only counts against ${x.breaks}`);
     }
     for (const pair of Object.keys(C.near)) {
       const [key, e] = pair.split("|"), [id, t] = key.split(".");
       if (!C.suspects[id]?.says[t] || !C.exhibits[e]) no(`near "${pair}" names something that does not exist`);
-      else if (C.exhibits[e].breaks === key) no(`${pair} is both proof and nearly proof`);
+      else if (breaks(key, C.exhibits[e])) no(`${pair} is both proof and nearly proof`);
     }
   },
 
@@ -236,7 +270,7 @@ export const CHECKS = Object.keys(checks);
 
 /** What happens when an exhibit is put to a statement: "breaks", "near" (free hint) or "wrong". */
 export function judge(C, key, exhibit) {
-  return C.exhibits[exhibit].breaks === key ? "breaks" : C.near[`${key}|${exhibit}`] ? "near" : "wrong";
+  return C.exhibits[exhibit].breaks === key || C.exhibits[exhibit].also?.[key] ? "breaks" : C.near[`${key}|${exhibit}`] ? "near" : "wrong";
 }
 
 if (typeof process !== "undefined" && process.argv?.[1]?.replace(/\\/g, "/").endsWith("src/fair.js")) {

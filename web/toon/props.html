@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Every prop in the kit on one sheet, or some: props.html?only=rock,club. For looking at, not for playing. -->
+<html lang="en">
+<meta charset="utf-8"><title>Prop kit</title>
+<style>body{margin:0;background:#1d1030;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }
+</script>
+<canvas id="view"></canvas>
+<script type="module">
+import * as THREE from "three";
+import { NAMES, place } from "./src/props.js";
+import { box } from "./src/set.js";
+import { createPress, lights, outline } from "./src/style.js";
+
+const only = new URLSearchParams(location.search).get("only"), names = only ? only.split(",") : NAMES;
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("view"), antialias: true });
+renderer.setSize(innerWidth, innerHeight, false); renderer.shadowMap.enabled = true;
+const scene = new THREE.Scene(), wide = Math.min(names.length, only ? 5 : 8), rows = Math.ceil(names.length / wide);
+lights(scene);
+for (let r = 0; r < rows; r++) box(scene, wide * 1.7, 0.1, 1.4, "cream", 0, -0.1 - r * 2.3, 0, 0);
+names.forEach((n, i) => {
+  const holder = new THREE.Group(); holder.position.y = -Math.floor(i / wide) * 2.3; scene.add(holder);
+  place(holder, n, { x: ((i % wide) - (wide - 1) / 2) * 1.6, z: 0, yaw: -0.25, stand: [0, 0] });
+});
+outline(scene);
+const camera = new THREE.PerspectiveCamera(20, innerWidth / innerHeight, 1, 90); camera.layers.enable(1);
+const tall = rows * 2.3 + 0.4, far = Math.max(tall, (wide * 1.75 * innerHeight) / innerWidth) / 2 / Math.tan((10 * Math.PI) / 180);
+camera.position.set(0, -(rows - 1) * 1.15 + 0.8 + far * 0.22, far); camera.lookAt(0, -(rows - 1) * 1.15 + 0.8, 0);
+const press = createPress(renderer); press.resize(); press.print(scene, camera);
+window.ready = true;
+</script>

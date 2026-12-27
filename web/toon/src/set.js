@@ -99,7 +99,7 @@ export function buildSet(day) {
     solids.push([room.x, 0, ISLAND.w, ISLAND.d]);
   }
   // front lip, side walls and the wall between the rooms, cut away like a doll's house
-  box(world, HALF * 4 + 0.5, 0.42, 0.24, "ink", 0, -0.42, FRONT + 0.05, 0);
+  box(world, HALF * 4 + 0.5, 0.42, 0.24, "ink", 0, -0.44, FRONT + 0.05, 0);
   for (const x of [-HALF * 2 - 0.1, HALF * 2 + 0.1]) box(world, 0.2, 3.1, FRONT - BACK, "cream", x, 0, (FRONT + BACK) / 2, 0).castShadow = false;
   box(world, 0.2, 3.1, 2.75, "cream", 0, 0, BACK + 1.37, 0);
   box(world, 0.34, 2.3, 0.2, "chilli", 0, 0, -0.1, 0);
@@ -176,8 +176,8 @@ export function bake(root, keep) {
     let g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
     const move = new THREE.Matrix4().multiplyMatrices(back, o.matrixWorld);
     g.applyMatrix4(move);
-    g.attributes.soft.applyNormalMatrix(new THREE.Matrix3().getNormalMatrix(move));
-    for (const n of Object.keys(g.attributes)) if (!["position", "normal", "uv", "soft"].includes(n)) g.deleteAttribute(n);
+    for (const n of Object.keys(g.attributes)) if (!["position", "normal", "uv"].includes(n)) g.deleteAttribute(n);
+    g.setAttribute("part", new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(o.userData.part), 1));
     g.clearGroups();
     piles.get(key).geos.push(g);
     gone.push(o);
@@ -185,7 +185,7 @@ export function bake(root, keep) {
   gone.forEach((o) => { o.removeFromParent(); o.geometry.dispose(); });
   for (const { mat, cast, geos } of piles.values()) {
     const m = new THREE.Mesh(mergeGeometries(geos), mat);
-    m.castShadow = cast; m.receiveShadow = true;
+    m.castShadow = cast; m.receiveShadow = true; m.userData.part = 0; // its objects keep their own numbers
     root.add(m);
   }
 }

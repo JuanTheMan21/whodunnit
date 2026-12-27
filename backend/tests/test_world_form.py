@@ -72,7 +72,7 @@ def test_the_planner_can_use_it_and_every_saved_world(parts):
     for seed in range(40):
         p = make(seed, parts)
         assert p.world == "lighthouse"
-        assert form(p, parts["people"])
+        assert form(p)
 
 
 def test_saved_worlds_are_whole(parts):

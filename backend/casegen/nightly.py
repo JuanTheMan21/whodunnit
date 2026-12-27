@@ -2,8 +2,8 @@
 
   cd backend && python -m casegen.nightly --until 30 --tries 12          (needs the game served on port 8091)
 
-A case reaches the stock only if every gate says yes: the form's rules, the fairness checker, both judges, and a robot
-that plays it from the film to the arrest. Anything else, a busy model included, means that case is thrown away and the
+A case reaches the stock only if every gate says yes: the form's rules, the fairness checker, two judges, an editor and a
+proofreader, and a robot that plays it from the film to the arrest. Anything else, a busy model included, means that case is thrown away and the
 next one is tried. The stock, not tonight's luck, is what players get.
 """
 
@@ -11,56 +11,49 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import re
-import subprocess
-import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
 
 from casegen.blanks import faults
+from casegen.editor import edit
 from casegen.fill import ask_for, fill, load_parts, store, write
-from casegen.judge import judge
+from casegen.fresh import heard
+from casegen.judge import judge, load
 from casegen.plan import Plan, make
+from casegen.proof import proofread
+from casegen.robot import play
+from casegen.stock import lately, rarest, stocked, tried
 from casegen.write_case import TOON, patient_client, use_model
 from llm.client import LLMError
 
 ROOT = TOON.parents[1]
 STOCK = ROOT / "casegen_out" / "stock"
+GOES = 4  # at one case, when the models keep being busy
 WRITER = "prime-intellect/intellect-4:free"
 JUDGES = ("particle-ai/particle-1:free", "nvidia/nemotron-3.5-super-vl:free")  # never the writer
+EDITOR = "nvidia/nemotron-3.5-super-vl:free"
+PROOFREADER = "particle-ai/particle-1:free"
 REPAIRS = 3
 
 
-def stocked(stock: Path) -> list[dict]:
-    """The log lines of every case that shipped, oldest first."""
-    log = stock / "log.jsonl"
-    lines = log.read_text(encoding="utf-8").splitlines() if log.exists() else []
-    return [d for d in map(json.loads, lines) if d["outcome"] == "stocked"]
-
-
-def tried(stock: Path) -> set[int]:
-    log = stock / "log.jsonl"
-    lines = log.read_text(encoding="utf-8").splitlines() if log.exists() else []
-    # a case that failed only because a model was unavailable gets another go on a later night
-    return {d["seed"] for d in map(json.loads, lines) if d["outcome"] != "api"}
-
-
-def lately(kept: list[dict]) -> set[str]:
-    """What the last few cases used: no world or victim twice in five nights, no face or weapon two nights running."""
-    return {x for d in kept[-5:] for x in (d["world"], d.get("victim", ""))} | {
-        x for d in kept[-1:] for x in (*d["cast"], d["weapon"])
-    }
-
-
-def judged(p: Plan, words: dict[str, str], parts: dict, judges: tuple[str, ...]) -> dict[str, str]:
-    """Every judge reads the case. One objection from either is enough to send a line back."""
+def judged(p: Plan, words: dict[str, str], out: Path, judges: tuple[str, ...]) -> dict[str, str]:
+    """Two judges read it for holes, the editor for story, and the proofreader compares its lines with each other. One
+    objection is enough to send a line back to the writer."""
     found: dict[str, str] = {}
     for model in judges:
         use_model(model)
-        for key, why in judge(patient_client(), p, words, parts["people"]).items():
+        for key, why in judge(patient_client(), p, words).items():
             found.setdefault(key, why)
+    use_model(EDITOR)
+    for key, why in edit(
+        patient_client(), json.loads(out.read_text(encoding="utf-8")), p.theme
+    ).items():
+        if key in words:
+            found.setdefault(key, why)
+    use_model(PROOFREADER)
+    for key, why in proofread(patient_client(), p, words).items():
+        found.setdefault(key, why)
     return found
 
 
@@ -71,7 +64,7 @@ def mend(
     blanks, talk = ask_for(p, parts["people"])
     report["objections"] = []
     for turn in range(REPAIRS + 1):
-        found = judged(p, words, parts, judges)
+        found = judged(p, words, out, judges)
         report["objections"].append(found)
         if not found:
             return True
@@ -86,59 +79,42 @@ def mend(
     return False
 
 
-def play(case: Path, shots: Path) -> list[str]:
-    """As `played`, but a dead browser says nothing about the case, so it gets one more go, and a line in the output."""
-    bad = played(case, shots)
-    if bad and re.search("Target crashed|Connection closed", bad[0]):
-        print(f"the browser crashed on {case.stem}: playing it again", file=sys.stderr, flush=True)
-        bad = played(case, shots)
-    return bad
+def half_done(out: Path, parts: dict) -> Plan | None:
+    """The plan of a case already written here, if it still passes today's rules."""
+    if not out.with_suffix(".words").exists():
+        return None
+    p, words = load(out.with_suffix(".words"))
+    return (
+        None if faults(ask_for(p, parts["people"])[0], words) or store(p, words, parts, out) else p
+    )
 
 
-def played(case: Path, shots: Path) -> list[str]:
-    """The robot plays the whole case on two screens. Returns what went wrong."""
-    robot = [sys.executable, str(TOON / "test" / "noel.py"), str(shots), "phone", "desktop"]
-    try:
-        done = subprocess.run(
-            [*robot, f"case={case}"],
-            capture_output=True,
-            encoding="utf-8",
-            errors="replace",  # one odd character in an error message must not end the night
-            env=os.environ | {"PYTHONIOENCODING": "utf-8"},
-            timeout=900,  # it may first wait its turn behind another robot
-            check=False,
-        )
-    except subprocess.TimeoutExpired:
-        return ["the robot never finished"]
-    passed = len(re.findall(r": PASS", done.stdout))
-    return [] if done.returncode == 0 and passed == 2 else [(done.stdout + done.stderr)[-600:]]
-
-
-def one(seed: int, parts: dict, stock: Path, judges: tuple[str, ...]) -> dict:
+def one(seed: int, parts: dict, stock: Path, judges: tuple[str, ...], robot: bool = True) -> dict:
     start = time.monotonic()
     kept = stocked(stock)
-    p = make(seed, parts, frozenset(lately(kept)))
+    p = make(seed, parts, frozenset(lately(kept)), rarest(kept, seed))
     work = stock / "work"
     work.mkdir(parents=True, exist_ok=True)
     out = work / f"case_{seed}.json"
-    use_model(WRITER)
-    used = tuple(s for d in kept[-12:] for s in d["secrets"])
-    report = write(
-        patient_client(),
-        p,
-        parts,
-        out,
-        used=used,
-        titles=tuple(d["title"] for d in kept if "title" in d),
-    )
+    half = half_done(out, parts)  # a model was busy last time: carry on where it stopped
+    if half:
+        p, report = half, {"outcome": "pass"}
+    else:
+        use_model(WRITER)
+        used = tuple(s for d in kept[-12:] for s in d["secrets"])
+        report = write(
+            patient_client(),
+            p,
+            parts,
+            out,
+            used=used,
+            titles=tuple(d["title"] for d in kept if "title" in d),
+            old=heard(stock),
+        )
     done = {
-        "seed": seed,
-        "world": p.world,
-        "shape": p.shape,
-        "cast": p.cast,
-        "weapon": p.weapons[0],
-        "victim": p.victim_look,
-    }
+        "seed": seed, "world": p.world, "pattern": p.pattern, "shape": p.shape, "motives": list(p.motives.values()),
+        "cast": p.cast, "weapon": p.weapons[0], "victim": p.victim_look, "resumed": bool(half),
+    }  # fmt: skip
     done["writer"] = {k: report[k] for k in ("outcome", "rounds", "problems") if k in report}
     done["outcome"] = {"api": "api", "logic": "logic"}.get(report["outcome"], "")
     if not done["outcome"]:
@@ -151,7 +127,7 @@ def one(seed: int, parts: dict, stock: Path, judges: tuple[str, ...]) -> dict:
             done |= {"outcome": "api", "why": str(exc)[:200]}
     if not done["outcome"]:
         done["secrets"] = [words[f"{i}.secret"] for i in p.cast]
-        wrong = play(out, work / f"shots_{seed}")
+        wrong = play(out, work / f"shots_{seed}") if robot else []
         done["outcome"] = "played" if wrong else "stocked"
         if wrong:
             done["why"] = wrong[0]
@@ -174,10 +150,15 @@ def main() -> None:
     parser.add_argument("--first-seed", type=int, default=1000)
     parser.add_argument("--stock", type=Path, default=STOCK)
     parser.add_argument("--judges", nargs="+", default=list(JUDGES))
+    parser.add_argument(
+        "--drafts", action="store_true", help="skip the robot, into another --stock"
+    )
     args = parser.parse_args()
+    if args.drafts and args.stock == STOCK:
+        parser.error("drafts are unplayed, so they may not go into the real stock: give --stock")
     args.stock.mkdir(parents=True, exist_ok=True)
     parts, seen = load_parts(), tried(args.stock)
-    seed = args.first_seed
+    seed, busy = args.first_seed, 0
     for _ in range(args.tries):
         if len(stocked(args.stock)) >= args.until:
             break
@@ -185,7 +166,7 @@ def main() -> None:
             seed += 1
         seen.add(seed)
         try:
-            done = one(seed, parts, args.stock, tuple(args.judges))
+            done = one(seed, parts, args.stock, tuple(args.judges), not args.drafts)
         except Exception as exc:  # whatever went wrong, it costs this case and not the night
             done = {"seed": seed, "outcome": "crash", "why": f"{type(exc).__name__}: {exc}"[:300]}
             with (args.stock / "log.jsonl").open("a", encoding="utf-8") as f:
@@ -193,6 +174,11 @@ def main() -> None:
         print(json.dumps(done, ensure_ascii=False), flush=True)
         if done["outcome"] == "api":  # the models are busy: give them ten minutes
             time.sleep(600)
+            busy = (busy + 1) % GOES
+            if busy:
+                seen.discard(seed)
+        else:
+            busy = 0
 
 
 if __name__ == "__main__":

@@ -4,11 +4,9 @@
 export const FORMAT = {
   suspects: 4, rooms: 3, topics: ["where", "last", "saw"],
   exhibits: { lie: 4, weapon: 3, body: 1 },
-  noAlibi: 2, // suspects nothing can clear at the moment of the murder
   reach: 2, // suspects who could have picked up the real weapon
-  whereLies: 2, // at least this many lie about where they were, so that lie never gives the killer away
-  minutes: 15,
-  words: { line: 22, caught: 32, exhibit: 48, hint: 24 },
+  minutes: 17, // for a careful first-time player; 20 is the ceiling
+  words: { line: 22, caught: 32, exhibit: 58, hint: 24 },
 };
 
 /** The same three questions, every day. */
@@ -22,7 +20,8 @@ export const QUESTIONS = {
 export const VICTIM_LOOKS = ["santa", "chef", "mayor", "captain", "explorer", "astronaut", "countess", "banker", "diva", "professor", "critic"];
 
 /** Things that can be put down in any room. */
-export const PROPS = ["starcase", "bottle", "candlestick", "collection", "ledger", "letter", "trophy", "clock", "radio", "camera", "umbrella", "wrench", "vase", "cake", "toolbox", "boots", "diary", "pan", "oar", "statue", "guitar", "spade", "teapot", "lantern", "extinguisher"];
+export const PROPS = ["starcase", "bottle", "candlestick", "collection", "ledger", "letter", "trophy", "clock", "radio", "camera", "umbrella", "wrench", "vase", "cake", "toolbox", "boots", "diary", "pan", "oar", "statue", "guitar", "spade", "teapot", "lantern", "extinguisher",
+  "rollingpin", "harpoon", "telescope", "microphone", "club", "iceaxe", "rock", "cylinder", "typewriter", "handbell"];
 
 /** Hand-built places, with what is already standing in each room. */
 export const SETS = {
@@ -38,7 +37,7 @@ export const PROOFS = {
   camera: { props: ["camera"], watches: true }, // sees its own room, even in the dark
   recording: { props: ["radio", "desk", "organ", "camera"], watches: true }, // hears its own room
   stamp: { props: ["collection", "clock", "counter", "desk", "ledger", "punch"], watches: true }, // marks the minute somebody did something
-  barrier: { props: ["door", "gate", "airlock", "window", "boots", "umbrella", "crates", "barrel", "ladder"], watches: false }, // nobody could have passed
+  barrier: { props: ["door", "gate", "airlock", "window", "boots", "umbrella", "crates", "barrel", "ladder", "toolbox"], watches: false }, // nobody could have passed
   note: { props: null, watches: false }, // words somebody wrote down
   state: { props: null, watches: false }, // the thing itself could not have worked, or been seen, as they claim
 };

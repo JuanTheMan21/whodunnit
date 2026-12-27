@@ -10,6 +10,18 @@ export const PEOPLE = {
   meera: { name: "Meera", they: "she", nature: "exact, brisk, corrects other people", pitch: 290, back: [0x7d3f9e, 0x70368f] },
   gus: { name: "Gus", they: "he", nature: "a cheerful old show-off who exaggerates everything", pitch: 170, back: [0x2b5fb8, 0x2655a6] },
 };
+const f = (skin, hair, extras, more = {}) => ({ skin, hair, extras, ...more });
+/** Four faces for each: the voice and the shape stay, the skin, the hair and the rest change. The planner picks one. */
+export const FACES = {
+  emran: [f("skinA", "ink", ["bandana", "stubble"]), f("skinB", "ink", ["crop", "tache"], { tall: 1.16 }), f("skinC", 0xb5531c, ["quiff", "stubble"]), f("skinA", 0x9aa3b5, ["whitehair", "glasses"], { tall: 1.26 })],
+  feba: [f("skinC", "ink", ["bun", "lashes", "earrings"]), f("skinB", "ink", ["afro", "lashes", "earrings"]), f("skinA", 0x7a3b1c, ["bob", "lashes", "earrings"], { tall: 1.0 }), f("skinC", 0xe0a03a, ["bun", "lashes", "glasses"])],
+  juan: [f("skinC", "ink", ["quiff", "glasses"]), f("skinA", "ink", ["quiff", "tache"]), f("skinC", 0xe0a03a, ["quiff"], { tall: 1.14 }), f("skinB", 0x6b7285, ["crop", "glasses", "tache"])],
+  bob: [f("skinB", "ink", ["cap", "bigNose"]), f("skinC", 0x6b7285, ["crop", "bigNose", "stubble"]), f("skinA", "ink", ["crop", "tache", "bigNose"], { tall: 0.92 }), f("skinC", 0xb5531c, ["redbeard", "bigNose"])],
+  nia: [f("skinB", "ink", ["afro", "earrings", "lashes"]), f("skinA", "ink", ["bob", "lashes"]), f("skinC", 0xb5531c, ["bun", "lashes", "glasses"], { tall: 0.95 }), f("skinB", 0x7a3b1c, ["quiff", "earrings", "lashes"])],
+  otto: [f("skinC", "chilli", ["redbeard", "bigNose"]), f("skinB", "ink", ["redbeard", "bigNose"]), f("skinA", 0x6b7285, ["redbeard", "bigNose", "glasses"], { tall: 1.08 }), f("skinC", 0xe0a03a, ["crop", "tache", "bigNose"])],
+  meera: [f("skinA", "ink", ["bob", "glasses", "lashes"]), f("skinC", 0xe0a03a, ["bob", "lashes", "earrings"]), f("skinB", "ink", ["bun", "glasses", "lashes"]), f("skinA", 0x6b7285, ["bun", "lashes", "earrings"], { tall: 1.06 })],
+  gus: [f("skinC", "white", ["whitehair", "whitetache", "bigNose"]), f("skinB", "white", ["whitehair", "whitetache", "bigNose", "glasses"]), f("skinA", "white", ["whitehair", "bigNose", "stubble"], { tall: 0.94 }), f("skinC", "ink", ["crop", "tache", "bigNose"])],
+};
 const o = (coat, legs, shoes, hat, extras = []) => ({ coat, legs, shoes, hat, extras });
 /** Clothes. hat: null keeps their own hair or hat. */
 export const OUTFITS = {

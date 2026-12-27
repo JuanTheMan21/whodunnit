@@ -7,13 +7,13 @@ const pick = (o, keys) => Object.fromEntries(keys.filter((k) => k in o).map((k) 
 /** clips: the secret recordings' real file names, so nobody can listen to a confession by guessing its address. */
 export function split(C, clips = {}) {
   const open = {
-    ...pick(C, ["format", "id", "title", "tagline", "world", "outside", "set", "film", "victim", "moment", "scene", "rooms"]),
+    ...pick(C, ["format", "id", "title", "tagline", "world", "outside", "set", "film", "victim", "moment", "scene", "rooms", "shut"]),
     suspects: Object.fromEntries(Object.entries(C.suspects).map(([id, s]) => [id, { ...pick(s, ["name", "job", "now", "outfit", "intro", "hello", "lie", "says", "miss"]), secret: { word: s.secret.word } }])),
     exhibits: Object.fromEntries(Object.entries(C.exhibits).map(([e, x]) => [e, pick(x, ["kind", "name", "word", "text", "room", "prop"])])),
   };
   const sealed = {
-    killer: C.killer, weapon: C.weapon, near: C.near, ending: C.ending, clips,
-    exhibits: Object.fromEntries(Object.entries(C.exhibits).map(([e, x]) => [e, pick(x, ["breaks", "so", "places"])])),
+    killer: C.killer, weapon: C.weapon, near: C.near, nudge: C.nudge, ending: C.ending, clips,
+    exhibits: Object.fromEntries(Object.entries(C.exhibits).map(([e, x]) => [e, pick(x, ["breaks", "so", "also", "places"])])),
     suspects: Object.fromEntries(Object.entries(C.suspects).map(([id, s]) => { const quiet = s.hushed ?? id === C.killer; return [id, { caught: s.caught, after: s.after, hushed: quiet, truth: { at: quiet ? null : s.truth.at }, secret: { text: s.secret.text, proof: s.secret.proof } }]; })),
   };
   return { open, sealed };
@@ -23,15 +23,18 @@ export function split(C, clips = {}) {
 export function answer(S, key, exhibit) {
   const x = S.exhibits[exhibit], [id] = String(key).split(".");
   if (!x || !S.suspects[id]) return { verdict: "wrong" };
-  if (x.breaks !== key) return S.near[`${key}|${exhibit}`] ? { verdict: "near", hint: S.near[`${key}|${exhibit}`] } : { verdict: "wrong" };
+  if (x.breaks !== key && !x.also?.[key]) return S.near[`${key}|${exhibit}`] ? { verdict: "near", hint: S.near[`${key}|${exhibit}`] } : { verdict: "wrong" };
   const places = Object.fromEntries(Object.entries(S.exhibits).filter(([, y]) => y.places?.[id]).map(([e, y]) => [e, y.places[id]]));
-  return { verdict: "breaks", id, so: x.so, ...S.suspects[id], places, clip: S.clips[`${id}_caught`] };
+  return { verdict: "breaks", id, so: x.breaks === key ? x.so : x.also[key], ...S.suspects[id], places, clip: S.clips[`${id}_caught`] };
 }
 
 export function accuse(S, { who, how, why }) {
   const right = [who === S.killer, how === S.weapon, why === S.killer].filter(Boolean).length;
   return right < 3 ? { right } : { right, killer: S.killer, weapon: S.weapon, ending: S.ending, clip: S.clips.confession };
 }
+
+/** Monty's nudge for a player who has every lie and is stuck. It points at a clue, never at a person. */
+export const nudge = (S) => ({ nudge: S.nudge ?? null });
 
 /** Write what was earned into the player's copy of the case. */
 export function learn(C, exhibit, got) {
@@ -47,12 +50,12 @@ export function learn(C, exhibit, got) {
 export function askerFor(full) {
   if (!full.sealed) {
     const { open, sealed } = split(full), C = structuredClone(open);
-    return { C, test: async (key, e) => answer(sealed, key, e), accuse: async (a) => accuse(sealed, a) };
+    return { C, test: async (key, e) => answer(sealed, key, e), accuse: async (a) => accuse(sealed, a), nudge: async () => nudge(sealed) };
   }
   const ask = async (body) => {
     const r = await fetch("api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ case: full.id, ...body }) });
     if (!r.ok) throw new Error(`the server answered ${r.status}`);
     return r.json();
   };
-  return { C: full, test: (key, exhibit) => ask({ key, exhibit }), accuse: (a) => ask({ accuse: a }) };
+  return { C: full, test: (key, exhibit) => ask({ key, exhibit }), accuse: (a) => ask({ accuse: a }), nudge: () => ask({ nudge: true }) };
 }

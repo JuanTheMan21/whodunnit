@@ -1,5 +1,6 @@
 // The opening film, played live by the same actors on the same set. It tells the story, then teaches the game.
 // Each shot sets the stage once and then only moves the camera, so it can be skipped at any moment.
+import { actIn } from "./acts.js";
 import { readTime } from "./talk.js";
 const mix = (a, b, k) => a + (b - a) * k;
 const soft = (k) => k * k * (3 - 2 * k);
@@ -9,13 +10,13 @@ export function createFilm(film, C, stage, view, ui) {
   const { cast, player, press, sound } = stage;
   const put = (a, x, z, yaw = 0, act = "idle", mood = "calm") => { a.root.visible = true; a.root.position.set(x, 0, z); a.root.rotation.x = 0; a.yaw = yaw; a.act = act; a.mood = mood; a.quiet(); };
   const tall = () => innerHeight > innerWidth;
-  const close = (a, k, side = 0.35) => { stage.clear(null, true); const p = a.root.position, h = a.height; view(p.x + side * 0.3, h * 0.66, p.z, tall() ? 5.6 : 4.3 - 0.25 * k, 0.1, side * (0.7 - 0.25 * k)); };
+  const close = (a, k, side = 0.35) => { stage.clear(null, true); const p = a.root.position, h = a.height; view(p.x + side * 0.3, h * 0.66, p.z, tall() ? 6.9 : 4.6 - 0.25 * k, 0.1, side * (0.7 - 0.25 * k)); };
   const rehearsal = () => {
     stage.setScene("in"); stage.clear(null); stage.markers(false); player.root.visible = false;
     const spots = [[-6.9, -0.7, 0.3], [-2.75, -0.85, 0.35], [-0.45, -0.6, -0.4], [7.6, -0.6, 0]];
     Object.keys(C.suspects).forEach((id, i) => put(cast[id], ...spots[i])); put(cast.victim, 2.5, -0.2, -0.35);
   };
-  const hello = (id) => ({ start() { const a = cast[id]; a.act = id === "victim" ? "cheer" : "idle"; if (id !== "victim") a.jolt(stage.now()); sound.play("tap", 0.5); }, cam: (k) => close(cast[id], k, id === Object.keys(C.suspects).at(-1) ? 0.5 : -0.5) });
+  const hello = (id) => ({ start() { const a = cast[id]; a.act = id === "victim" ? "cheer" : "idle"; if (id !== "victim") a.doing(actIn(C.suspects[id].intro)); sound.play("tap", 0.5); }, cam: (k) => close(cast[id], k, id === Object.keys(C.suspects).at(-1) ? 0.5 : -0.5) });
   const demo = (to, marks) => { stage.demo(to); stage.markers(marks); };
   const shots = {
     outside: { start() { stage.setScene("out"); sound.play("toll", 0.6); }, cam(k) { const e = soft(k), t = tall(); view(mix(-1.4, 0.4, e), mix(3.4, 1.9, e), 0, mix(t ? 25 : 17, t ? 17 : 10.5, e), 0.1, mix(-0.32, 0.12, e)); } },

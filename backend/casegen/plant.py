@@ -7,6 +7,7 @@ measurement. Every kind is a hole a model really made, or one that would let a p
 from __future__ import annotations
 
 from casegen.blanks import faults
+from casegen.facts import saw_kind
 from casegen.form import form, victim
 from casegen.plan import Plan, clock
 
@@ -22,17 +23,19 @@ def _small(s: str) -> str:
     return s[:1].lower() + s[1:].rstrip(".")
 
 
-def plant(kind: str, wording: int, p: Plan, words: dict[str, str], people: dict) -> tuple[str, str]:
+def plant(kind: str, wording: int, p: Plan, words: dict[str, str]) -> tuple[str, str]:
     """(line to change, its new text)."""
-    n = {i: people[i]["name"] for i in p.cast}
+    n = p.called
     v = victim(p)[0]
     k, a, b, c = (p.who(r) for r in "KABC")
     quiet = next(i for i in (a, b, c) if p.lies[i] != "where")  # says truly where they were
     place = "outside" if p.claims[quiet] == "outside" else p.names[p.claims[quiet]]
     cross = next(i for i in p.cast if p.said_last[i][1] == "trouble")
     kind_one = next(i for i in p.cast if p.said_last[i][1] == "friendly" and p.lies[i] != "last")
-    saw_liar = p.liar("saw")
-    alone = a if p.lies[a] != "saw" else k  # says nobody was seen
+    saw_liar = next(i for i, t in p.lies.items() if t == "saw")
+    alone = next(
+        (i for i in p.cast if saw_kind(p, i) in ("nobody", "dark")), a
+    )  # says nobody was seen
     secret = {i: _small(words[f"{i}.secret"]) for i in p.cast}
     texts: dict[str, tuple[str, list[str]]] = {
         "proof_without_secret": (f"{a}.proof", [
@@ -98,11 +101,11 @@ def plant(kind: str, wording: int, p: Plan, words: dict[str, str], people: dict)
     }  # fmt: skip
     key, choices = texts[kind]
     text = choices[wording]
-    word = next((m for m in form(p, people)[key].must if m.lower() not in text.lower()), None)
+    word = next((m for m in form(p)[key].must if m.lower() not in text.lower()), None)
     # keep the words the form demands, so the hole is only in the meaning
     return key, f"{text} And mind the {word}." if word else text
 
 
-def seen_by_code(p: Plan, words: dict[str, str], people: dict, key: str) -> bool:
+def seen_by_code(p: Plan, words: dict[str, str], key: str) -> bool:
     """Would the form's own rules have stopped this line already?"""
-    return key in faults(form(p, people), words)
+    return key in faults(form(p), words)

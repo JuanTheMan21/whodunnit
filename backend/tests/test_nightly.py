@@ -6,10 +6,11 @@ import json
 from types import SimpleNamespace
 
 import pytest
-from casegen import fill, nightly
+from casegen import fill, nightly, robot
 from casegen.blanks import faults
 from casegen.fill import load_parts, store
 from casegen.form import form
+from casegen.patterns import PATTERNS
 from test_plan import dummy
 
 from llm.client import LLMError
@@ -24,14 +25,16 @@ def parts() -> dict:
 def night(monkeypatch):
     """A writer, two judges and a robot that all say yes, unless a test changes one of them."""
 
-    def write(_client, p, parts, out, repairs=5, used=(), titles=()):
-        assert store(p, dummy(form(p, parts["people"])), parts, out) == []
+    def write(_client, p, parts, out, repairs=5, used=(), titles=(), old=()):
+        assert store(p, dummy(form(p)), parts, out) == []
         return {"outcome": "pass", "rounds": [0], "problems": []}
 
     monkeypatch.setattr(nightly, "use_model", lambda _m: None)
     monkeypatch.setattr(nightly, "patient_client", lambda: None)
     monkeypatch.setattr(nightly, "write", write)
     monkeypatch.setattr(nightly, "judge", lambda *_a: {})
+    monkeypatch.setattr(nightly, "edit", lambda *_a: {})
+    monkeypatch.setattr(nightly, "proofread", lambda *_a: {})
     monkeypatch.setattr(nightly, "play", lambda *_a: [])
     monkeypatch.setattr(nightly, "fill", lambda *_a: [0])
     return monkeypatch
@@ -46,6 +49,9 @@ def raises(*_a):
     [
         ({}, "stocked"),
         ({"judge": lambda *_a: {"title": "no"}}, "judged"),
+        ({"edit": lambda *_a: {"title": "no"}}, "judged"),
+        ({"proofread": lambda *_a: {"title": "no"}}, "judged"),
+        ({"proofread": raises}, "api"),
         ({"judge": raises}, "api"),
         ({"play": lambda *_a: ["blank screen"]}, "played"),
         ({"write": lambda *_a, **_k: {"outcome": "logic", "problems": ["x"]}}, "logic"),
@@ -79,6 +85,7 @@ def test_neighbouring_nights_differ(night, parts, tmp_path):
         if i:
             assert not set(d["cast"]) & set(kept[i - 1]["cast"])
             assert d["weapon"] != kept[i - 1]["weapon"]
+        assert d["pattern"] not in {x["pattern"] for x in kept[max(0, i - 3) : i]}
 
 
 def test_a_crash_costs_one_case_and_not_the_night(night, parts, tmp_path, monkeypatch):
@@ -104,11 +111,11 @@ def test_odd_characters_from_the_robot_are_read(tmp_path):
     (fake / "noel.py").write_text(
         "import sys; sys.stdout.buffer.write(b'phone: PASS \\xd7 desktop: PASS')", "utf-8"
     )
-    old, nightly.TOON = nightly.TOON, tmp_path
+    old, robot.TOON = robot.TOON, tmp_path
     try:
-        assert nightly.play(tmp_path / "c.json", tmp_path) == []
+        assert robot.play(tmp_path / "c.json", tmp_path) == []
     finally:
-        nightly.TOON = old
+        robot.TOON = old
 
 
 @pytest.mark.parametrize(
@@ -121,8 +128,8 @@ def test_odd_characters_from_the_robot_are_read(tmp_path):
 )
 def test_only_a_dead_browser_earns_a_second_go(monkeypatch, tmp_path, runs, fails):
     left = list(runs)
-    monkeypatch.setattr(nightly, "played", lambda *_a: left.pop(0))
-    assert bool(nightly.play(tmp_path / "c.json", tmp_path)) is fails
+    monkeypatch.setattr(robot, "played", lambda *_a: left.pop(0))
+    assert bool(robot.play(tmp_path / "c.json", tmp_path)) is fails
 
 
 def test_no_victim_comes_back_within_five_nights(parts):
@@ -131,7 +138,14 @@ def test_no_victim_comes_back_within_five_nights(parts):
         p = nightly.make(seed, parts, frozenset(nightly.lately(kept)))
         assert p.victim_look not in {d["victim"] for d in kept[-5:]}
         kept.append(
-            {"world": p.world, "victim": p.victim_look, "cast": p.cast, "weapon": p.weapons[0]}
+            {
+                "world": p.world,
+                "victim": p.victim_look,
+                "cast": p.cast,
+                "weapon": p.weapons[0],
+                "pattern": p.pattern,
+                "motives": list(p.motives.values()),
+            }
         )
     assert len({d["victim"] for d in kept}) > 8
 
@@ -139,7 +153,7 @@ def test_no_victim_comes_back_within_five_nights(parts):
 def test_a_title_is_never_used_twice(parts, tmp_path, monkeypatch):
     seen = {}
 
-    def grab(_c, blanks, *_a):
+    def grab(_c, blanks, *_a, **_k):
         seen.update(blanks)
         return [1]
 
@@ -157,3 +171,21 @@ def test_a_busy_model_does_not_use_up_the_case(tmp_path):
     rows = [{"seed": 1, "outcome": "api"}, {"seed": 2, "outcome": "judged"}]
     (tmp_path / "log.jsonl").write_text("\n".join(map(json.dumps, rows)), "utf-8")
     assert nightly.tried(tmp_path) == {2}
+
+
+def test_the_rarest_way_of_solving_comes_next():
+    kept: list[dict] = []
+    for seed in range(30):
+        kept.append({"pattern": nightly.rarest(kept, seed)})
+    count = [sum(d["pattern"] == w for d in kept) for w in PATTERNS]
+    assert min(count) >= 4 and max(count) <= 6
+
+
+def test_a_busy_judge_does_not_cost_the_writing(night, parts, tmp_path):
+    night.setattr(nightly, "judge", raises)
+    assert nightly.one(3, parts, tmp_path, ("a", "b"))["outcome"] == "api"
+    night.setattr(nightly, "judge", lambda *_a: {})
+    night.setattr(nightly, "faults", lambda *_a: {})  # the stand-in words are only filler
+    night.setattr(nightly, "write", raises)  # writing it again would fail
+    done = nightly.one(3, parts, tmp_path, ("a", "b"))
+    assert (done["outcome"], done["resumed"]) == ("stocked", True)

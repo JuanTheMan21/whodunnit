@@ -23,7 +23,7 @@ export function shotsFor(C) {
     same({ shot: "monty", secs: 4.5, say: MONTY.hello, by: "monty", name: "Monty Tamarind", job: "Detective. That's you" }),
     same({ shot: "how1", secs: 4.5, say: "Tap where you want to go. Tap a person to question them, and a gold star to search.", how: "Tap to walk, talk and search" }),
     same({ shot: "how2", secs: 9.5, say: "Say a man swears he can't swim. Then you find his swimming trophy. Put the two together, and you've caught a lie.", how: "What they said + what you found" }),
-    same({ shot: "how3", secs: 6, say: "Then find the one person with no alibi who could have reached the weapon. That's your killer.", how: "No alibi + the weapon = the killer" }),
+    same({ shot: "how3", secs: 6, say: "Break all four lies, then look again at the body and the weapon. Only one person will fit.", how: "Four lies + the body + the weapon" }),
   ];
 }
 

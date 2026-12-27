@@ -320,3 +320,64 @@ The running record of *what* was decided, *why*, and *what was rejected* — cap
 - 3 of those 18 passed every gate and still needed a line mended by hand after reading: the guitar above, and two titles or taglines saying "dawn" for an evening murder. Odd fixed wording in the toolkit's own text (a guitar in a drawer, a deaf person chatting) was also corrected in several cases. Each is now a rule or a changed text.
 - Stock: 30 cases with the two hand-written ones, 16 of them voiced, each of the 16 played through by the robot at phone and desktop size.
 - Correction: Particle 1 as backup writer means it can be used by changing one line. The runner does not switch by itself, and Particle would then need replacing as a judge.
+
+## 2026-12-27 (later) — Six ways to solve a case, and stories that belong to their place
+
+### The answer is reached six different ways, and the night job rotates them
+- **Decision:** `patterns.py` holds six ways to solve a case: two lists, a false alibi vouched for, a moved body, a wrong time, a stain, and a code name. The player is never told which one tonight is. The planner picks whichever the stock has least of, never one used in the last three nights.
+- **Why:** In all 28 toolkit cases the killer was the one named on the real weapon who would not say where they were. That shortcut worked every time, so players would have learnt it within days.
+- **Rejected:** Changing only who lies about what (that is what the three old "patterns" did). A menu telling players the pattern (it gives the method away).
+
+### Motives, weapons and names come from the place
+- **Decision:** Each world supplies fitting weapons, a reason each innocent weapon is innocent, names and jobs. Motives come from a list of wrongs worth killing for, matched to the world. No real friends' names; the detective stays Monty Tamarind.
+- **Why:** Juan found the toolkit's cases made up and clunky beside the hand-written ones, and he was right about the motives.
+- **Rejected:** Free random picking (things that do not belong together). Letting the model invent the motive (it chose petty ones).
+
+### Three more readers: a story editor, an AI player and the shortcut test
+- **Decision:** The editor rejects weak motives, clumsy lines and sameness. An AI player solves cases from only what a player sees. `shortcuts.js` tries lazy tricks on every batch, and the batch fails if one keeps working. A control has the AI player guess from the suspects' words alone.
+- **Why:** The fairness rules prove a solution exists. They say nothing about whether it can be found, or found without playing.
+- **Rejected:** Giving the AI player the answer format as its control (it proved nothing about the writing).
+
+### What a suspect is hiding is proved by the victim's own records
+- **Decision:** The paper beside a camera, a recording or a time stamp is an old label or note in the victim's writing, never something seen or mumbled tonight. When a rule changes, `retouch.py` rewrites only the lines it affects and the judges read the whole case again.
+- **Why:** Reading six cases found cameras "seeing" crimes that were years old. Both judges and the editor had let it through.
+- **Rejected:** Asking the judges to spot it (the instruction itself was wrong). Throwing the finished cases away.
+
+### Rooms, faces and movement are drawn by rule
+- **Decision:** Furniture is placed by its measured size and left out if it does not fit. Every world has its own sky and wall colours, each character four faces, and the opening shows suspects doing one of 13 real actions, which the writer must name.
+- **Why:** Juan saw overlapping boxes, one blue sunburst everywhere, clothes cutting into bodies, and suspects standing still while the narrator said they were busy.
+- **Rejected:** Checking pictures by eye (an overlap test covers every world and is proved by planted overlaps).
+
+### No microservices
+- **Decision:** A static site, one small function for answers, Supabase only for sign-in and streaks, and one nightly job.
+- **Why:** One developer and one page. Separate services solve the problems of many teams.
+- **Rejected:** Microservices; a server that is always on.
+
+### A busy model costs time, never work; and a voice must sound like its owner
+- **Decision:** The night job resumes a case whose words already pass the rules, up to four goes ten minutes apart. The voice recorder measures pitch and tries up to six times until a line matches its character.
+- **Why:** Free models refused work often enough on 2026-12-27 that finished drafts were being thrown away. One character sounded like two people across the older cases, which only measuring showed.
+- **Rejected:** A second free writer (Flint wrote nothing in ten minutes; GLM 5.3 was busy; Nemotron 3 Ultra is still offline). Paying for a writer.
+
+### KPIs (measured on 2026-12-27, up to 17:30)
+- Plans: 600 of 600 fair, estimated 14 to 15 minutes each. No real person has timed one.
+- Written by the free model and through every written check: 12 cases in 12 places, all six patterns, $0. 11 also voiced and played through by the robot at phone and desktop size without a fault.
+- Read by hand: 3 of the 12 needed lines mended by hand (a time of day, a contradiction a judge found, two pieces of grammar, a stray comma, an unclear alibi). The first six also had proofs of the wrong kind, now changed at the source. Five of the last six needed nothing. Reading is still needed.
+- AI player, from only what a player sees: 68 of 68 lies matched to their evidence; killer and weapon right in 15 of 15 answers (2 more lost to a busy model). From the suspects' words alone it named the killer in 4 of 16, which is chance. Eleven finished cases and four early drafts.
+- Lazy tricks on the 11 cases: the best is right 54% of the time. The old trick was right every time on the old cases, and is now right 38% of the time.
+- Judges, corrected during the day: 28 of 29 planted holes caught, 1 of 6 sound readings wrongly blocked. They also found one real contradiction in a case counted as clean. The same author wrote the holes and the judges, and the last two corrections were made after this measurement.
+- Rooms: 600 sets in 40 worlds with no overlapping furniture; 60 of 60 sets with planted overlaps were caught.
+
+### Lines are drawn where two objects meet
+- **Decision:** Every object has a number. The scene is drawn a second time with the numbers as colours, and the page is inked wherever two numbers meet. Shading is two flat tones, people no longer cast shadows on themselves, and both sides of every surface are drawn.
+- **Why:** Juan still saw flicker and objects that were not solid. The old line was a swollen copy behind each shape, so it vanished wherever things touched, and it hid shapes that were really open: Monty's hat had no top.
+- **Rejected:** Adjusting the swollen copy (the gaps come from the method). Outlines from a depth picture alone (they come and go with distance).
+
+### Flicker is measured, not looked for
+- **Decision:** `flicker.py` steps the real game frame by frame. Slowed to a thirtieth, no pixel may leave its colour and come straight back; with time stopped, the next frame must be the same picture. The limit is 100 pixels in a million.
+- **Why:** Shadows were redrawn every second frame on the belief that nobody could see it. On the carnival case on desktop the old drawing scored 2081 while walking and 4593 while talking; the new one scores 52 at worst.
+- **Rejected:** The first version of the test, which counted a thin line passing by as a flicker; and the second, which only ever looked at even frames and so passed a planted bug.
+
+### No line is mended by hand
+- **Decision:** A fourth reader, the proofreader, looks for what a person had been mending: a title that points at a suspect, one minute described two ways, the same story told twice, and odd words. The writer mends what any reader finds; a case still faulty after three repairs is thrown away.
+- **Why:** Those faults passed every check because no reader had been asked about them. The lines once mended by hand are now its exam, kept out of the public repo because they hold answers.
+- **Rejected:** Asking one judge for everything (long lists of duties made them object to sound lines). DeepEval and LiteLLM for now: DeepEval would put the same questions to the same models, and our client already waits and retries when a model is busy.

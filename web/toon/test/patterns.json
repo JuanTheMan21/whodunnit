@@ -1,0 +1,2464 @@
+{
+ "two_lists": {
+  "format": 4,
+  "id": "ferry-1",
+  "title": "word word word word word",
+  "tagline": "word word word word word word word word word word word word word word word word word word word word word word word word",
+  "world": "ferry",
+  "pattern": "two_lists",
+  "nudge": "Two people can't prove where they were. Now read who could get at the weapon.",
+  "outside": "out on deck",
+  "set": {
+   "wheelhouse": {
+    "name": "Wheelhouse",
+    "wall": "sky",
+    "trim": "navy",
+    "floor": "navy",
+    "back": "sea",
+    "furniture": [
+     "helm",
+     "shelves",
+     "barrel"
+    ]
+   },
+   "galley": {
+    "name": "Galley",
+    "wall": "turmeric",
+    "trim": "chilli",
+    "floor": "teal",
+    "back": null,
+    "furniture": [
+     "fridge",
+     "stove",
+     "plates"
+    ]
+   },
+   "saloon": {
+    "name": "Saloon",
+    "wall": "teal",
+    "trim": "cream",
+    "floor": "brown",
+    "back": "portholes",
+    "furniture": [
+     "door",
+     "sofa",
+     "plant",
+     "lamp"
+    ],
+    "exit": true
+   }
+  },
+  "shut": false,
+  "film": {
+   "place": "Word word word word word word word word word word word word word word word word word word.",
+   "inside": "Five people are here tonight. By midnight, there will be four.",
+   "victim": "This is Mr Sharpe. Word word word word word word word word word word word word word word."
+  },
+  "victim": {
+   "name": "Mr Sharpe",
+   "role": "Reviews things, badly",
+   "look": "critic"
+  },
+  "moment": "10:08",
+  "scene": "galley",
+  "killer": "nia",
+  "weapon": "WEAPON_A",
+  "rooms": {
+   "wheelhouse": "Wheelhouse",
+   "galley": "Galley",
+   "saloon": "Saloon"
+  },
+  "setup": "The last ferry of the night, stuck in fog. Mr Sharpe has written down a secret about each of the four people here, and at midnight he means to tell. At 10:06 the lights fail. At 10:12 they come back, and Mr Sharpe is dead: Galley.",
+  "suspects": {
+   "gus": {
+    "name": "Angus",
+    "job": "Word word word word word word",
+    "now": "wheelhouse",
+    "outfit": "engineer",
+    "intro": "Angus word word word word word word word word word word word word word word word.",
+    "hello": "Frying pan word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "saloon",
+     "last": {
+      "at": "8:48",
+      "mood": "friendly"
+     },
+     "saw": [],
+     "missed": {
+      "otto": "fast asleep"
+     }
+    },
+    "lie": "saw",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Saloon word word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "saloon"
+      }
+     },
+     "last": {
+      "line": "8:48 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "8:48",
+        "mood": "friendly"
+       }
+      }
+     },
+     "saw": {
+      "line": "Finnick word word word word word word word word word word word word word.",
+      "claim": {
+       "saw": [
+        "bob"
+       ]
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Saloon, fast asleep word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETF",
+     "text": "Secretf word word word word word word word word word word word word word",
+     "proof": "WATCH"
+    }
+   },
+   "bob": {
+    "name": "Finnick",
+    "job": "Word word word word word word",
+    "now": "galley",
+    "outfit": "steward",
+    "intro": "Finnick word word word word word word word word word word word word word word word.",
+    "hello": "Lantern word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "wheelhouse",
+     "last": {
+      "at": "9:08",
+      "mood": "trouble"
+     },
+     "saw": [],
+     "missed": {}
+    },
+    "lie": "where",
+    "hushed": true,
+    "says": {
+     "where": {
+      "line": "Saloon the whole time word word word word word word word word word word word word.",
+      "claim": {
+       "at": "saloon"
+      }
+     },
+     "last": {
+      "line": "9:08 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "9:08",
+        "mood": "trouble"
+       }
+      }
+     },
+     "saw": {
+      "line": "Word word word word word word word word word word word word.",
+      "claim": {
+       "saw": []
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "Not in the Saloon. Won't say where",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETR",
+     "text": "Secretr word word word word word word word word word word word word word",
+     "proof": "WEAPON_B"
+    }
+   },
+   "otto": {
+    "name": "Gulliver",
+    "job": "Word word word word word word",
+    "now": "galley",
+    "outfit": "sailor",
+    "intro": "Gulliver word word word word word word word word word word word word word word word.",
+    "hello": "Wrench word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "saloon",
+     "last": {
+      "at": "8:13",
+      "mood": "trouble"
+     },
+     "saw": [
+      "gus"
+     ],
+     "missed": {}
+    },
+    "lie": "last",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Saloon word word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "saloon"
+      }
+     },
+     "last": {
+      "line": "6:13 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "6:13",
+        "mood": "friendly"
+       }
+      }
+     },
+     "saw": {
+      "line": "Angus word word word word word word word word word word word word word.",
+      "claim": {
+       "saw": [
+        "gus"
+       ]
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Saloon, word word word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETD",
+     "text": "Secretd word word word word word word word word word word word word word",
+     "proof": "NOTE"
+    }
+   },
+   "nia": {
+    "name": "Coral",
+    "job": "Word word word word word word",
+    "now": "saloon",
+    "outfit": "deckhand",
+    "intro": "Coral word word word word word word word word word word word word word word word.",
+    "hello": "Word word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "galley",
+     "last": {
+      "at": "8:58",
+      "mood": "trouble"
+     },
+     "saw": [],
+     "missed": {}
+    },
+    "lie": "where",
+    "hushed": true,
+    "says": {
+     "where": {
+      "line": "Out on deck word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "outside"
+      }
+     },
+     "last": {
+      "line": "8:58 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "8:58",
+        "mood": "trouble"
+       }
+      }
+     },
+     "saw": {
+      "line": "Word word word word word word word word word word word word.",
+      "claim": {
+       "saw": []
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "Not out on deck. Won't say where",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETP",
+     "text": "Secretp word word word word word word word word word word word word word",
+     "proof": "WEAPON_C"
+    }
+   }
+  },
+  "exhibits": {
+   "BODY": {
+    "kind": "body",
+    "name": "Mr Sharpe",
+    "text": "One blow to the head left a bruise like the bars of a cage. He died on the spot. His watch stopped as he fell, at 10:08. In his pocket is a list. \"Angus: SECRETF. Finnick: SECRETR. Gulliver: SECRETD. Coral: SECRETP.\"",
+    "killedIn": "galley",
+    "room": "galley",
+    "prop": "victim"
+   },
+   "DOOR": {
+    "kind": "lie",
+    "how": "barrier",
+    "closed": true,
+    "denies": "outside",
+    "breaks": "nia.where",
+    "name": "The way out",
+    "proof": "Varnish spilled right across the only door to the deck when the lights failed, and it has set without a single mark in it",
+    "text": "Varnish spilled right across the only door to the deck when the lights failed, and it has set without a single mark in it.",
+    "so": "Nobody has gone out, and nobody has come in. Coral was inside.",
+    "room": "saloon",
+    "prop": "door",
+    "line": "Out on deck word word word word word word word word word word word word word."
+   },
+   "NOTE": {
+    "kind": "lie",
+    "how": "note",
+    "breaks": "otto.last",
+    "name": "Mr Sharpe's note",
+    "proof": "Told Gulliver at 8:13",
+    "text": "A note in Mr Sharpe's writing. \"Told Gulliver at 8:13. Gulliver secretd word word word word word word word word word word.\"",
+    "so": "They last spoke at 8:13, not 6:13, and it was not friendly.",
+    "room": "wheelhouse",
+    "prop": "letter",
+    "line": "6:13 word word word word word word word word word word word word word word word word word."
+   },
+   "STAMP": {
+    "kind": "lie",
+    "how": "stamp",
+    "denies": "saloon",
+    "about": "bob",
+    "breaks": "bob.where",
+    "name": "The time stamp",
+    "proof": "Finnick's, at 10:10",
+    "text": "A signing book with a clockwork stamp that prints the exact time beside every name. The last one is Finnick's, at 10:10, while the lights were still out.",
+    "so": "Finnick was in the Wheelhouse in the dark, not the Saloon.",
+    "room": "wheelhouse",
+    "prop": "ledger",
+    "line": "Saloon the whole time word word word word word word word word word word word word.",
+    "also": {
+     "gus.saw": "Finnick was not there, so Angus can't have noticed them."
+    }
+   },
+   "WATCH": {
+    "kind": "lie",
+    "how": "recording",
+    "places": {
+     "gus": "saloon",
+     "otto": "saloon"
+    },
+    "name": "The recording",
+    "breaks": "gus.saw",
+    "proof": "Angus is snoring from start to finish",
+    "text": "A radio that was left recording picked up every sound in the Saloon. At 10:08, Angus and Gulliver are both there, and Angus is snoring from start to finish. Angus secretf word word word word word word word word word word.",
+    "so": "Angus slept straight through 10:08, and can't have noticed anybody.",
+    "room": "saloon",
+    "prop": "radio",
+    "line": "Finnick word word word word word word word word word word word word word."
+   },
+   "WEAPON_A": {
+    "kind": "weapon",
+    "name": "The lantern",
+    "word": "lantern",
+    "guilty": "It has a cage of iron bars",
+    "reach": [
+     "gus",
+     "nia"
+    ],
+    "text": "It has a cage of iron bars. It was put back in its locked cupboard, wiped clean, and only Angus and Coral can open that cupboard.",
+    "room": "saloon",
+    "prop": "lantern"
+   },
+   "WEAPON_B": {
+    "kind": "weapon",
+    "name": "The frying pan",
+    "word": "frying pan",
+    "guilty": "There is a red smear on it",
+    "clear": "There is a whole fried egg in it, stone cold, and still in one piece",
+    "text": "There is a red smear on it. It is only tomato sauce. There is a whole fried egg in it, stone cold, and still in one piece. Under it, a note. Finnick secretr word word word word word word word word word word.",
+    "room": "galley",
+    "prop": "pan"
+   },
+   "WEAPON_C": {
+    "kind": "weapon",
+    "name": "The wrench",
+    "word": "wrench",
+    "guilty": "There is a red smear on it",
+    "clear": "It is rusted fast to a pipe, and has been for years",
+    "text": "There is a red smear on it. It is only chilli sauce. It is rusted fast to a pipe, and has been for years. Under it, a note. Coral secretp word word word word word word word word word word.",
+    "room": "galley",
+    "prop": "wrench"
+   }
+  },
+  "near": {
+   "gus.where|WEAPON_A": "Angus could have got at it, but so could one other person. This doesn't show a place.",
+   "gus.where|WATCH": "This backs Angus up: in the Saloon at 10:08.",
+   "gus.last|BODY": "Angus may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "gus.last|WATCH": "This shows a secret, but this answer is true. Which answer does it break?",
+   "bob.last|BODY": "Finnick may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "bob.where|WEAPON_B": "This is what Finnick was hiding. It doesn't show where they were.",
+   "bob.last|WEAPON_B": "This shows a secret, but this answer is true. Which answer does it break?",
+   "bob.saw|WEAPON_B": "This shows a secret, but this answer is true. Which answer does it break?",
+   "bob.where|WATCH": "You can't hear Finnick on it. But being quiet in the Saloon proves nothing.",
+   "otto.where|WATCH": "This backs Gulliver up: in the Saloon at 10:08.",
+   "otto.saw|WATCH": "That's true. Angus was there.",
+   "otto.last|BODY": "Gulliver may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "otto.where|NOTE": "This shows a secret, but this answer is true. Which answer does it break?",
+   "otto.saw|NOTE": "This shows a secret, but this answer is true. Which answer does it break?",
+   "nia.where|WEAPON_A": "Coral could have got at it, but so could one other person. This doesn't show a place.",
+   "nia.last|BODY": "Coral may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "nia.where|WEAPON_C": "This is what Coral was hiding. It doesn't show where they were.",
+   "nia.last|WEAPON_C": "This shows a secret, but this answer is true. Which answer does it break?",
+   "nia.saw|WEAPON_C": "This shows a secret, but this answer is true. Which answer does it break?"
+  },
+  "ending": {
+   "why": "secretp word word word word word word word word word word word word word",
+   "confession": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+   "explain": "The mark on Mr Sharpe says it was the lantern, and only Coral and Angus could get at it. Angus was in the Saloon. That leaves Coral. Finnick was in the Wheelhouse, word word word word word word word word."
+  }
+ },
+ "vouched": {
+  "format": 4,
+  "id": "flat-0",
+  "title": "word word word word word",
+  "tagline": "word word word word word word word word word word word word word word word word word word word word word word word word",
+  "world": "flat",
+  "pattern": "vouched",
+  "nudge": "Whose alibi is a fact, and whose is only somebody's word?",
+  "outside": "down in the street",
+  "set": {
+   "kitchen": {
+    "name": "Kitchen",
+    "wall": "turmeric",
+    "trim": "teal",
+    "floor": "cream",
+    "back": null,
+    "furniture": [
+     "fridge",
+     "stove",
+     "sink"
+    ]
+   },
+   "bedroom": {
+    "name": "Bedroom",
+    "wall": "pink",
+    "trim": "navy",
+    "floor": "chilli",
+    "back": "skyline",
+    "furniture": [
+     "bed",
+     "mirror",
+     "lamp"
+    ]
+   },
+   "lounge": {
+    "name": "Lounge",
+    "wall": "plum",
+    "trim": "turmeric",
+    "floor": "brown",
+    "back": "skyline",
+    "furniture": [
+     "door",
+     "sofa",
+     "tv",
+     "plant"
+    ],
+    "exit": true
+   }
+  },
+  "shut": true,
+  "film": {
+   "place": "Word word word word word word word word word word word word word word word word word word.",
+   "inside": "The only way out was locked from the inside at supper, and it stays locked. Five people are here.",
+   "victim": "This is Hugo Bland. Word word word word word word word word word word word word word word."
+  },
+  "victim": {
+   "name": "Hugo Bland",
+   "role": "Impressed by nothing",
+   "look": "critic"
+  },
+  "moment": "11:01",
+  "scene": "lounge",
+  "killer": "juan",
+  "weapon": "WEAPON_B",
+  "rooms": {
+   "kitchen": "Kitchen",
+   "bedroom": "Bedroom",
+   "lounge": "Lounge"
+  },
+  "setup": "A top floor city flat on festival night. Hugo Bland has written down a secret about each of the four people here, and at midnight he means to tell. At 10:59 the lights fail. At 11:05 they come back, and Hugo Bland is dead: Lounge.",
+  "suspects": {
+   "emran": {
+    "name": "Winston",
+    "job": "Word word word word word word",
+    "now": "lounge",
+    "outfit": "neighbour",
+    "intro": "Winston word word word word word word word word word word word word word word word.",
+    "hello": "Microphone word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "kitchen",
+     "last": {
+      "at": "9:11",
+      "mood": "trouble"
+     },
+     "saw": [],
+     "missed": {}
+    },
+    "lie": "where",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Bedroom word word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "bedroom"
+      }
+     },
+     "last": {
+      "line": "9:11 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "9:11",
+        "mood": "trouble"
+       }
+      }
+     },
+     "saw": {
+      "line": "Word word word word word word word word word word word word.",
+      "claim": {
+       "saw": []
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Kitchen, word word word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETF",
+     "text": "Secretf word word word word word word word word word word word word word",
+     "proof": "WEAPON_A"
+    }
+   },
+   "meera": {
+    "name": "Peggy",
+    "job": "Word word word word word word",
+    "now": "kitchen",
+    "outfit": "partygoer",
+    "intro": "Peggy word word word word word word word word word word word word word word word.",
+    "hello": "Umbrella word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "bedroom",
+     "last": {
+      "at": "9:51",
+      "mood": "trouble"
+     },
+     "saw": [
+      "gus"
+     ],
+     "missed": {}
+    },
+    "lie": "last",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Bedroom word word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "bedroom"
+      }
+     },
+     "last": {
+      "line": "5:51 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "5:51",
+        "mood": "friendly"
+       }
+      }
+     },
+     "saw": {
+      "line": "Sal word word word word word word word word word word word word word.",
+      "claim": {
+       "saw": [
+        "gus"
+       ]
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Bedroom, word word word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETR",
+     "text": "Secretr word word word word word word word word word word word word word",
+     "proof": "NOTE"
+    }
+   },
+   "gus": {
+    "name": "Sal",
+    "job": "Word word word word word word",
+    "now": "kitchen",
+    "outfit": "landlord",
+    "intro": "Sal word word word word word word word word word word word word word word word.",
+    "hello": "Word word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "bedroom",
+     "last": {
+      "at": "9:31",
+      "mood": "friendly"
+     },
+     "saw": [],
+     "missed": {
+      "meera": "fast asleep"
+     }
+    },
+    "lie": "saw",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Bedroom word word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "bedroom"
+      }
+     },
+     "last": {
+      "line": "9:31 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "9:31",
+        "mood": "friendly"
+       }
+      }
+     },
+     "saw": {
+      "line": "Lenny word word word word word word word word word word word word word.",
+      "claim": {
+       "saw": [
+        "juan"
+       ]
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Bedroom, fast asleep word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETD",
+     "text": "Secretd word word word word word word word word word word word word word",
+     "proof": "WATCH"
+    }
+   },
+   "juan": {
+    "name": "Lenny",
+    "job": "Word word word word word word",
+    "now": "bedroom",
+    "outfit": "musician",
+    "intro": "Lenny word word word word word word word word word word word word word word word.",
+    "hello": "Guitar word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "lounge",
+     "last": {
+      "at": "8:56",
+      "mood": "trouble"
+     },
+     "saw": [],
+     "missed": {}
+    },
+    "lie": "where",
+    "hushed": true,
+    "says": {
+     "where": {
+      "line": "Bedroom word word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "bedroom"
+      }
+     },
+     "last": {
+      "line": "8:56 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "8:56",
+        "mood": "trouble"
+       }
+      }
+     },
+     "saw": {
+      "line": "Word word word word word word word word word word word word.",
+      "claim": {
+       "saw": []
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "Not in the Bedroom. Won't say where",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETP",
+     "text": "Secretp word word word word word word word word word word word word word",
+     "proof": "WEAPON_C"
+    }
+   }
+  },
+  "exhibits": {
+   "BODY": {
+    "kind": "body",
+    "name": "Hugo Bland",
+    "text": "One blow to the head left six thin lines side by side. He died on the spot. His watch stopped as he fell, at 11:01. In his pocket is a list. \"Winston: SECRETF. Peggy: SECRETR. Sal: SECRETD. Lenny: SECRETP.\"",
+    "killedIn": "lounge",
+    "room": "lounge",
+    "prop": "victim"
+   },
+   "NOTE": {
+    "kind": "lie",
+    "how": "note",
+    "breaks": "meera.last",
+    "name": "Hugo Bland's note",
+    "proof": "Told Peggy at 9:51",
+    "text": "A page of Hugo Bland's own diary. \"Told Peggy at 9:51. Peggy secretr word word word word word word word word word word.\"",
+    "so": "They last spoke at 9:51, not 5:51, and it was not friendly.",
+    "room": "bedroom",
+    "prop": "diary",
+    "line": "5:51 word word word word word word word word word word word word word word word word word."
+   },
+   "SPILL": {
+    "kind": "lie",
+    "how": "barrier",
+    "denies": "bedroom",
+    "breaks": "juan.where",
+    "name": "The spilled white paint",
+    "proof": "Only Sal and Peggy were on the far side",
+    "so": "Nobody got into the Bedroom in the dark, and Lenny was not in it.",
+    "text": "As the lights failed, a pot of white paint spilled right across the only way into the Bedroom. It has set without one footprint. Only Sal and Peggy were on the far side.",
+    "room": "bedroom",
+    "prop": "toolbox",
+    "line": "Bedroom word word word word word word word word word word word word word word word.",
+    "also": {
+     "emran.where": "So Winston was not where they say they were.",
+     "gus.saw": "Lenny was not there, so Sal can't have noticed them."
+    }
+   },
+   "STAMP": {
+    "kind": "lie",
+    "how": "stamp",
+    "denies": "bedroom",
+    "about": "emran",
+    "breaks": "emran.where",
+    "name": "The time stamp",
+    "places": {
+     "emran": "kitchen"
+    },
+    "proof": "Winston's, at 11:01",
+    "text": "A signing book with a clockwork stamp that prints the exact time beside every name. The last one is Winston's, at 11:01, in the dark.",
+    "so": "Winston was in the Kitchen in the dark, not the Bedroom.",
+    "room": "kitchen",
+    "prop": "ledger",
+    "line": "Bedroom word word word word word word word word word word word word word word word."
+   },
+   "WATCH": {
+    "kind": "lie",
+    "how": "recording",
+    "places": {
+     "gus": "bedroom",
+     "meera": "bedroom"
+    },
+    "name": "The recording",
+    "breaks": "gus.saw",
+    "proof": "Sal is snoring from start to finish",
+    "text": "A radio that was left recording picked up every sound in the Bedroom. At 11:01, Sal and Peggy are both there, and Sal is snoring from start to finish. Sal secretd word word word word word word word word word word.",
+    "so": "Sal slept straight through 11:01, and can't have noticed anybody.",
+    "room": "bedroom",
+    "prop": "radio",
+    "line": "Lenny word word word word word word word word word word word word word."
+   },
+   "WEAPON_A": {
+    "kind": "weapon",
+    "name": "The microphone",
+    "word": "microphone",
+    "guilty": "There is a red smear on it",
+    "clear": "It hangs from the ceiling, out of anybody's reach",
+    "text": "There is a red smear on it. It is only lipstick. It hangs from the ceiling, out of anybody's reach. Under it, a note. Winston secretf word word word word word word word word word word.",
+    "room": "lounge",
+    "prop": "microphone"
+   },
+   "WEAPON_B": {
+    "kind": "weapon",
+    "name": "The guitar",
+    "word": "guitar",
+    "guilty": "It has six steel strings",
+    "text": "It has six steel strings. It stands where everybody walks past it, and no key ever touched it.",
+    "room": "kitchen",
+    "prop": "guitar"
+   },
+   "WEAPON_C": {
+    "kind": "weapon",
+    "name": "The umbrella",
+    "word": "umbrella",
+    "guilty": "There is a red stain on it",
+    "clear": "Its handle snapped off last week, and only the cloth is left",
+    "text": "There is a red stain on it. It is only beetroot. Its handle snapped off last week, and only the cloth is left. Under it, a note. Lenny secretp word word word word word word word word word word.",
+    "room": "lounge",
+    "prop": "umbrella"
+   }
+  },
+  "near": {
+   "emran.last|BODY": "Winston may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "emran.where|WEAPON_A": "This is what Winston was hiding. It doesn't show where they were.",
+   "emran.last|WEAPON_A": "This shows a secret, but this answer is true. Which answer does it break?",
+   "emran.saw|WEAPON_A": "This shows a secret, but this answer is true. Which answer does it break?",
+   "emran.where|WATCH": "You can't hear Winston on it. But being quiet in the Bedroom proves nothing.",
+   "meera.where|WATCH": "This backs Peggy up: in the Bedroom at 11:01.",
+   "meera.saw|WATCH": "That's true. Sal was there.",
+   "meera.last|BODY": "Peggy may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "meera.where|NOTE": "This shows a secret, but this answer is true. Which answer does it break?",
+   "meera.saw|NOTE": "This shows a secret, but this answer is true. Which answer does it break?",
+   "gus.where|WATCH": "This backs Sal up: in the Bedroom at 11:01.",
+   "gus.last|BODY": "Sal may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "gus.last|WATCH": "This shows a secret, but this answer is true. Which answer does it break?",
+   "gus.saw|STAMP": "That is about Lenny. What shows that Sal can't have noticed anybody?",
+   "juan.last|BODY": "Lenny may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "juan.where|WEAPON_C": "This is what Lenny was hiding. It doesn't show where they were.",
+   "juan.last|WEAPON_C": "This shows a secret, but this answer is true. Which answer does it break?",
+   "juan.saw|WEAPON_C": "This shows a secret, but this answer is true. Which answer does it break?",
+   "juan.where|WATCH": "You can't hear Lenny on it. But being quiet in the Bedroom proves nothing."
+  },
+  "ending": {
+   "why": "secretp word word word word word word word word word word word word word",
+   "confession": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+   "explain": "The mark on Hugo Bland says it was the guitar, which anybody could have taken. Sal and Peggy were both in the Bedroom, and Winston was signing a book in the Kitchen. Lenny only had Sal's word for it, and Sal was asleep."
+  }
+ },
+ "moved": {
+  "format": 4,
+  "id": "palace-0",
+  "title": "word word word word word",
+  "tagline": "word word word word word word word word word word word word word word word word word word word word word word word word",
+  "world": "palace",
+  "pattern": "moved",
+  "nudge": "Look at the body again, then at the weapon. Was she really killed where she was found? Then an alibi may prove the opposite.",
+  "outside": "out in the palace courtyard",
+  "set": {
+   "entrancehall": {
+    "name": "Entrance Hall",
+    "wall": "teal",
+    "trim": "turmeric",
+    "floor": "brown",
+    "back": "portraits",
+    "furniture": [
+     "gate",
+     "armour",
+     "lamp",
+     "clocktall"
+    ],
+    "exit": true
+   },
+   "banquethall": {
+    "name": "Banquet Hall",
+    "wall": "plum",
+    "trim": "cream",
+    "floor": "navy",
+    "back": "curtains",
+    "furniture": [
+     "dinner",
+     "fireplace",
+     "piano"
+    ]
+   },
+   "throneroom": {
+    "name": "Throne Room",
+    "wall": "cream",
+    "trim": "leaf",
+    "floor": "sky",
+    "back": "panels",
+    "furniture": [
+     "mirror",
+     "plant",
+     "spotlight"
+    ]
+   }
+  },
+  "shut": true,
+  "film": {
+   "place": "Word word word word word word word word word word word word word word word word word word.",
+   "inside": "The only way out was locked from the inside at supper, and it stays locked. Five people are here.",
+   "victim": "This is Miss Coco Vale. Word word word word word word word word word word word word word word."
+  },
+  "victim": {
+   "name": "Miss Coco Vale",
+   "role": "A star, by her own account",
+   "look": "diva"
+  },
+  "moment": "11:16",
+  "scene": "banquethall",
+  "killer": "juan",
+  "weapon": "WEAPON_B",
+  "rooms": {
+   "entrancehall": "Entrance Hall",
+   "banquethall": "Banquet Hall",
+   "throneroom": "Throne Room"
+  },
+  "setup": "A small royal palace on a banquet night. Miss Coco Vale has written down a secret about each of the four people here, and at midnight she means to tell. At 11:14 the lights fail. At 11:20 they come back, and Miss Coco Vale is dead: Banquet Hall.",
+  "suspects": {
+   "meera": {
+    "name": "Beatrix",
+    "job": "Word word word word word word",
+    "now": "entrancehall",
+    "outfit": "butler",
+    "intro": "Beatrix word word word word word word word word word word word word word word word.",
+    "hello": "Vase word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "throneroom",
+     "last": {
+      "at": "10:11",
+      "mood": "friendly"
+     },
+     "saw": [],
+     "missed": {
+      "emran": "fast asleep"
+     }
+    },
+    "lie": "saw",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Throne Room word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "throneroom"
+      }
+     },
+     "last": {
+      "line": "10:11 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "10:11",
+        "mood": "friendly"
+       }
+      }
+     },
+     "saw": {
+      "line": "Winifred word word word word word word word word word word word word word.",
+      "claim": {
+       "saw": [
+        "nia"
+       ]
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Throne Room, fast asleep word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETF",
+     "text": "Secretf word word word word word word word word word word word word word",
+     "proof": "WATCH"
+    }
+   },
+   "juan": {
+    "name": "Percival",
+    "job": "Word word word word word word",
+    "now": "entrancehall",
+    "outfit": "guest",
+    "intro": "Percival word word word word word word word word word word word word word word word.",
+    "hello": "Statue word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "entrancehall",
+     "last": {
+      "at": "9:46",
+      "mood": "trouble"
+     },
+     "saw": [],
+     "missed": {}
+    },
+    "lie": "last",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Entrance Hall word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "entrancehall"
+      }
+     },
+     "last": {
+      "line": "5:46 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "5:46",
+        "mood": "friendly"
+       }
+      }
+     },
+     "saw": {
+      "line": "Word word word word word word word word word word word word.",
+      "claim": {
+       "saw": []
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Entrance Hall, word word word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETR",
+     "text": "Secretr word word word word word word word word word word word word word",
+     "proof": "NOTE"
+    }
+   },
+   "emran": {
+    "name": "Jasper",
+    "job": "Word word word word word word",
+    "now": "throneroom",
+    "outfit": "cook",
+    "intro": "Jasper word word word word word word word word word word word word word word word.",
+    "hello": "Word word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "throneroom",
+     "last": {
+      "at": "10:26",
+      "mood": "trouble"
+     },
+     "saw": [
+      "meera"
+     ],
+     "missed": {}
+    },
+    "lie": "saw",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Throne Room word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "throneroom"
+      }
+     },
+     "last": {
+      "line": "10:26 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "10:26",
+        "mood": "trouble"
+       }
+      }
+     },
+     "saw": {
+      "line": "Word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "saw": [
+        "smell"
+       ]
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Throne Room, word word word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETD",
+     "text": "Secretd word word word word word word word word word word word word word",
+     "proof": "SIGHT"
+    }
+   },
+   "nia": {
+    "name": "Winifred",
+    "job": "Word word word word word word",
+    "now": "banquethall",
+    "outfit": "guard",
+    "intro": "Winifred word word word word word word word word word word word word word word word.",
+    "hello": "Handbell word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "banquethall",
+     "last": {
+      "at": "9:36",
+      "mood": "trouble"
+     },
+     "saw": [],
+     "missed": {}
+    },
+    "lie": "where",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Throne Room word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "throneroom"
+      }
+     },
+     "last": {
+      "line": "9:36 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "9:36",
+        "mood": "trouble"
+       }
+      }
+     },
+     "saw": {
+      "line": "Dragged word word word word word word word word word word word word word word word.",
+      "claim": {
+       "saw": []
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Banquet Hall, word word word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETP",
+     "text": "Secretp word word word word word word word word word word word word word",
+     "proof": "STAMP"
+    }
+   }
+  },
+  "exhibits": {
+   "BODY": {
+    "kind": "body",
+    "name": "Miss Coco Vale",
+    "text": "One blow to the head left half a circle, thin and deep. Her heels are scraped, and the glass of her watch is missing. The watch stopped at 11:16. In her pocket is a list. \"Beatrix: SECRETF. Percival: SECRETR. Jasper: SECRETD. Winifred: SECRETP.\"",
+    "room": "banquethall",
+    "prop": "victim"
+   },
+   "NOTE": {
+    "kind": "lie",
+    "how": "note",
+    "breaks": "juan.last",
+    "name": "Miss Coco Vale's note",
+    "proof": "Told Percival at 9:46",
+    "text": "A page of Miss Coco Vale's own diary. \"Told Percival at 9:46. Percival secretr word word word word word word word word word word.\"",
+    "so": "They last spoke at 9:46, not 5:46, and it was not friendly.",
+    "room": "entrancehall",
+    "prop": "diary",
+    "line": "5:46 word word word word word word word word word word word word word word word word word."
+   },
+   "SIGHT": {
+    "kind": "lie",
+    "how": "state",
+    "breaks": "emran.saw",
+    "name": "The letter",
+    "proof": "A doctor's letter from this week: Jasper has lost all sense of smell, and it may never come back",
+    "text": "A doctor's letter from this week: Jasper has lost all sense of smell, and it may never come back. With it is a scrap of paper. Jasper secretd word word word word word word word word word word.",
+    "so": "So Jasper made it up.",
+    "room": "banquethall",
+    "prop": "letter",
+    "line": "Word word word word word word word word word word word word word word word word."
+   },
+   "STAMP": {
+    "kind": "lie",
+    "how": "stamp",
+    "denies": "throneroom",
+    "about": "nia",
+    "breaks": "nia.where",
+    "name": "The time stamp",
+    "places": {
+     "nia": "banquethall",
+     "juan": "entrancehall"
+    },
+    "twin": "entrancehall",
+    "proof": "at 11:16 it took Winifred's",
+    "text": "A clockwork box that stamps the exact time on every slip of paper posted in it. In the dark at 11:16 it took Winifred's. Its twin in the Entrance Hall took Percival's, the same minute. Beside it: Winifred secretp word word word word word word word word word word.",
+    "so": "Winifred was in the Banquet Hall in the dark, not the Throne Room.",
+    "room": "banquethall",
+    "prop": "collection",
+    "line": "Throne Room word word word word word word word word word word word word word word.",
+    "also": {
+     "meera.saw": "Winifred was not there, so Beatrix can't have noticed them."
+    }
+   },
+   "WATCH": {
+    "kind": "lie",
+    "how": "recording",
+    "places": {
+     "meera": "throneroom",
+     "emran": "throneroom"
+    },
+    "name": "The recording",
+    "breaks": "meera.saw",
+    "proof": "Beatrix is snoring from start to finish",
+    "text": "Somebody pressed Record on the Throne Room radio by mistake, and it never stopped. At 11:16, Beatrix and Jasper are both there, and Beatrix is snoring from start to finish. Beatrix secretf word word word word word word word word word word.",
+    "so": "Beatrix slept straight through 11:16, and can't have noticed anybody.",
+    "room": "throneroom",
+    "prop": "radio",
+    "line": "Winifred word word word word word word word word word word word word word."
+   },
+   "WEAPON_A": {
+    "kind": "weapon",
+    "name": "The vase",
+    "word": "vase",
+    "guilty": "There is a crack on it",
+    "clear": "It is full of water and flowers, and not a petal has dropped",
+    "text": "There is a crack on it. It is only an old one, older than the wallpaper. It is full of water and flowers, and not a petal has dropped.",
+    "room": "banquethall",
+    "prop": "vase"
+   },
+   "WEAPON_B": {
+    "kind": "weapon",
+    "name": "The handbell",
+    "word": "handbell",
+    "guilty": "It has a thin heavy rim",
+    "killedIn": "entrancehall",
+    "text": "It has a thin heavy rim. It stands where everybody walks past it, and no key ever touched it. Under it is the missing glass from Miss Coco Vale's watch.",
+    "room": "entrancehall",
+    "prop": "handbell"
+   },
+   "WEAPON_C": {
+    "kind": "weapon",
+    "name": "The statue",
+    "word": "statue",
+    "guilty": "There is a red smear on it",
+    "clear": "It is wearing a paper hat from lunch, still perfectly straight",
+    "text": "There is a red smear on it. It is only nail varnish. It is wearing a paper hat from lunch, still perfectly straight.",
+    "room": "throneroom",
+    "prop": "statue"
+   }
+  },
+  "near": {
+   "meera.where|WATCH": "This backs Beatrix up: in the Throne Room at 11:16.",
+   "meera.last|BODY": "Beatrix may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "meera.last|WATCH": "This shows a secret, but this answer is true. Which answer does it break?",
+   "juan.where|STAMP": "This backs Percival up: in the Entrance Hall at 11:16.",
+   "juan.last|BODY": "Percival may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "juan.where|NOTE": "This shows a secret, but this answer is true. Which answer does it break?",
+   "juan.saw|NOTE": "This shows a secret, but this answer is true. Which answer does it break?",
+   "emran.where|WATCH": "This backs Jasper up: in the Throne Room at 11:16.",
+   "emran.last|BODY": "Jasper may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "emran.where|SIGHT": "This shows a secret, but this answer is true. Which answer does it break?",
+   "emran.last|SIGHT": "This shows a secret, but this answer is true. Which answer does it break?",
+   "emran.saw|WATCH": "It shows who was there, but not what they saw or heard.",
+   "nia.last|BODY": "Winifred may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "nia.last|STAMP": "This shows a secret, but this answer is true. Which answer does it break?",
+   "nia.saw|STAMP": "This shows a secret, but this answer is true. Which answer does it break?",
+   "nia.where|WATCH": "You can't hear Winifred on it. But being quiet in the Throne Room proves nothing."
+  },
+  "ending": {
+   "why": "secretr word word word word word word word word word word word word word",
+   "confession": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+   "explain": "The mark on Miss Coco Vale says it was the handbell, and the glass from the watch lay under it. So Miss Coco Vale died in the Entrance Hall and was dragged to the Banquet Hall. Winifred was in the Banquet Hall at the time, Beatrix and Jasper in the Throne Room. Percival had a perfect alibi: in the Entrance Hall, with the time stamped on it."
+  }
+ },
+ "early": {
+  "format": 4,
+  "id": "oasis-0",
+  "title": "word word word word word",
+  "tagline": "word word word word word word word word word word word word word word word word word word word word word word word word",
+  "world": "oasis",
+  "pattern": "early",
+  "nudge": "Read the repair ticket on that watch. What time was it really?",
+  "outside": "out at the oasis",
+  "set": {
+   "lobby": {
+    "name": "Lobby",
+    "wall": "cream",
+    "trim": "brown",
+    "floor": "chilli",
+    "back": "canvas",
+    "furniture": [
+     "gate",
+     "lamp",
+     "mirror",
+     "plant"
+    ],
+    "exit": true
+   },
+   "kitchen": {
+    "name": "Kitchen",
+    "wall": "leaf",
+    "trim": "cream",
+    "floor": "chilli",
+    "back": "panels",
+    "furniture": [
+     "stove",
+     "fridge",
+     "sink"
+    ]
+   },
+   "patio": {
+    "name": "Patio",
+    "wall": "sky",
+    "trim": "navy",
+    "floor": "plum",
+    "back": "nightsky",
+    "furniture": [
+     "palm",
+     "campfire",
+     "parasol"
+    ]
+   }
+  },
+  "shut": true,
+  "film": {
+   "place": "Word word word word word word word word word word word word word word word word word word.",
+   "inside": "The only way out was locked from the inside at supper, and it stays locked. Five people are here.",
+   "victim": "This is Miss Coco Vale. Word word word word word word word word word word word word word word."
+  },
+  "victim": {
+   "name": "Miss Coco Vale",
+   "role": "A star, by her own account",
+   "look": "diva"
+  },
+  "moment": "9:11",
+  "scene": "patio",
+  "killer": "otto",
+  "weapon": "WEAPON_B",
+  "rooms": {
+   "lobby": "Lobby",
+   "kitchen": "Kitchen",
+   "patio": "Patio"
+  },
+  "setup": "A desert inn by an oasis. Miss Coco Vale has written down a secret about each of the four people here, and at midnight she means to tell. At 8:49 the lights fail. At 9:15 they come back, and Miss Coco Vale is dead: Patio.",
+  "suspects": {
+   "emran": {
+    "name": "Zubin",
+    "job": "Word word word word word word",
+    "now": "patio",
+    "outfit": "traveller",
+    "intro": "Zubin word word word word word word word word word word word word word word word.",
+    "hello": "Guitar word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "kitchen",
+     "last": {
+      "at": "8:26",
+      "mood": "trouble"
+     },
+     "saw": [
+      "nia"
+     ],
+     "missed": {
+      "otto": "too busy to look round"
+     }
+    },
+    "lie": "saw",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Kitchen word word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "kitchen"
+      }
+     },
+     "last": {
+      "line": "8:26 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "8:26",
+        "mood": "trouble"
+       }
+      }
+     },
+     "saw": {
+      "line": "Word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "saw": [
+        "light"
+       ]
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Kitchen, word word word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETF",
+     "text": "Secretf word word word word word word word word word word word word word",
+     "proof": "SIGHT"
+    }
+   },
+   "otto": {
+    "name": "Karim",
+    "job": "Word word word word word word",
+    "now": "lobby",
+    "outfit": "guide",
+    "intro": "Karim word word word word word word word word word word word word word word word.",
+    "hello": "Candlestick word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "kitchen",
+     "last": {
+      "at": "7:26",
+      "mood": "trouble"
+     },
+     "saw": [
+      "emran"
+     ],
+     "missed": {
+      "nia": "too busy to look round"
+     }
+    },
+    "lie": "last",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Kitchen word word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "kitchen"
+      }
+     },
+     "last": {
+      "line": "3:26 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "3:26",
+        "mood": "friendly"
+       }
+      }
+     },
+     "saw": {
+      "line": "Zubin word word word word word word word word word word word word word.",
+      "claim": {
+       "saw": [
+        "emran"
+       ]
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Kitchen, word word word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETR",
+     "text": "Secretr word word word word word word word word word word word word word",
+     "proof": "NOTE"
+    }
+   },
+   "nia": {
+    "name": "Leila",
+    "job": "Word word word word word word",
+    "now": "kitchen",
+    "outfit": "barkeep",
+    "intro": "Leila word word word word word word word word word word word word word word word.",
+    "hello": "Word word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "kitchen",
+     "last": {
+      "at": "8:11",
+      "mood": "friendly"
+     },
+     "saw": [],
+     "missed": {
+      "emran": "too busy to look round",
+      "otto": "too busy to look round"
+     }
+    },
+    "lie": "where",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Lobby word word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "lobby"
+      }
+     },
+     "last": {
+      "line": "8:11 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "8:11",
+        "mood": "friendly"
+       }
+      }
+     },
+     "saw": {
+      "line": "Word word word word word word word word word word word word.",
+      "claim": {
+       "saw": []
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Kitchen, word word word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETD",
+     "text": "Secretd word word word word word word word word word word word word word",
+     "proof": "WATCH"
+    }
+   },
+   "bob": {
+    "name": "Tariq",
+    "job": "Word word word word word word",
+    "now": "lobby",
+    "outfit": "cook",
+    "intro": "Tariq word word word word word word word word word word word word word word word.",
+    "hello": "Vase word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "lobby",
+     "last": {
+      "at": "8:21",
+      "mood": "trouble"
+     },
+     "saw": [],
+     "missed": {}
+    },
+    "lie": "where",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Kitchen word word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "kitchen"
+      }
+     },
+     "last": {
+      "line": "8:21 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "8:21",
+        "mood": "trouble"
+       }
+      }
+     },
+     "saw": {
+      "line": "Word word word word word word word word word word word word.",
+      "claim": {
+       "saw": []
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Lobby, word word word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETP",
+     "text": "Secretp word word word word word word word word word word word word word",
+     "proof": "STAMP"
+    }
+   }
+  },
+  "exhibits": {
+   "BODY": {
+    "kind": "body",
+    "name": "Miss Coco Vale",
+    "text": "One blow to the head left a curved cut and a flake of blue glaze. She died on the spot. Her watch stopped as she fell, at 9:11. A repair ticket on the strap says: RUNS 20 MINUTES FAST. In her pocket is a list. \"Zubin: SECRETF. Karim: SECRETR. Leila: SECRETD. Tariq: SECRETP.\"",
+    "killedIn": "patio",
+    "reallyAt": "8:51",
+    "room": "patio",
+    "prop": "victim"
+   },
+   "NOTE": {
+    "kind": "lie",
+    "how": "note",
+    "breaks": "otto.last",
+    "name": "Miss Coco Vale's note",
+    "proof": "Told Karim at 7:26",
+    "text": "A page of Miss Coco Vale's own diary. \"Told Karim at 7:26. Karim secretr word word word word word word word word word word.\"",
+    "so": "They last spoke at 7:26, not 3:26, and it was not friendly.",
+    "room": "kitchen",
+    "prop": "diary",
+    "line": "3:26 word word word word word word word word word word word word word word word word word."
+   },
+   "SIGHT": {
+    "kind": "lie",
+    "how": "state",
+    "breaks": "emran.saw",
+    "name": "The toolbox",
+    "proof": "The only torch in the building is locked in the toolbox, with its batteries out",
+    "text": "The only torch in the building is locked in the toolbox, with its batteries out. With it is a scrap of paper. Zubin secretf word word word word word word word word word word.",
+    "so": "So Zubin made it up.",
+    "room": "patio",
+    "prop": "toolbox",
+    "line": "Word word word word word word word word word word word word word word word word."
+   },
+   "STAMP": {
+    "kind": "lie",
+    "how": "stamp",
+    "denies": "kitchen",
+    "about": "bob",
+    "breaks": "bob.where",
+    "name": "The time stamp",
+    "places": {
+     "bob": "lobby"
+    },
+    "earlier": {
+     "bob": "lobby"
+    },
+    "proof": "Tariq's is there at 8:51, and again at 9:11",
+    "text": "A clockwork box that stamps the exact time on every slip of paper posted in it. Tariq's is there at 8:51, and again at 9:11. Beside it: Tariq secretp word word word word word word word word word word.",
+    "so": "Tariq was in the Lobby in the dark, not the Kitchen.",
+    "room": "lobby",
+    "prop": "collection",
+    "line": "Kitchen word word word word word word word word word word word word word word word."
+   },
+   "WATCH": {
+    "kind": "lie",
+    "how": "camera",
+    "places": {
+     "nia": "kitchen",
+     "emran": "kitchen",
+     "otto": "kitchen"
+    },
+    "name": "The camera",
+    "breaks": "nia.where",
+    "denies": "kitchen",
+    "proof": "At 9:11, Leila, Zubin and Karim are all there",
+    "earlier": {
+     "nia": "kitchen",
+     "emran": "kitchen"
+    },
+    "so": "Leila was in the Kitchen, not the Lobby.",
+    "text": "The Kitchen has a camera against thieves, and it can see in the dark. At 9:11, Leila, Zubin and Karim are all there. Leila and Zubin came in at 8:35. Karim came in at 9:00. Leila secretd word word word word word word word word word word.",
+    "room": "kitchen",
+    "prop": "camera",
+    "line": "Lobby word word word word word word word word word word word word word word word.",
+    "also": {
+     "bob.where": "So Tariq was not where they say they were."
+    }
+   },
+   "WEAPON_A": {
+    "kind": "weapon",
+    "name": "The guitar",
+    "word": "guitar",
+    "guilty": "There is a red smear on it",
+    "clear": "It has no strings at all, and one hit would have smashed it",
+    "text": "There is a red smear on it. It is only jam. It has no strings at all, and one hit would have smashed it.",
+    "room": "lobby",
+    "prop": "guitar"
+   },
+   "WEAPON_B": {
+    "kind": "weapon",
+    "name": "The vase",
+    "word": "vase",
+    "guilty": "It has a chipped blue rim",
+    "text": "It has a chipped blue rim. It lies out in the open, where anybody could pick it up.",
+    "room": "patio",
+    "prop": "vase"
+   },
+   "WEAPON_C": {
+    "kind": "weapon",
+    "name": "The candlestick",
+    "word": "candlestick",
+    "guilty": "There is a red smear on it",
+    "clear": "Its candle has burned all night without spilling, so it never moved",
+    "text": "There is a red smear on it. It is only candle wax. Its candle has burned all night without spilling, so it never moved.",
+    "room": "kitchen",
+    "prop": "candlestick"
+   }
+  },
+  "near": {
+   "emran.where|WATCH": "This backs Zubin up: in the Kitchen at 9:11.",
+   "emran.last|BODY": "Zubin may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "emran.where|SIGHT": "This shows a secret, but this answer is true. Which answer does it break?",
+   "emran.last|SIGHT": "This shows a secret, but this answer is true. Which answer does it break?",
+   "emran.saw|WATCH": "It shows who was there, but not what they saw or heard.",
+   "otto.where|WATCH": "This backs Karim up: in the Kitchen at 9:11.",
+   "otto.saw|WATCH": "That's true. Zubin was there.",
+   "otto.last|BODY": "Karim may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "otto.where|NOTE": "This shows a secret, but this answer is true. Which answer does it break?",
+   "otto.saw|NOTE": "This shows a secret, but this answer is true. Which answer does it break?",
+   "nia.last|BODY": "Leila may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "nia.last|WATCH": "This shows a secret, but this answer is true. Which answer does it break?",
+   "nia.saw|WATCH": "This shows a secret, but this answer is true. Which answer does it break?",
+   "bob.last|BODY": "Tariq may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "bob.last|STAMP": "This shows a secret, but this answer is true. Which answer does it break?",
+   "bob.saw|STAMP": "This shows a secret, but this answer is true. Which answer does it break?"
+  },
+  "ending": {
+   "why": "secretr word word word word word word word word word word word word word",
+   "confession": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+   "explain": "The mark on Miss Coco Vale says it was the vase. The watch said 9:11, but it runs 20 minutes fast, so Miss Coco Vale died at 8:51. The others were all seen at that minute. Karim only walked into the Kitchen at 9:00."
+  }
+ },
+ "stain": {
+  "format": 4,
+  "id": "palace-0",
+  "title": "word word word word word",
+  "tagline": "word word word word word word word word word word word word word word word word word word word word word word word word",
+  "world": "palace",
+  "pattern": "stain",
+  "nudge": "Whoever swung that weapon got something on their hands. Who else has it?",
+  "outside": "out in the palace courtyard",
+  "set": {
+   "entrancehall": {
+    "name": "Entrance Hall",
+    "wall": "teal",
+    "trim": "turmeric",
+    "floor": "brown",
+    "back": "portraits",
+    "furniture": [
+     "gate",
+     "armour",
+     "lamp",
+     "clocktall"
+    ],
+    "exit": true
+   },
+   "banquethall": {
+    "name": "Banquet Hall",
+    "wall": "plum",
+    "trim": "cream",
+    "floor": "navy",
+    "back": "curtains",
+    "furniture": [
+     "dinner",
+     "fireplace",
+     "piano"
+    ]
+   },
+   "throneroom": {
+    "name": "Throne Room",
+    "wall": "cream",
+    "trim": "leaf",
+    "floor": "sky",
+    "back": "panels",
+    "furniture": [
+     "mirror",
+     "plant",
+     "spotlight"
+    ]
+   }
+  },
+  "shut": false,
+  "film": {
+   "place": "Word word word word word word word word word word word word word word word word word word.",
+   "inside": "There are five people here tonight. Soon there will be four.",
+   "victim": "This is Miss Coco Vale. Word word word word word word word word word word word word word word."
+  },
+  "victim": {
+   "name": "Miss Coco Vale",
+   "role": "A star, by her own account",
+   "look": "diva"
+  },
+  "moment": "11:38",
+  "scene": "banquethall",
+  "killer": "juan",
+  "weapon": "WEAPON_B",
+  "rooms": {
+   "entrancehall": "Entrance Hall",
+   "banquethall": "Banquet Hall",
+   "throneroom": "Throne Room"
+  },
+  "setup": "A small royal palace on a banquet night. Miss Coco Vale has written down a secret about each of the four people here, and at midnight she means to tell. At 11:36 the lights fail. At 11:42 they come back, and Miss Coco Vale is dead: Banquet Hall.",
+  "suspects": {
+   "meera": {
+    "name": "Beatrix",
+    "job": "Word word word word word word",
+    "now": "entrancehall",
+    "outfit": "butler",
+    "intro": "Beatrix word word word word word word word word word word word word word word word.",
+    "hello": "Vase word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "throneroom",
+     "last": {
+      "at": "10:13",
+      "mood": "friendly"
+     },
+     "saw": [],
+     "missed": {
+      "emran": "fast asleep"
+     }
+    },
+    "lie": "saw",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Throne Room word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "throneroom"
+      }
+     },
+     "last": {
+      "line": "10:13 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "10:13",
+        "mood": "friendly"
+       }
+      }
+     },
+     "saw": {
+      "line": "Winifred word word word word word word word word word word word word word.",
+      "claim": {
+       "saw": [
+        "nia"
+       ]
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Throne Room, fast asleep word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETF",
+     "text": "Secretf word word word word word word word word word word word word word",
+     "proof": "WATCH"
+    }
+   },
+   "juan": {
+    "name": "Percival",
+    "job": "Word word word word word word",
+    "now": "entrancehall",
+    "outfit": "guest",
+    "intro": "Percival word word word word word word word word word word word word word word word.",
+    "hello": "Statue word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "banquethall",
+     "last": {
+      "at": "10:33",
+      "mood": "trouble"
+     },
+     "saw": [],
+     "missed": {}
+    },
+    "lie": "where",
+    "hushed": true,
+    "says": {
+     "where": {
+      "line": "Out in the palace courtyard word word word word word word word word word word word.",
+      "claim": {
+       "at": "outside"
+      }
+     },
+     "last": {
+      "line": "10:33 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "10:33",
+        "mood": "trouble"
+       }
+      }
+     },
+     "saw": {
+      "line": "Word word word word word word word word word word word word.",
+      "claim": {
+       "saw": []
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "Not out in the palace courtyard. Won't say where",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETR",
+     "text": "Secretr word word word word word word word word word word word word word",
+     "proof": "WEAPON_C"
+    }
+   },
+   "emran": {
+    "name": "Jasper",
+    "job": "Word word word word word word",
+    "now": "throneroom",
+    "outfit": "cook",
+    "intro": "Jasper word word word word word word word word word word word word word word word.",
+    "hello": "Word word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "throneroom",
+     "last": {
+      "at": "9:38",
+      "mood": "trouble"
+     },
+     "saw": [
+      "meera"
+     ],
+     "missed": {}
+    },
+    "lie": "last",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Throne Room word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "throneroom"
+      }
+     },
+     "last": {
+      "line": "5:38 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "5:38",
+        "mood": "friendly"
+       }
+      }
+     },
+     "saw": {
+      "line": "Beatrix word word word word word word word word word word word word word.",
+      "claim": {
+       "saw": [
+        "meera"
+       ]
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Throne Room, word word word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETC",
+     "text": "Secretc word word word word word word word word word word word word word",
+     "proof": "NOTE"
+    }
+   },
+   "nia": {
+    "name": "Winifred",
+    "job": "Word word word word word word",
+    "now": "banquethall",
+    "outfit": "guard",
+    "intro": "Winifred word word word word word word word word word word word word word word word.",
+    "hello": "Handbell word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "entrancehall",
+     "last": {
+      "at": "10:48",
+      "mood": "trouble"
+     },
+     "saw": [],
+     "missed": {}
+    },
+    "lie": "where",
+    "hushed": true,
+    "says": {
+     "where": {
+      "line": "Throne Room the whole time word word word word word word word word word word word.",
+      "claim": {
+       "at": "throneroom"
+      }
+     },
+     "last": {
+      "line": "10:48 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "10:48",
+        "mood": "trouble"
+       }
+      }
+     },
+     "saw": {
+      "line": "Word word word word word word word word word word word word.",
+      "claim": {
+       "saw": []
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "Not in the Throne Room. Won't say where",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETO",
+     "text": "Secreto word word word word word word word word word word word word word",
+     "proof": "WEAPON_A"
+    }
+   }
+  },
+  "exhibits": {
+   "BODY": {
+    "kind": "body",
+    "name": "Miss Coco Vale",
+    "text": "One blow to the head left half a circle, thin and deep. She died on the spot. Her watch stopped as she fell, at 11:38. In her pocket is a list. \"Beatrix: SECRETF. Percival: SECRETR. Jasper: SECRETC. Winifred: SECRETO.\"",
+    "killedIn": "banquethall",
+    "room": "banquethall",
+    "prop": "victim"
+   },
+   "DOOR": {
+    "kind": "lie",
+    "how": "barrier",
+    "closed": true,
+    "denies": "outside",
+    "breaks": "juan.where",
+    "name": "The way out",
+    "proof": "The mud at the only gate is soft from the rain, and there is not one footprint in it",
+    "text": "The mud at the only gate is soft from the rain, and there is not one footprint in it.",
+    "so": "Nobody has gone out, and nobody has come in. Percival was inside.",
+    "room": "entrancehall",
+    "prop": "gate",
+    "line": "Out in the palace courtyard word word word word word word word word word word word."
+   },
+   "NOTE": {
+    "kind": "lie",
+    "how": "note",
+    "breaks": "emran.last",
+    "name": "Miss Coco Vale's note",
+    "proof": "Told Jasper at 9:38",
+    "text": "A page of Miss Coco Vale's own diary. \"Told Jasper at 9:38. Jasper secretc word word word word word word word word word word.\"",
+    "so": "They last spoke at 9:38, not 5:38, and it was not friendly.",
+    "room": "entrancehall",
+    "prop": "diary",
+    "line": "5:38 word word word word word word word word word word word word word word word word word."
+   },
+   "STAMP": {
+    "kind": "lie",
+    "how": "stamp",
+    "denies": "throneroom",
+    "about": "nia",
+    "breaks": "nia.where",
+    "name": "The time stamp",
+    "proof": "Winifred's, at 11:40",
+    "text": "A clockwork box that stamps the exact time on every slip of paper posted in it. The last one is Winifred's, at 11:40, while the lights were still out.",
+    "so": "Winifred was in the Entrance Hall in the dark, not the Throne Room.",
+    "room": "entrancehall",
+    "prop": "collection",
+    "line": "Throne Room the whole time word word word word word word word word word word word.",
+    "also": {
+     "meera.saw": "Winifred was not there, so Beatrix can't have noticed them."
+    }
+   },
+   "WATCH": {
+    "kind": "lie",
+    "how": "recording",
+    "places": {
+     "meera": "throneroom",
+     "emran": "throneroom"
+    },
+    "name": "The recording",
+    "breaks": "meera.saw",
+    "proof": "Beatrix is snoring from start to finish",
+    "text": "Somebody pressed Record on the Throne Room radio by mistake, and it never stopped. At 11:38, Beatrix and Jasper are both there, and Beatrix is snoring from start to finish. Beatrix secretf word word word word word word word word word word.",
+    "so": "Beatrix slept straight through 11:38, and can't have noticed anybody.",
+    "room": "throneroom",
+    "prop": "radio",
+    "line": "Winifred word word word word word word word word word word word word word."
+   },
+   "WEAPON_A": {
+    "kind": "weapon",
+    "name": "The vase",
+    "word": "vase",
+    "guilty": "There is a crack on it",
+    "clear": "It is full of water and flowers, and not a petal has dropped",
+    "stained": {
+     "nia": "green paint"
+    },
+    "text": "There is a crack on it. It is only an old one, older than the wallpaper. It is full of water and flowers, and not a petal has dropped. Under it, a note. Winifred secreto word word word word word word word word word word. Beside it: Winifred's handkerchief, wet with green paint.",
+    "room": "banquethall",
+    "prop": "vase"
+   },
+   "WEAPON_B": {
+    "kind": "weapon",
+    "name": "The handbell",
+    "word": "handbell",
+    "guilty": "It has a thin heavy rim",
+    "stain": "yellow mustard",
+    "text": "It has a thin heavy rim. It stands where everybody walks past it, and no key ever touched it. It is wet with yellow mustard where you would hold it, so whoever swung it got some on their hands.",
+    "room": "banquethall",
+    "prop": "handbell"
+   },
+   "WEAPON_C": {
+    "kind": "weapon",
+    "name": "The statue",
+    "word": "statue",
+    "guilty": "There is a red smear on it",
+    "clear": "It is wearing a paper hat from lunch, still perfectly straight",
+    "stained": {
+     "juan": "yellow mustard"
+    },
+    "text": "There is a red smear on it. It is only nail varnish. It is wearing a paper hat from lunch, still perfectly straight. Under it, a note. Percival secretr word word word word word word word word word word. Beside it: Percival's handkerchief, wet with yellow mustard.",
+    "room": "throneroom",
+    "prop": "statue"
+   }
+  },
+  "near": {
+   "meera.where|WATCH": "This backs Beatrix up: in the Throne Room at 11:38.",
+   "meera.last|BODY": "Beatrix may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "meera.last|WATCH": "This shows a secret, but this answer is true. Which answer does it break?",
+   "juan.where|WEAPON_C": "That is a mess Percival got into somewhere. It doesn't show a place. What else is wet?",
+   "juan.last|BODY": "Percival may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "juan.last|WEAPON_C": "This shows a secret, but this answer is true. Which answer does it break?",
+   "juan.saw|WEAPON_C": "This shows a secret, but this answer is true. Which answer does it break?",
+   "emran.where|WATCH": "This backs Jasper up: in the Throne Room at 11:38.",
+   "emran.saw|WATCH": "That's true. Beatrix was there.",
+   "emran.last|BODY": "Jasper may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "emran.where|NOTE": "This shows a secret, but this answer is true. Which answer does it break?",
+   "emran.saw|NOTE": "This shows a secret, but this answer is true. Which answer does it break?",
+   "nia.where|WEAPON_A": "That is a mess Winifred got into somewhere. It doesn't show a place. What else is wet?",
+   "nia.last|BODY": "Winifred may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "nia.last|WEAPON_A": "This shows a secret, but this answer is true. Which answer does it break?",
+   "nia.saw|WEAPON_A": "This shows a secret, but this answer is true. Which answer does it break?",
+   "nia.where|WATCH": "You can't hear Winifred on it. But being quiet in the Throne Room proves nothing."
+  },
+  "ending": {
+   "why": "secretr word word word word word word word word word word word word word",
+   "confession": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+   "explain": "The mark on Miss Coco Vale says it was the handbell. Its handle was wet with yellow mustard, and so was Percival's handkerchief. Winifred's had only green paint on it. Beatrix and Jasper were both in the Throne Room. Winifred was in the Entrance Hall, word word word word word word word word."
+  }
+ },
+ "code": {
+  "format": 4,
+  "id": "palace-0",
+  "title": "word word word word word",
+  "tagline": "word word word word word word word word word word word word word word word word word word word word word word word word",
+  "world": "palace",
+  "pattern": "code",
+  "nudge": "The weapon was lent to a code name. Whose secret goes with that name?",
+  "outside": "out in the palace courtyard",
+  "set": {
+   "entrancehall": {
+    "name": "Entrance Hall",
+    "wall": "teal",
+    "trim": "turmeric",
+    "floor": "brown",
+    "back": "portraits",
+    "furniture": [
+     "gate",
+     "armour",
+     "lamp",
+     "clocktall"
+    ],
+    "exit": true
+   },
+   "banquethall": {
+    "name": "Banquet Hall",
+    "wall": "plum",
+    "trim": "cream",
+    "floor": "navy",
+    "back": "curtains",
+    "furniture": [
+     "dinner",
+     "fireplace",
+     "piano"
+    ]
+   },
+   "throneroom": {
+    "name": "Throne Room",
+    "wall": "cream",
+    "trim": "leaf",
+    "floor": "sky",
+    "back": "panels",
+    "furniture": [
+     "mirror",
+     "plant",
+     "spotlight"
+    ]
+   }
+  },
+  "shut": false,
+  "film": {
+   "place": "Word word word word word word word word word word word word word word word word word word.",
+   "inside": "There are five people here tonight. Soon there will be four.",
+   "victim": "This is Miss Coco Vale. Word word word word word word word word word word word word word word."
+  },
+  "victim": {
+   "name": "Miss Coco Vale",
+   "role": "A star, by her own account",
+   "look": "diva"
+  },
+  "moment": "11:38",
+  "scene": "banquethall",
+  "killer": "juan",
+  "weapon": "WEAPON_B",
+  "rooms": {
+   "entrancehall": "Entrance Hall",
+   "banquethall": "Banquet Hall",
+   "throneroom": "Throne Room"
+  },
+  "setup": "A small royal palace on a banquet night. Miss Coco Vale has written down a secret about each of the four people here, and at midnight she means to tell. At 11:36 the lights fail. At 11:42 they come back, and Miss Coco Vale is dead: Banquet Hall.",
+  "suspects": {
+   "meera": {
+    "name": "Beatrix",
+    "job": "Word word word word word word",
+    "now": "entrancehall",
+    "outfit": "butler",
+    "intro": "Beatrix word word word word word word word word word word word word word word word.",
+    "hello": "Vase word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "throneroom",
+     "last": {
+      "at": "10:13",
+      "mood": "friendly"
+     },
+     "saw": [],
+     "missed": {
+      "emran": "fast asleep"
+     }
+    },
+    "lie": "saw",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Throne Room word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "throneroom"
+      }
+     },
+     "last": {
+      "line": "10:13 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "10:13",
+        "mood": "friendly"
+       }
+      }
+     },
+     "saw": {
+      "line": "Winifred word word word word word word word word word word word word word.",
+      "claim": {
+       "saw": [
+        "nia"
+       ]
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Throne Room, fast asleep word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETF",
+     "text": "Secretf word word word word word word word word word word word word word",
+     "proof": "WATCH"
+    }
+   },
+   "juan": {
+    "name": "Percival",
+    "job": "Word word word word word word",
+    "now": "entrancehall",
+    "outfit": "guest",
+    "intro": "Percival word word word word word word word word word word word word word word word.",
+    "hello": "Statue word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "banquethall",
+     "last": {
+      "at": "10:33",
+      "mood": "trouble"
+     },
+     "saw": [],
+     "missed": {}
+    },
+    "lie": "where",
+    "hushed": true,
+    "says": {
+     "where": {
+      "line": "Out in the palace courtyard word word word word word word word word word word word.",
+      "claim": {
+       "at": "outside"
+      }
+     },
+     "last": {
+      "line": "10:33 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "10:33",
+        "mood": "trouble"
+       }
+      }
+     },
+     "saw": {
+      "line": "Word word word word word word word word word word word word.",
+      "claim": {
+       "saw": []
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "Not out in the palace courtyard. Won't say where",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETR",
+     "text": "Secretr word word word word word word word word word word word word word",
+     "proof": "WEAPON_C"
+    }
+   },
+   "emran": {
+    "name": "Jasper",
+    "job": "Word word word word word word",
+    "now": "throneroom",
+    "outfit": "cook",
+    "intro": "Jasper word word word word word word word word word word word word word word word.",
+    "hello": "Word word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "throneroom",
+     "last": {
+      "at": "9:38",
+      "mood": "trouble"
+     },
+     "saw": [
+      "meera"
+     ],
+     "missed": {}
+    },
+    "lie": "last",
+    "hushed": false,
+    "says": {
+     "where": {
+      "line": "Throne Room word word word word word word word word word word word word word word.",
+      "claim": {
+       "at": "throneroom"
+      }
+     },
+     "last": {
+      "line": "5:38 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "5:38",
+        "mood": "friendly"
+       }
+      }
+     },
+     "saw": {
+      "line": "Beatrix word word word word word word word word word word word word word.",
+      "claim": {
+       "saw": [
+        "meera"
+       ]
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "In the Throne Room, word word word word word word word word",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETC",
+     "text": "Secretc word word word word word word word word word word word word word",
+     "proof": "NOTE"
+    }
+   },
+   "nia": {
+    "name": "Winifred",
+    "job": "Word word word word word word",
+    "now": "banquethall",
+    "outfit": "guard",
+    "intro": "Winifred word word word word word word word word word word word word word word word.",
+    "hello": "Handbell word word word word word word word word word word word word word word word word word word word.",
+    "truth": {
+     "at": "entrancehall",
+     "last": {
+      "at": "10:48",
+      "mood": "trouble"
+     },
+     "saw": [],
+     "missed": {}
+    },
+    "lie": "where",
+    "hushed": true,
+    "says": {
+     "where": {
+      "line": "Throne Room the whole time word word word word word word word word word word word.",
+      "claim": {
+       "at": "throneroom"
+      }
+     },
+     "last": {
+      "line": "10:48 word word word word word word word word word word word word word word word word word.",
+      "claim": {
+       "last": {
+        "at": "10:48",
+        "mood": "trouble"
+       }
+      }
+     },
+     "saw": {
+      "line": "Word word word word word word word word word word word word.",
+      "claim": {
+       "saw": []
+      }
+     }
+    },
+    "caught": "Word word word word word word word word word word word word word word word word word word word word word word word word.",
+    "after": "Not in the Throne Room. Won't say where",
+    "miss": "Word word word word word word word word word word word word word word.",
+    "secret": {
+     "word": "SECRETO",
+     "text": "Secreto word word word word word word word word word word word word word",
+     "proof": "WEAPON_A"
+    }
+   }
+  },
+  "exhibits": {
+   "BODY": {
+    "kind": "body",
+    "name": "Miss Coco Vale",
+    "text": "One blow to the head left half a circle, thin and deep. She died on the spot. Her watch stopped as she fell, at 11:38. In her pocket is a list of code names. \"MAGPIE: SECRETF. OTTER: SECRETR. BADGER: SECRETC. FOX: SECRETO.\"",
+    "killedIn": "banquethall",
+    "aliases": {
+     "MAGPIE": "SECRETF",
+     "OTTER": "SECRETR",
+     "BADGER": "SECRETC",
+     "FOX": "SECRETO"
+    },
+    "room": "banquethall",
+    "prop": "victim"
+   },
+   "DOOR": {
+    "kind": "lie",
+    "how": "barrier",
+    "closed": true,
+    "denies": "outside",
+    "breaks": "juan.where",
+    "name": "The way out",
+    "proof": "The mud at the only gate is soft from the rain, and there is not one footprint in it",
+    "text": "The mud at the only gate is soft from the rain, and there is not one footprint in it.",
+    "so": "Nobody has gone out, and nobody has come in. Percival was inside.",
+    "room": "entrancehall",
+    "prop": "gate",
+    "line": "Out in the palace courtyard word word word word word word word word word word word."
+   },
+   "NOTE": {
+    "kind": "lie",
+    "how": "note",
+    "breaks": "emran.last",
+    "name": "Miss Coco Vale's note",
+    "proof": "Told Jasper at 9:38",
+    "text": "A page of Miss Coco Vale's own diary. \"Told Jasper at 9:38. Jasper secretc word word word word word word word word word word.\"",
+    "so": "They last spoke at 9:38, not 5:38, and it was not friendly.",
+    "room": "entrancehall",
+    "prop": "diary",
+    "line": "5:38 word word word word word word word word word word word word word word word word word."
+   },
+   "STAMP": {
+    "kind": "lie",
+    "how": "stamp",
+    "denies": "throneroom",
+    "about": "nia",
+    "breaks": "nia.where",
+    "name": "The time stamp",
+    "proof": "Winifred's, at 11:40",
+    "text": "A clockwork box that stamps the exact time on every slip of paper posted in it. The last one is Winifred's, at 11:40, while the lights were still out.",
+    "so": "Winifred was in the Entrance Hall in the dark, not the Throne Room.",
+    "room": "entrancehall",
+    "prop": "collection",
+    "line": "Throne Room the whole time word word word word word word word word word word word.",
+    "also": {
+     "meera.saw": "Winifred was not there, so Beatrix can't have noticed them."
+    }
+   },
+   "WATCH": {
+    "kind": "lie",
+    "how": "recording",
+    "places": {
+     "meera": "throneroom",
+     "emran": "throneroom"
+    },
+    "name": "The recording",
+    "breaks": "meera.saw",
+    "proof": "Beatrix is snoring from start to finish",
+    "text": "Somebody pressed Record on the Throne Room radio by mistake, and it never stopped. At 11:38, Beatrix and Jasper are both there, and Beatrix is snoring from start to finish. Beatrix secretf word word word word word word word word word word.",
+    "so": "Beatrix slept straight through 11:38, and can't have noticed anybody.",
+    "room": "throneroom",
+    "prop": "radio",
+    "line": "Winifred word word word word word word word word word word word word word."
+   },
+   "WEAPON_A": {
+    "kind": "weapon",
+    "name": "The vase",
+    "word": "vase",
+    "guilty": "There is a crack on it",
+    "clear": "It is full of water and flowers, and not a petal has dropped",
+    "text": "There is a crack on it. It is only an old one, older than the wallpaper. It is full of water and flowers, and not a petal has dropped. Under it, a note. Winifred secreto word word word word word word word word word word.",
+    "room": "banquethall",
+    "prop": "vase"
+   },
+   "WEAPON_B": {
+    "kind": "weapon",
+    "name": "The handbell",
+    "word": "handbell",
+    "guilty": "It has a thin heavy rim",
+    "lentTo": "OTTER",
+    "text": "It has a thin heavy rim. It was locked in a cupboard at supper, and there is one key. Miss Coco Vale's key book says: lent to OTTER tonight, not given back.",
+    "room": "banquethall",
+    "prop": "handbell"
+   },
+   "WEAPON_C": {
+    "kind": "weapon",
+    "name": "The statue",
+    "word": "statue",
+    "guilty": "There is a red smear on it",
+    "clear": "It is wearing a paper hat from lunch, still perfectly straight",
+    "text": "There is a red smear on it. It is only nail varnish. It is wearing a paper hat from lunch, still perfectly straight. Under it, a note. Percival secretr word word word word word word word word word word.",
+    "room": "throneroom",
+    "prop": "statue"
+   }
+  },
+  "near": {
+   "meera.where|WATCH": "This backs Beatrix up: in the Throne Room at 11:38.",
+   "meera.last|BODY": "Beatrix may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "meera.last|WATCH": "This shows a secret, but this answer is true. Which answer does it break?",
+   "juan.last|BODY": "Percival may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "juan.where|WEAPON_C": "This is what Percival was hiding. It doesn't show where they were.",
+   "juan.last|WEAPON_C": "This shows a secret, but this answer is true. Which answer does it break?",
+   "juan.saw|WEAPON_C": "This shows a secret, but this answer is true. Which answer does it break?",
+   "emran.where|WATCH": "This backs Jasper up: in the Throne Room at 11:38.",
+   "emran.saw|WATCH": "That's true. Beatrix was there.",
+   "emran.last|BODY": "Jasper may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "emran.where|NOTE": "This shows a secret, but this answer is true. Which answer does it break?",
+   "emran.saw|NOTE": "This shows a secret, but this answer is true. Which answer does it break?",
+   "nia.last|BODY": "Winifred may be on the list, so there is a secret. This doesn't show when they last spoke.",
+   "nia.where|WEAPON_A": "This is what Winifred was hiding. It doesn't show where they were.",
+   "nia.last|WEAPON_A": "This shows a secret, but this answer is true. Which answer does it break?",
+   "nia.saw|WEAPON_A": "This shows a secret, but this answer is true. Which answer does it break?",
+   "nia.where|WATCH": "You can't hear Winifred on it. But being quiet in the Throne Room proves nothing."
+  },
+  "ending": {
+   "why": "secretr word word word word word word word word word word word word word",
+   "confession": "Word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.",
+   "explain": "The mark on Miss Coco Vale says it was the handbell, and Miss Coco Vale had lent it to OTTER. In the code list, OTTER goes with SECRETR, and that was Percival's secret. She had handed over the thing that killed her. Winifred was in the Entrance Hall, word word word word word word word word."
+  }
+ }
+}

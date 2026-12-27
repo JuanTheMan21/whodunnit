@@ -134,7 +134,7 @@ export function buildChurch() {
   seedSet(24);
   const world = new THREE.Group(), spots = { fixed: {}, flames: [], smoke: [] };
   nave(world, spots); vestry(world, spots); tower(world, spots);
-  box(world, 20.2, 0.5, 0.24, "ink", -0.5, -0.5, FRONT + 0.05, 0);
+  box(world, 20.2, 0.5, 0.24, "ink", -0.5, -0.52, FRONT + 0.05, 0);
   for (const [x, h] of [[-10.6, 3.3], [9.6, 5.2]]) box(world, 0.2, h, FRONT - BACK, "cream", x, 0, (FRONT + BACK) / 2, 0).castShadow = false;
   for (const [x, h] of [[-4.5, 4.2], [4.5, 5.2]]) { box(world, 0.2, h, 1.75, "cream", x, 0, BACK + 0.87, 0); box(world, 0.32, h, 0.18, "chilli", x, 0, BACK + 1.8, 0); }
   for (const [x, z, h] of [[-10.6, -2.1, 3.3], [9.6, -2.1, 5.2]]) add(world, new THREE.SphereGeometry(0.16, 14, 10), "white", x, h + 0.05, z);

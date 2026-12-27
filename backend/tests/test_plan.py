@@ -11,8 +11,10 @@ from casegen.blanks import faults, tidy
 from casegen.build import build
 from casegen.facts import truth
 from casegen.form import form
-from casegen.gadgets import WEAPONS
+from casegen.fresh import repeats, runs
+from casegen.patterns import PATTERNS
 from casegen.plan import make
+from casegen.weapons import FOUND_IN, WEAPONS, found_in
 
 ROOT = Path(__file__).resolve().parents[2]
 TOON = ROOT / "web" / "toon" / "src"
@@ -28,36 +30,55 @@ def parts() -> dict:
 
 def dummy(blanks: dict) -> dict[str, str]:
     """The longest answers the form allows, so a real case can never be longer than these."""
-    out = {}
-    for i, (key, b) in enumerate(blanks.items()):
-        if key.endswith(".word"):
-            out[key] = "SECRET" + "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[i % 26]
+    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    out = {k: "SECRET" + letters[i % 26] for i, k in enumerate(blanks) if k.endswith(".word")}
+    for key, b in blanks.items():
+        if key in out:
             continue
         must = " ".join(b.must)
-        out[key] = " ".join(
-            [must, *["fact" if key.endswith(".secret") else "word"] * (b.most - len(must.split()))]
-        ).strip()
+        if key.endswith((".secret", ".proof")):
+            must += " " + out[key.split(".")[0] + ".word"]
+        out[key] = " ".join([must, *["word"] * (b.most - len(must.split()))]).strip()
     return out
 
 
-def test_every_seed_gives_a_fair_case(parts, tmp_path):
-    cases, shapes = [], set()
-    for seed in range(400):
-        p = make(seed, parts)
-        blanks = form(p, parts["people"])
-        words = dummy(blanks)
-        assert faults(blanks, words) == {}
-        shapes.add(p.shape)
-        cases.append(build(p, words, parts["people"], parts["worlds"][p.world]))
-    assert len(shapes) == 3
+def node(script: str, cases: list[dict], tmp_path: Path) -> list[str]:
     file = tmp_path / "cases.json"
     file.write_text(json.dumps(cases), encoding="utf-8")
-    run = subprocess.run(
-        ["node", str(TOON / "fair.js"), str(file)], capture_output=True, encoding="utf-8"
-    )
-    bad = [r for r in map(json.loads, run.stdout.splitlines()) if r["problems"]]
-    assert len(run.stdout.splitlines()) == 400
-    assert not bad, bad[:3]
+    cmd = ["node", str(TOON / script), str(file)]
+    return subprocess.run(cmd, capture_output=True, encoding="utf-8").stdout.splitlines()
+
+
+@pytest.fixture(scope="module")
+def batch(parts) -> list[dict]:
+    out = []
+    for seed in range(600):
+        p = make(seed, parts)
+        words = dummy(form(p))
+        assert faults(form(p), words) == {}
+        out.append(build(p, words, parts["worlds"][p.world]))
+    return out
+
+
+def test_every_seed_gives_a_fair_case(batch, tmp_path):
+    read = [json.loads(x) for x in node("fair.js", batch, tmp_path)]
+    assert len(read) == 600
+    assert not [r for r in read if r["problems"]][:3]
+    assert {c["pattern"] for c in batch} == set(PATTERNS)
+
+
+def test_no_lazy_trick_finds_the_killer_most_days(batch, tmp_path):
+    """The first 30 cases all fell to one trick. Now each is measured, and none may be worth learning."""
+    r = json.loads("\n".join(node("shortcuts.js", batch, tmp_path)))
+    assert r["solved_by_reasoning"] == 600
+    assert max(r["solved_by_trick"].values()) < 0.6, r["solved_by_trick"]
+
+
+def test_every_weapon_belongs_where_it_is_found(parts):
+    assert set(FOUND_IN) >= set(parts["worlds"])
+    for seed in range(200):
+        p = make(seed, parts)
+        assert set(p.weapons) <= set(found_in(p.world))
 
 
 def test_same_seed_same_crime(parts):
@@ -75,16 +96,18 @@ def test_recently_used_parts_are_avoided(parts):
 
 
 def test_the_plan_has_one_killer_and_a_lie_on_every_question(parts):
-    for seed in range(200):
+    for seed in range(300):
         p = make(seed, parts)
         assert set(p.lies.values()) == {"where", "last", "saw"}
-        assert [i for i in p.cast if truth(p, i) == p.scene] == [p.who("K")]
+        if not p.fast:
+            assert [i for i in p.cast if truth(p, i) == p.crime] == [p.who("K")]
         assert set(p.reach) != {p.who("K"), p.who("A")}
+        assert len({n[0] for n in p.called.values()}) == 4 and len(set(p.motives.values())) == 4
 
 
 def test_faults_are_named_per_blank(parts):
     p = make(1, parts)
-    blanks = form(p, parts["people"])
+    blanks = form(p)
     words = dummy(blanks)
     k = p.who("K")
     words[f"{k}.where"] = "I was somewhere."
@@ -98,48 +121,53 @@ def test_tidy_gives_one_plain_line():
 
 
 def test_the_narrator_never_says_i(parts):
-    blanks = form(make(1, parts), parts["people"])
+    blanks = form(make(1, parts))
     words = dummy(blanks) | {"place": "Midnight, and I was cold."}
     assert set(faults(blanks, words)) == {"place"}
 
 
 @pytest.mark.parametrize("text", ["'Evening,' says a voice.", 'A salute. "Detective!"'])
 def test_spoken_lines_are_only_speech(parts, text):
-    blanks = form(make(1, parts), parts["people"])
+    blanks = form(make(1, parts))
     key = next(k for k in blanks if k.endswith(".miss"))
     assert key in faults(blanks, dummy(blanks) | {key: text})
     assert key not in faults(
-        blanks, dummy(blanks) | {key: "I'm sure that's nothing. It's the boss' hat."}
+        blanks, dummy(blanks) | {key: "I'm sure that's fine. It's the boss' hat."}
     )
 
 
-def test_no_habit_gives_the_killer_away(parts):
-    """What a daily player could learn to spot: where the real weapon is listed or lies, and who keeps quiet."""
-    first, at_scene, quiet, outside = 0, 0, 0, 0
-    for seed in range(300):
-        p = make(seed, parts)
-        c = build(p, dummy(form(p, parts["people"])), parts["people"], parts["worlds"][p.world])
-        weapons = [e for e, x in c["exhibits"].items() if x["kind"] == "weapon"]
-        outside += p.claims[p.who("K")] == "outside"
-        first += weapons[0] == c["weapon"]
-        at_scene += c["exhibits"][c["weapon"]]["room"] == c["scene"]
-        notes = [e for e in weapons if "Under it, a note" in c["exhibits"][e]["text"]]
-        assert len(notes) == 2
-        assert list(c["exhibits"]) == sorted(c["exhibits"])
-        quiet += sum(s["hushed"] for s in c["suspects"].values()) == 2
-    assert 70 < first < 130 and 70 < at_scene < 130
-    assert quiet > 170
-    assert 120 < outside < 180  # of 300: claiming to be outside says nothing
+def test_the_real_weapon_is_not_always_listed_first(batch):
+    first = sum(
+        next(e for e, x in c["exhibits"].items() if x["kind"] == "weapon") == c["weapon"]
+        for c in batch
+    )
+    assert 150 < first < 250
 
 
 def test_nobody_is_introduced_holding_a_weapon(parts):
     """Case 1006 showed a man playing the guitar that, by the evidence, he could never reach."""
-    p = make(3, parts)
-    blanks = form(p, parts["people"])
+    p = next(p for s in range(99) if (p := make(s, parts, pattern="stain")).shape == "dropped_in")
+    blanks = form(p)
     word = WEAPONS[p.weapons[0]].word
     for key in ("act", "secret", "doing"):
         blank = f"{p.who('B')}.{key}"
         words = {k: v for k, v in dummy(blanks).items() if k != blank} | {
-            blank: f"{parts['people'][p.who('B')]['name'] if key == 'act' else ''} {word}"
+            blank: f"{p.called[p.who('B')] + ' ' + p.acts[p.who('B')] if key == 'act' else ''} {word}"
         }
         assert word in faults(blanks, words)[blank]
+
+
+def test_the_secret_word_is_explained_only_by_the_evidence(parts):
+    p = make(1, parts)
+    i, words = p.cast[0], dummy(form(p))
+    early = words | {f"{i}.hello": f"{words[f'{i}.hello']} {words[f'{i}.word']}".split(" ", 1)[1]}
+    assert f"{i}.hello" in faults(form(p), early)
+    assert f"{i}.proof" in faults(form(p), words | {f"{i}.proof": f"{p.called[i]} did it."})
+
+
+def test_a_phrase_from_an_older_case_goes_back(parts):
+    blanks = form(make(1, parts))
+    key = next(k for k in blanks if k.endswith(".miss"))
+    words = {key: "You could not find a fish in a bucket."}
+    assert repeats(blanks, words, frozenset()) == {}
+    assert key in repeats(blanks, words, frozenset(runs("could not find a fish anywhere")))

@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { createBoard, suspectFile } from "./board.js";
 import { createActor, dressed } from "./cast.js";
 import { FORMAT, QUESTIONS } from "./catalog.js";
-import { OUTFITS, PEOPLE } from "./people.js";
+import { FACES, OUTFITS, PEOPLE } from "./people.js";
 import { createChase } from "./chase.js";
 import { buildOutside, createSnow } from "./church.js";
 import { problems } from "./fair.js";
@@ -15,6 +15,7 @@ import { createMarks } from "./marks.js";
 import { bake } from "./set.js";
 import { every, MONTY, shotsFor } from "./opening.js";
 import { askerFor, learn } from "./seal.js";
+import { skyFor } from "./skies.js";
 import { createSound } from "./sound.js";
 import { buildPlace } from "./stage.js";
 import { createPress, lights } from "./style.js";
@@ -53,13 +54,13 @@ const winter = C.set === "church", hill = buildOutside();
 bake(hill, []);
 const flakes = createSnow(260, 0.045, [22, 11, 16]);
 outside.add(hill, flakes);
-function sky(a, b) { look.rayA.value.set(a); look.rayB.value.set(b); }
-const NIGHT = [0x2b4aa0, 0x223c88];
-sky(...NIGHT);
+function sky(a, b) { press.beyond(null); look.rayA.value.set(a); look.rayB.value.set(b); }
+const night = () => press.beyond(skyFor(C));
+night();
 
 const player = createActor("sleuth");
 const MUFFLERS = ["leaf", "chilli", "leaf", "turmeric"], IDS = Object.keys(C.suspects);
-const cast = Object.fromEntries(IDS.map((id, i) => [id, createActor(id, null, winter ? { extras: ["muffler"], muffler: MUFFLERS[i] } : dressed(id, OUTFITS[C.suspects[id].outfit]))]));
+const cast = Object.fromEntries(IDS.map((id, i) => [id, createActor(id, null, winter ? { extras: ["muffler"], muffler: MUFFLERS[i] } : dressed(id, OUTFITS[C.suspects[id].outfit], FACES[id][C.suspects[id].face ?? 0]))]));
 cast.victim = createActor(C.victim.look);
 for (const a of [player, ...Object.values(cast)]) { a.fps = 60; a.root.rotation.order = "YXZ"; inside.add(a.root); }
 const ground = new Ground(solidsFor(C), BOUNDS);
@@ -393,7 +394,7 @@ function snap(w, h, shot) {
   camera.aspect = w / h; camera.updateProjectionMatrix(); press.resize();
   view(...shot); aim(0, 0); camera.updateMatrixWorld();
   renderer.shadowMap.needsUpdate = true;
-  press.print(scene, camera);
+  press.print(scene, camera, eye.far);
   return $("view").toDataURL("image/jpeg", 0.88);
 }
 function takePictures() {
@@ -404,7 +405,7 @@ function takePictures() {
     pictures[id] = snap(260, 260, [0, a.height - 0.5, 0, 2.7, 0.02, 0]);
     inside.add(a.root);
   }
-  sky(...NIGHT); scene = inside; toCrime(); showMarks = false; player.root.visible = false;
+  night(); scene = inside; toCrime(); showMarks = false; player.root.visible = false;
   for (const a of Object.values(cast)) a.update(2, true);
   for (const [id, p] of Object.entries(spots.props)) { clearView(p); pictures[id] = snap(360, 270, [...p.look, p.size * 2.15, 0.2, 0.12]); }
   clearView(null);
@@ -414,7 +415,7 @@ function takePictures() {
 }
 
 /* ---------- film ---------- */
-const board = createBoard(C, $("board"), { pictures, ask: ASK, onTest: put, onAccuse: accuse, onClose: walkOn, tap: () => sound.play("tap", 0.4) });
+const board = createBoard(C, $("board"), { pictures, ask: ASK, onTest: put, onAccuse: accuse, onNudge: async () => { try { return (await asker.nudge()).nudge ?? "Read the body and the weapons once more."; } catch { return "Monty can't be reached. Check your connection."; } }, onClose: walkOn, tap: () => sound.play("tap", 0.4) });
 const film_ = createFilm(film, C, {
   cast, player, press: look, sound, props: spots.props, floor: floorAt, now: () => clock.elapsedTime, toCrime, clear: clearView,
   setScene(n) { scene = n === "out" && winter ? outside : inside; },
@@ -486,7 +487,7 @@ function comic(word) { const b = $("burst"); b.lastElementChild.textContent = wo
 
 /* ---------- loop ---------- */
 const clock = new THREE.Clock();
-let ratio = Math.min(devicePixelRatio, 2), slow = 0, beat = false;
+let ratio = Math.min(devicePixelRatio, 2), slow = 0;
 renderer.shadowMap.autoUpdate = false;
 function resize() {
   renderer.setPixelRatio(ratio); renderer.setSize(innerWidth, innerHeight, false);
@@ -519,8 +520,8 @@ function frame() {
   camera.updateMatrixWorld();
   marks.draw(t, dt, camera, todo, target?.id, calm);
   edges();
-  renderer.shadowMap.needsUpdate = beat = !beat; // shadows at half rate: a third of the work, and nobody can see it
-  if (mode !== "board") press.print(scene, camera);
+  renderer.shadowMap.needsUpdate = true; // every frame: a shadow one frame late shakes on everything that moves
+  if (mode !== "board") press.print(scene, camera, eye.far);
   slow = raw > 0.03 && raw < 0.4 ? slow + 1 : Math.max(0, slow - 1);
   if (slow > 40 && ratio > 1) { ratio = Math.max(1, ratio - 0.35); slow = 0; resize(); }
 }

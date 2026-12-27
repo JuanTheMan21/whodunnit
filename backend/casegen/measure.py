@@ -13,7 +13,6 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from casegen.fill import load_parts
 from casegen.judge import judge, load
 from casegen.plant import KINDS, plant, seen_by_code
 from casegen.write_case import patient_client, use_model
@@ -34,15 +33,15 @@ def jobs(part: str, cases: list[Path], clean_reads: int) -> list[dict]:
     return out
 
 
-def read(job: dict, people: dict) -> dict:
+def read(job: dict) -> dict:
     p, words = load(Path(job["case"]))
     key, code = "", False
     if job["kind"] != "clean":
-        key, text = plant(job["kind"], job["wording"], p, words, people)
+        key, text = plant(job["kind"], job["wording"], p, words)
         words = words | {key: text}
-        code = seen_by_code(p, words, people, key)
+        code = seen_by_code(p, words, key)
     try:
-        blocks = judge(patient_client(), p, words, people)
+        blocks = judge(patient_client(), p, words)
     except LLMError as exc:
         return job | {"api_error": str(exc)[:160]}
     return job | {"line": key, "code": code, "caught": key in blocks, "blocks": blocks}
@@ -107,7 +106,6 @@ def main() -> None:
         print(json.dumps(report(done), indent=1))
         return
     use_model(args.model)
-    people = load_parts()["people"]
     have = {(d["model"], d["case"], d["kind"], d["wording"]) for d in done if "api_error" not in d}
     todo = [
         j
@@ -116,7 +114,7 @@ def main() -> None:
         and (args.model, j["case"], j["kind"], j["wording"]) not in have
     ]
     with ThreadPoolExecutor(args.at_once) as pool, args.out.open("a", encoding="utf-8") as f:
-        for d in pool.map(lambda j: read(j, people), todo):
+        for d in pool.map(lambda j: read(j), todo):
             f.write(json.dumps(d | {"model": args.model}, ensure_ascii=False) + "\n")
             f.flush()
 

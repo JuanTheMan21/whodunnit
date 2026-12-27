@@ -20,6 +20,7 @@ from casegen.blanks import SPOKEN, Blank, faults, tidy
 from casegen.build import build
 from casegen.facts import truth
 from casegen.form import form, victim
+from casegen.fresh import repeats
 from casegen.plan import Plan, clock, make
 from casegen.write_case import TOON, check, patient_client, read_json, use_model
 from llm.client import LLMClient, LLMError
@@ -31,8 +32,11 @@ twelve-year-old understands. Each person sounds different. Funny through odd det
 THE CASE
 {plot}
 
-FIRST decide the four secrets. Each must be a real reason to want {victim} silenced, belong to that person's job
-and to this place, and be nothing like the other three. Then every blank about a person uses that same secret.
+FIRST work out the four secrets from the kind of wrong given for each person. Each is serious: somebody was robbed,
+ruined, hurt or killed by it, and {victim} telling would end that person's life here. Make it belong to that
+person's job and to this very place, so it could not have happened anywhere else. The jokes are in how people talk,
+never in the crime. Then every blank about a person tells that same secret, in natural, complete sentences.
+Nobody greets the detective with "Ah" or "Detective" first. Each person opens in a way only they would.
 Never add a fact that is not in the blank: no other people, places, times, weapons, wounds or alibis.
 Never hint in any blank who the killer is.
 Secrets already used in other cases, so choose nothing like them: {used}.
@@ -51,12 +55,12 @@ TOPIC = {"where": "where they were", "last": "the last talk", "saw": "what they 
 
 
 def plot(p: Plan, people: dict) -> str:
-    n = {i: people[i]["name"] for i in p.cast}
+    n = p.called
     v, role, he = victim(p)
     out = [
         f"Place: {p.theme}. Rooms: {', '.join(p.names.values())}.",
         f"Victim: {v} ({he}). {role}. Wrote down one secret about each suspect and was going to tell at midnight.",
-        f"At {clock(p.moment)}, in the dark, {n[p.who('K')]} killed {v} in the {p.names[p.scene]}. Nobody else knows.",
+        f"At {clock(p.real)}, in the dark, {n[p.who('K')]} killed {v} in the {p.names[p.crime]}. Nobody else knows.",
     ]
     for i in p.cast:
         who = people[i]
@@ -80,7 +84,7 @@ USED = ("Kept half the ticket money", "Sold fake autographs")
 def ask_for(
     p: Plan, people: dict, used: tuple[str, ...] = ()
 ) -> tuple[dict[str, Blank], list[dict[str, str]]]:
-    blanks = form(p, people)
+    blanks = form(p)
     listed = "\n".join(_line(k, b) for k, b in blanks.items())
     text = TASK.format(
         plot=plot(p, people), victim=victim(p)[0], blanks=listed, used="; ".join((*USED, *used))
@@ -95,11 +99,10 @@ def fill(
     words: dict[str, str],
     repairs: int,
     complaints: dict[str, str] | None = None,
+    old: frozenset[tuple[str, ...]] = frozenset(),
 ) -> list[int]:
-    """Fill `words` in place. Returns how many blanks were still wrong after each reply.
-
-    `complaints` are blanks a judge turned down: the model is asked for those first.
-    """
+    """Fill `words` in place, starting with the `complaints` a judge made. Returns how many blanks were still wrong
+    after each reply."""
     bad, rounds = dict(complaints or {}), []
     for _ in range(repairs + 1):
         ask = talk
@@ -119,7 +122,7 @@ def fill(
             rounds.append(len(blanks))
             continue
         words.update({k: tidy(v) for k, v in got.items() if k in blanks})
-        bad = faults(blanks, words)
+        bad = repeats(blanks, words, old) | faults(blanks, words)
         rounds.append(len(bad))
         if not bad:
             break
@@ -137,7 +140,7 @@ def load_parts() -> dict:
 
 def store(p: Plan, words: dict[str, str], parts: dict, out: Path) -> list[str]:
     """Build the case file, keep the words beside it, and return what the fairness checker says."""
-    case = build(p, words, parts["people"], parts["worlds"][p.world])
+    case = build(p, words, parts["worlds"][p.world])
     out.write_text(json.dumps(case, ensure_ascii=False, indent=1), encoding="utf-8")
     kept = json.dumps({"plan": asdict(p), "words": words}, ensure_ascii=False, indent=1)
     out.with_suffix(".words").write_text(kept, encoding="utf-8")
@@ -152,15 +155,16 @@ def write(
     repairs: int = 5,
     used: tuple[str, ...] = (),
     titles: tuple[str, ...] = (),
+    old: frozenset[tuple[str, ...]] = frozenset(),
 ) -> dict:
     """Plan to checked case file. The outcome is "pass", "logic" or "api"; api is never a logic failure."""
     start, words = time.monotonic(), {}
-    report = {"seed": p.seed, "world": p.world, "shape": p.shape, "outcome": "logic"}
+    report = {"seed": p.seed, "world": p.world, "pattern": p.pattern, "outcome": "logic"}
     blanks, talk = ask_for(p, parts["people"], used)
     taken = tuple(re.sub(r"[^a-z0-9: ]", " ", t.lower()) for t in titles)  # as faults() reads it
     blanks["title"] = replace(blanks["title"], ban=blanks["title"].ban + taken)
     try:
-        report["rounds"] = fill(client, blanks, talk, words, repairs)
+        report["rounds"] = fill(client, blanks, talk, words, repairs, old=old)
         left = [f"{k} {why}" for k, why in faults(blanks, words).items()]
         report["problems"] = left or store(p, words, parts, out)
         if not report["problems"]:

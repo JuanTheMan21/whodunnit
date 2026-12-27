@@ -4,7 +4,7 @@ import { FORMAT } from "./catalog.js";
 import { brokenCount, isBroken, OUTSIDE, secret, whereabouts } from "./file.js";
 
 const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls ?? "", ...(text !== undefined && { textContent: text }) });
-const TAG = { proven: "Alibi", alone: "No alibi" };
+const TAG = { proven: "Proven", alone: "No proof" };
 
 /** The same three lines for every suspect, whatever they lied about: said, really, hiding. */
 export function suspectFile(C, state, id) {
@@ -19,7 +19,7 @@ export function suspectFile(C, state, id) {
   return box;
 }
 
-export function createBoard(C, root, { pictures, ask, onTest, onAccuse, onClose, tap }) {
+export function createBoard(C, root, { pictures, ask, onTest, onAccuse, onNudge, onClose, tap }) {
   let slip = null, photo = null, who = null, view = "board", state = null;
   const answer = { who: null, how: null, why: null }, ids = Object.keys(C.suspects);
   const BODY = Object.keys(C.exhibits).find((e) => C.exhibits[e].kind === "body");
@@ -40,9 +40,9 @@ export function createBoard(C, root, { pictures, ask, onTest, onAccuse, onClose,
       c.append(el("strong", "", label), faces); rooms.append(c);
     };
     box.append(el("h3", "", `Who was where at ${C.moment}`));
-    for (const [r, label] of Object.entries(C.rooms)) cell(r === C.scene ? `${label} (murder)` : label, at.filter(([, w]) => spot(w) === label), r === C.scene ? "scene" : "");
+    for (const [r, label] of Object.entries(C.rooms)) cell(r === C.scene ? `${label} (body found)` : label, at.filter(([, w]) => spot(w) === label), r === C.scene ? "scene" : "");
     if (at.some(([, w]) => spot(w) === OUTSIDE)) cell(OUTSIDE, at.filter(([, w]) => spot(w) === OUTSIDE));
-    cell("No alibi", at.filter(([, w]) => w.status === "alone"), "noalibi");
+    cell("Nothing proves where", at.filter(([, w]) => w.status === "alone"), "noalibi");
     box.append(rooms);
     return box;
   }
@@ -97,15 +97,16 @@ export function createBoard(C, root, { pictures, ask, onTest, onAccuse, onClose,
   }
   function accuse() {
     const box = el("section", "accuse"), weapons = Object.entries(C.exhibits).filter(([, x]) => x.kind === "weapon");
-    box.append(el("h2", "", `Who killed ${C.victim.name}?`), el("p", "rule", "The killer has no alibi, and could have reached the weapon."));
+    box.append(el("h2", "", `Who killed ${C.victim.name}?`), el("p", "rule", "Look again at the body and the real weapon. Only one person fits everything."));
     box.append(pick("how", "What was the weapon?", weapons.map(([e, x]) => [e, x.name, "", pictures[e]])));
     box.append(pick("who", "Who did it?", ids.map((id) => [id, C.suspects[id].name, TAG[whereabouts(C, state, id).status], pictures[id]]), true));
     box.append(pick("why", "What were they hiding?", ids.map((id) => [id, C.suspects[id].secret.text])));
-    const row = el("div", "row"), back = el("button", "", "Back to the board"), go = el("button", "strong", "Accuse");
-    back.type = go.type = "button"; go.id = "accuse"; go.disabled = !(answer.who && answer.how && answer.why);
+    const row = el("div", "row"), back = el("button", "", "Back to the board"), go = el("button", "strong", "Accuse"), stuck = el("button", "", "I'm stuck");
+    back.type = go.type = stuck.type = "button"; go.id = "accuse"; go.disabled = !(answer.who && answer.how && answer.why);
     back.onclick = () => { tap(); view = "board"; draw(); };
     go.onclick = () => onAccuse({ ...answer });
-    row.append(back, go); box.append(row);
+    stuck.id = "stuck"; stuck.onclick = async () => { tap(); stuck.disabled = true; box.querySelector(".rule").textContent = await onNudge(); };
+    row.append(back, stuck, go); box.append(row);
     return box;
   }
   function strings() {

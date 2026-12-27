@@ -26,11 +26,30 @@ def tidy(text: object) -> str:
         "\u201d": '"',
     }.items():
         s = s.replace(a, b)
-    return re.sub(r"([.!?]) ?,", r"\1", s)
+    return " ".join(re.sub(r"([.!?]) ?,", r"\1", s).split())
 
 
 NARRATED = ("tagline", "place", "habit")
 SPOKEN = (".hello", ".where", ".last", ".saw", ".caught", ".miss", "confession")
+
+
+EARLY = ("job", "act", "hello", "where", "last", "saw", "miss")
+
+
+def _told_early(i: str, words: dict[str, str], form_: dict, out: dict) -> dict[str, str]:
+    """The word on the victim's list must be explained by the evidence, and by nothing a player hears before it."""
+    word = words[f"{i}.word"].lower()
+    stem = word[: max(4, len(word) - 2)]
+    has = lambda key: stem in str(words.get(key, "")).lower()  # noqa: E731
+    bad = {
+        f"{i}.{k}": f'uses "{word}", which would give the secret away before anybody has found it'
+        for k in EARLY
+        if f"{i}.{k}" in form_ and has(f"{i}.{k}")
+    }
+    for k in ("secret", "proof"):
+        if f"{i}.{k}" in form_ and not has(f"{i}.{k}"):
+            bad[f"{i}.{k}"] = f'must contain the word "{word}"'
+    return {k: v for k, v in bad.items() if k not in out}
 
 
 def faults(form_: dict[str, Blank], words: dict[str, str]) -> dict[str, str]:
@@ -57,8 +76,13 @@ def faults(form_: dict[str, Blank], words: dict[str, str]) -> dict[str, str]:
             r"(^|\s)['\"][A-Z]|[,.?!]['\"](\s|$)|,? (she|he) said,", text
         ):
             out[key] = "must be only the words spoken aloud, with no quote marks and no description"
+        elif re.search(r"\b(the|a|an|and|or|of|to|for|from|with|their)[.!?\"']*$", text):
+            out[key] = "stops in the middle of a sentence"
         elif re.search(r"[{}\[\]<>_*]", text):
             out[key] = "must be plain words, without symbols"
+    for key in form_:
+        if key.endswith(".word") and key not in out:
+            out |= _told_early(key.split(".")[0], words, form_, out)
     said = [words.get(k, "") for k in form_ if k.endswith(".word")]
     for key in form_:
         if key.endswith(".word") and key not in out and said.count(words[key]) > 1:

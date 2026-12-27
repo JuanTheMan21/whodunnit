@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Everybody in costume: people.html?who=bob,gus&row=0 (12 costumes to a sheet). For looking at, not for playing. -->
+<html lang="en">
+<meta charset="utf-8"><title>Costume sheet</title>
+<style>body{margin:0;background:#1d1030;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }
+</script>
+<canvas id="view"></canvas>
+<script type="module">
+import * as THREE from "three";
+import { ACTS } from "./src/acts.js";
+import { createActor, dressed } from "./src/cast.js";
+import { FACES, OUTFITS, PEOPLE } from "./src/people.js";
+import { createPress, lights } from "./src/style.js";
+
+const q = new URLSearchParams(location.search), who = q.get("who")?.split(",") ?? Object.keys(PEOPLE);
+const all = q.get("wear")?.split(",") ?? Object.keys(OUTFITS), from = 12 * (q.get("row") ?? 0), wear = all.slice(from, from + 12), side = +(q.get("turn") ?? 0.3);
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("view"), antialias: true });
+renderer.setSize(innerWidth, innerHeight, false); renderer.shadowMap.enabled = true;
+const scene = new THREE.Scene(); lights(scene, 14);
+who.forEach((id, r) => wear.forEach((o, i) => {
+  const a = createActor(id, "star", dressed(id, OUTFITS[o], FACES[id][q.has("faces") ? i % 4 : +(q.get("face") ?? 0)])); a.fps = 60; a.yaw = side; a.act = q.get("act") ?? "idle";
+  a.root.position.set((i - (wear.length - 1) / 2) * 1.35, -r * 2.2, 0); scene.add(a.root);
+  if (q.has("acts")) a.doing(Object.keys(ACTS)[i + 12 * +(q.get("acts") || 0)]);
+  for (let t = 0.02; t < 1; t += 0.02) a.update(t, !q.has("acts"));
+}));
+const camera = new THREE.PerspectiveCamera(12, innerWidth / innerHeight, 1, 200); camera.layers.enable(1);
+const tall = who.length * 2.2 + 0.2, wide = (wear.length * 1.38 * innerHeight) / innerWidth, far = Math.max(tall, wide) / 2 / Math.tan((6 * Math.PI) / 180), y = -((who.length - 1) * 2.2) / 2 + 0.95;
+camera.position.set(0, y + far * 0.05, far); camera.lookAt(0, y, 0);
+const press = createPress(renderer); press.resize(); press.look.rayA.value.set(0x9fd8dc); press.look.rayB.value.set(0x93cfd4); press.print(scene, camera);
+window.ready = true;
+</script>

@@ -49,24 +49,23 @@ def test_only_real_quotes_of_known_faults_block(fault, blocks):
 
 
 def test_every_hole_can_be_planted_in_every_shape_of_case(parts):
-    people = parts["people"]
     for seed in range(60):
         p = make(seed, parts)
-        words = dummy(form(p, people))
-        must = duties(p, words, people)
+        words = dummy(form(p))
+        must = duties(p, words)
         for kind in KINDS:
             for wording in range(3):
-                key, text = plant(kind, wording, p, words, people)
+                key, text = plant(kind, wording, p, words)
                 assert key in must, (kind, key)
                 assert text != words[key]
 
 
 def test_an_unreadable_verdict_is_asked_again_and_then_an_api_failure(parts):
     p = make(1, parts)
-    words = dummy(form(p, parts["people"]))
-    assert judge(Says("hm", json.dumps({"faults": []})), p, words, parts["people"]) == {}
+    words = dummy(form(p))
+    assert judge(Says("hm", json.dumps({"faults": []})), p, words) == {}
     with pytest.raises(LLMError):
-        judge(Says("hm", "hm"), p, words, parts["people"])
+        judge(Says("hm", "hm"), p, words)
 
 
 def test_final_wordings_are_never_used_for_tuning(tmp_path):

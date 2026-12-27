@@ -4,7 +4,8 @@
 
 Each character is a description of a voice plus a direction for the line. Lines whose words and direction
 have not changed are kept (words.json remembers), so a rerun only renders edits. For every line it makes a
-few takes and keeps the one closest to that character's usual pitch, so nobody changes voice mid-case.
+few takes and keeps the one closest to that character's usual pitch, so nobody changes voice mid-case. If all
+of them sound like somebody else it tries again. `--recheck` puts lines recorded earlier through the same test.
 """
 
 from __future__ import annotations
@@ -50,6 +51,7 @@ CAST = {
         125,
     ),
 }
+OFF, ROUNDS = 0.45, 6  # octaves; how many times to try again
 HOW = {
     "hello": "Greeting a detective.",
     "where": "Answering a detective, a little too casual.",
@@ -105,11 +107,22 @@ def odd(wav: np.ndarray, rate: int, text: str, want: float) -> float:
     return abs(np.log2(hz / want)) * 2 + max(0, pace - 3.9) + max(0, 1.5 - pace) * 2
 
 
+def stranger(wav: np.ndarray, rate: int, want: float) -> bool:
+    """Is this take so far from the character's pitch that it sounds like another person?"""
+    return abs(np.log2((pitch(wav, rate) or want * 3) / want)) > OFF
+
+
+def recorded(mp3: Path) -> np.ndarray:
+    cmd = ["ffmpeg", "-v", "error", "-i", str(mp3), "-f", "f32le", "-ac", "1", "-ar", "24000", "-"]
+    return np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("case", type=Path)
     parser.add_argument("--takes", type=int, default=3)
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--recheck", action="store_true")
     args = parser.parse_args()
     case = json.loads(args.case.read_text(encoding="utf-8"))
     shots = subprocess.run(
@@ -141,19 +154,26 @@ def main() -> None:
         home, done = (
             (TOON / "voice", kept[TOON / "voice" / "every"]) if shared else (out, kept[out])
         )
-        if done.get(key) == [direction, text] and (home / f"{key}.mp3").exists():
+        mp3 = home / f"{key}.mp3"
+        same = done.get(key) == [direction, text] and mp3.exists()
+        if same and not (args.recheck and stranger(recorded(mp3), 24000, want)):
             continue
         start = time.monotonic()
-        torch.manual_seed(args.seed)
-        wavs, rate = model.generate_voice_design(
-            text=[text] * args.takes, language=["English"] * args.takes,
-            instruct=[direction] * args.takes, max_new_tokens=400,
-        )  # fmt: skip
-        takes = sorted((trim(w, rate) for w in wavs), key=lambda w: odd(w, rate, text, want))
+        takes: list[np.ndarray] = []
+        for again in range(ROUNDS):
+            torch.manual_seed(args.seed + again)
+            wavs, rate = model.generate_voice_design(
+                text=[text] * args.takes, language=["English"] * args.takes,
+                instruct=[direction] * args.takes, max_new_tokens=400,
+            )  # fmt: skip
+            takes += [trim(w, rate) for w in wavs]
+            takes.sort(key=lambda w: odd(w, rate, text, want))
+            if not stranger(takes[0], rate, want):
+                break
         sf.write(out / "take.wav", takes[0], rate)
         subprocess.run(
             ["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / "take.wav"),
-             "-af", "loudnorm=I=-17:TP=-1.5", "-ar", "24000", "-b:a", "64k", str(home / f"{key}.mp3")],
+             "-af", "loudnorm=I=-17:TP=-1.5", "-ar", "24000", "-b:a", "64k", str(mp3)],
             check=True,
         )  # fmt: skip
         done[key] = [direction, text]
@@ -162,7 +182,10 @@ def main() -> None:
         )
         secs, hz = len(takes[0]) / rate, pitch(takes[0], rate)
         took = time.monotonic() - start
-        print(f"{key[:40]:<16}{secs:5.1f}s {hz:4.0f} Hz (want {want}) took {took:.0f}s", flush=True)
+        print(
+            f"{key[:40]:<16}{secs:5.1f}s {hz:4.0f} Hz (want {want}), {len(takes)} takes, took {took:.0f}s",
+            flush=True,
+        )
     (out / "take.wav").unlink(missing_ok=True)
 
 
