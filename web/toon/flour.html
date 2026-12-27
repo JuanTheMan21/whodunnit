@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Follow the Flour</title>
+<meta name="claude:search" content="A small walkable cartoon detective game drawn like an old Indian matchbox label. Walk a doll's-house set with a stick or arrow keys, read a flour shoe print, compare suspects' soles, accuse one and chase them. Each day is put together from a numbered seed. A 3D rubber-hose style test for a daily whodunit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Modak&display=swap">
+<style>
+:root { color-scheme: light; --ink: #24122b; --cream: #fbe6b8; --chilli: #d9301f; --turmeric: #f6a61a; --teal: #12857b; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { background: var(--chilli); color: var(--ink); font: 600 17px/1.35 "Baloo 2", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+[hidden] { display: none !important; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+button { font: 800 17px/1.1 "Baloo 2", system-ui, sans-serif; color: var(--ink); background: var(--cream); border: 3px solid var(--ink); border-radius: 12px; min-height: 48px; padding: 9px 16px 7px; cursor: pointer; box-shadow: 0 4px 0 var(--ink); }
+button:hover { background: #fff3d4; }
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+button:focus-visible { outline: 4px solid var(--teal); outline-offset: 2px; }
+button.strong { background: var(--turmeric); }
+button.strong:hover { background: #ffbd45; }
+
+#hud { position: fixed; inset: 12px 12px auto; display: flex; gap: 10px; align-items: flex-start; pointer-events: none; }
+#hud > div { pointer-events: auto; }
+#told { display: flex; align-items: center; gap: 10px; background: var(--cream); border: 3px solid var(--ink); border-radius: 12px; padding: 8px 14px 6px; max-width: 330px; line-height: 1.35; }
+#clueprint { width: 46px; height: 46px; flex: none; }
+#tools { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+#tools button { font-size: 15px; min-height: 44px; padding: 7px 12px 5px; }
+#daynum { font-weight: 800; background: var(--ink); color: var(--cream); padding: 7px 12px 5px; border-radius: 10px; white-space: nowrap; }
+#act { position: fixed; left: 0; top: 0; background: var(--turmeric); white-space: nowrap; }
+#dash { position: fixed; right: 18px; bottom: 22px; width: 86px; height: 86px; border-radius: 50%; background: #0c635c; color: #fff6e0; }
+#dash:hover { background: #0f756d; }
+#stick { display: none; position: fixed; width: 112px; height: 112px; margin: -56px; border: 4px solid var(--ink); border-radius: 50%; background: rgb(251 230 184 / 0.35); pointer-events: none; }
+#stick::after { content: ""; position: absolute; inset: 28px; border-radius: 50%; background: var(--turmeric); border: 3px solid var(--ink); transform: translate(var(--x, 0), var(--y, 0)); }
+#hint { position: fixed; left: 18px; bottom: 26px; background: var(--cream); border: 3px solid var(--ink); border-radius: 10px; padding: 5px 12px 3px; font-size: 15px; }
+
+#card { position: fixed; right: max(24px, 7vw); top: 50%; transform: translateY(-50%); width: min(360px, calc(100vw - 32px)); background: var(--cream); border: 4px solid var(--ink); border-radius: 18px; padding: 20px 22px 24px; display: grid; gap: 12px; box-shadow: 0 8px 0 var(--ink); }
+#card h2 { font: 400 34px/1 "Modak", "Baloo 2", system-ui; }
+#cardsole { width: 150px; height: 150px; justify-self: center; }
+#cardbuttons { display: grid; gap: 12px; }
+
+#title { position: fixed; inset: 0; display: grid; place-content: end start; gap: 14px; padding: 7vh 6vw; justify-items: start; background: linear-gradient(0deg, rgb(36 18 43 / 0.82), rgb(36 18 43 / 0.35) 45%, transparent 72%); }
+#title h1 { font: 400 clamp(60px, 12vw, 128px)/0.82 "Modak", "Baloo 2", system-ui; color: var(--turmeric); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 4px 6px 0 var(--ink); }
+#title p { max-width: 38ch; color: #fff6e0; font-size: 19px; }
+#title button { font-size: 22px; padding: 12px 34px 9px; background: var(--turmeric); }
+body[data-mode="title"] :is(#hud, #dash, #hint, #act), body[data-mode="card"] :is(#dash, #hint), body[data-mode="won"] :is(#dash, #hint) { display: none; }
+
+@media (max-width: 700px) {
+  #hud { flex-wrap: wrap; }
+  #told { order: 2; max-width: 100%; }
+  #tools { width: 100%; justify-content: flex-start; }
+  #act { left: 18px; top: auto; bottom: 38px; }
+  #hint { display: none; }
+  #card { left: 16px; right: 16px; top: auto; bottom: 18px; transform: none; width: auto; }
+  #cardsole { width: 116px; height: 116px; }
+}
+@media (max-height: 480px) { #card { max-height: calc(100vh - 24px); overflow-y: auto; padding: 12px 18px 16px; gap: 8px; } #cardsole { width: 90px; height: 90px; } #title h1 { font-size: 64px; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }
+</script>
+</head>
+<body data-mode="title">
+<canvas id="view" aria-label="The studio set, seen from the front"></canvas>
+<div id="hud">
+  <div id="told" role="status"><span id="clue" hidden><canvas id="clueprint" width="184" height="184" aria-label="The print you found"></canvas></span><span id="goal"></span></div>
+  <div id="tools"><span id="daynum"></span><button id="next" type="button">New day</button><button id="mute" type="button">Sound on</button></div>
+</div>
+<div id="hint">Arrow keys to walk, E to look or talk, Space to dash</div>
+<div id="stick"></div>
+<button id="act" type="button" hidden></button>
+<button id="dash" type="button">Dash</button>
+<section id="card" hidden aria-live="polite">
+  <h2 id="cardtitle"></h2>
+  <canvas id="cardsole" width="300" height="300" aria-label="A shoe sole pattern"></canvas>
+  <p id="cardtext"></p>
+  <div id="cardbuttons"></div>
+</section>
+<section id="title">
+  <h1>Follow<br>the Flour</h1>
+  <p>Somebody walked through the flour and won't admit it. Read the print, check the shoes, and be ready to run.</p>
+  <button id="start" type="button">Start</button>
+</section>
+<script type="module" src="src/play.js"></script>
+</body>
+</html>

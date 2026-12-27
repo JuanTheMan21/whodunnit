@@ -1,0 +1,68 @@
+{
+ "theme": "a vineyard at harvest time",
+ "outside": "down to the vines",
+ "victims": [
+  "chef",
+  "mayor"
+ ],
+ "outfits": [
+  "botanist",
+  "cook",
+  "waiter",
+  "guest"
+ ],
+ "door": "gate",
+ "sealed": "the mud at the only gate is soft from the rain, and there is not one footprint in it",
+ "rooms": {
+  "entryhall": {
+   "name": "Entry Hall",
+   "wall": "cream",
+   "trim": "leaf",
+   "floor": "brown",
+   "back": "boards",
+   "furniture": [
+    "gate",
+    "counter",
+    "lamp",
+    "mirror"
+   ],
+   "exit": true
+  },
+  "pressroom": {
+   "name": "Press Room",
+   "wall": "leaf",
+   "trim": "turmeric",
+   "floor": "chilli",
+   "back": "panels",
+   "furniture": [
+    "barrel",
+    "crates",
+    "sacks"
+   ]
+  },
+  "barrelcellar": {
+   "name": "Barrel Cellar",
+   "wall": "brown",
+   "trim": "cream",
+   "floor": "navy",
+   "back": "treetops",
+   "furniture": [
+    "shelves",
+    "jars",
+    "tank"
+   ]
+  },
+  "tastingroom": {
+   "name": "Tasting Room",
+   "wall": "pink",
+   "trim": "sky",
+   "floor": "plum",
+   "back": "portraits",
+   "furniture": [
+    "plates",
+    "sofa",
+    "piano"
+   ]
+  }
+ }
+}

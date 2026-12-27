@@ -1,0 +1,68 @@
+{
+ "theme": "a giant greenhouse in winter",
+ "outside": "out on the icy path",
+ "victims": [
+  "explorer",
+  "chef"
+ ],
+ "outfits": [
+  "botanist",
+  "ranger",
+  "labcoat",
+  "guide"
+ ],
+ "door": "door",
+ "sealed": "there is frost all over the handle of the only door, and nobody has touched it",
+ "rooms": {
+  "entryhall": {
+   "name": "Entry Hall",
+   "wall": "teal",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "panels",
+   "furniture": [
+    "door",
+    "counter",
+    "lockers",
+    "clocktall"
+   ],
+   "exit": true
+  },
+  "palmhouse": {
+   "name": "Palm House",
+   "wall": "leaf",
+   "trim": "sky",
+   "floor": "brown",
+   "back": "treetops",
+   "furniture": [
+    "palm",
+    "spotlight",
+    "reeds"
+   ]
+  },
+  "growlab": {
+   "name": "Grow Lab",
+   "wall": "sky",
+   "trim": "navy",
+   "floor": "cream",
+   "back": "pipes",
+   "furniture": [
+    "growlab",
+    "specimens",
+    "shelves"
+   ]
+  },
+  "boilerroom": {
+   "name": "Boiler Room",
+   "wall": "plum",
+   "trim": "turmeric",
+   "floor": "brown",
+   "back": "pipes",
+   "furniture": [
+    "boiler",
+    "workbench",
+    "crates"
+   ]
+  }
+ }
+}

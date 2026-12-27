@@ -1,0 +1,357 @@
+{
+ "format": 3,
+ "id": "silent-night",
+ "title": "Silent Night",
+ "tagline": "Snowed in on Christmas Eve, and somebody has killed Santa. He had a list, and everybody was on it.",
+ "film": {
+  "place": "Christmas Eve. The snow has stopped, the road has gone, and the church of St Agnes is all alone.",
+  "inside": "Inside, five people are getting ready for midnight. By midnight, there will be four.",
+  "victim": "This is Noel. He plays Santa. He has a naughty list, and he isn't joking."
+ },
+ "set": "church",
+ "victim": {
+  "name": "Noel",
+  "role": "The village Santa",
+  "look": "santa"
+ },
+ "moment": "11:41",
+ "scene": "tower",
+ "killer": "juan",
+ "weapon": "STAR",
+ "rooms": {
+  "vestry": "Vestry",
+  "nave": "Nave",
+  "tower": "Bell tower"
+ },
+ "setup": "St Agnes, Christmas Eve. Noel, who plays Santa, knows a secret about each of his four helpers, and he is going to read them out at midnight. At 11:40 the lights fail. At 11:45 they come back, and Noel is dead in the bell tower.",
+ "suspects": {
+  "emran": {
+   "name": "Emran",
+   "job": "Runs the punch and pies",
+   "now": "vestry",
+   "intro": "Emran is counting the pies. He keeps one eye on the collection box.",
+   "hello": "Detective! Somebody's smashed my wine bottle, Santa's dead, and the punch has gone cold. What a night.",
+   "truth": {
+    "at": "nave",
+    "saw": [
+     "organ"
+    ],
+    "last": {
+     "at": "11:10",
+     "mood": "trouble"
+    }
+   },
+   "lie": "where",
+   "says": {
+    "where": {
+     "line": "In the vestry, stirring the punch. I didn't leave it until the lights came on.",
+     "claim": {
+      "at": "vestry"
+     }
+    },
+    "last": {
+     "line": "Ten past eleven. He asked about the roof fund. I said it was all there. And it is! Nearly.",
+     "claim": {
+      "last": {
+       "at": "11:10",
+       "mood": "trouble"
+      }
+     }
+    },
+    "saw": {
+     "line": "I heard the organ, playing away in the dark. Not one wrong note. That's not like Feba.",
+     "claim": {
+      "saw": [
+       "organ"
+      ]
+     }
+    }
+   },
+   "caught": "All right! I took £400 from the roof fund. I was feeling my way through the nave, putting it back. Nobody saw me. That was the idea.",
+   "after": "In the nave, putting the money back",
+   "secret": {
+    "word": "ROOF",
+    "text": "Took £400 from the roof fund",
+    "proof": "BOX"
+   },
+   "miss": "That proves nothing, except that you're hungry."
+  },
+  "feba": {
+   "name": "Feba",
+   "job": "Plays the organ",
+   "now": "nave",
+   "intro": "Feba is warming up at the organ. She'd rather nobody stood too close.",
+   "hello": "We were so close, Detective. Music ready, star polished and locked in its case. And now this.",
+   "truth": {
+    "at": "vestry",
+    "saw": [
+     "bob"
+    ],
+    "last": {
+     "at": "11:15",
+     "mood": "trouble"
+    }
+   },
+   "lie": "last",
+   "says": {
+    "where": {
+     "line": "In the vestry, hunting for some sheet music.",
+     "claim": {
+      "at": "vestry"
+     }
+    },
+    "last": {
+     "line": "At supper, about eight. He said I played like an angel. There was never a cross word between us.",
+     "claim": {
+      "last": {
+       "at": "8:00",
+       "mood": "friendly"
+      }
+     }
+    },
+    "saw": {
+     "line": "Bob, in the armchair. If Emran was at his punch, he was being very quiet about it.",
+     "claim": {
+      "saw": [
+       "bob"
+      ]
+     }
+    }
+   },
+   "caught": "Fine. I can't play a note. It's been a cassette for six years. Noel was going to tell everybody, in front of my mother.",
+   "after": "In the vestry, looking for a spare cassette",
+   "secret": {
+    "word": "MUSIC",
+    "text": "Can't play. The organ is a cassette",
+    "proof": "ORGAN"
+   },
+   "miss": "Wrong note, Detective. Try again."
+  },
+  "juan": {
+   "name": "Juan",
+   "job": "Directs the nativity play",
+   "now": "nave",
+   "intro": "Juan is polishing the candlesticks. He won't let anyone else touch them.",
+   "hello": "We open in twenty minutes and Santa is dead. Do you know what that does to a schedule?",
+   "truth": {
+    "at": "tower",
+    "saw": [
+     "pew"
+    ],
+    "last": {
+     "at": "10:30",
+     "mood": "trouble"
+    }
+   },
+   "lie": "where",
+   "says": {
+    "where": {
+     "line": "Out on the porch, getting some air. There's only so much tinsel a person can take.",
+     "claim": {
+      "at": "outside"
+     }
+    },
+    "last": {
+     "line": "Half past ten. We argued. He wanted to read something out at midnight, and midnight is my finale.",
+     "claim": {
+      "last": {
+       "at": "10:30",
+       "mood": "trouble"
+      }
+     }
+    },
+    "saw": {
+     "line": "I heard somebody walk into a pew and swear. It sounded like Emran.",
+     "claim": {
+      "saw": [
+       "pew"
+      ]
+     }
+    }
+   },
+   "caught": "Fine, I wasn't on the porch. I was by myself, in the dark, and I'm not telling you where. That's not a crime.",
+   "after": "Not outside. Won't say where",
+   "secret": {
+    "word": "SILVER",
+    "text": "Sold the church silver and left fakes",
+    "proof": "CANDLE"
+   },
+   "miss": "Is that it? I've had tougher notes from a sheep."
+  },
+  "bob": {
+   "name": "Bob",
+   "job": "Rings the bell",
+   "now": "tower",
+   "intro": "Bob is guarding the bell rope, mostly with his eyes shut.",
+   "hello": "Evening. Mind that candlestick. It weighs more than I do.",
+   "truth": {
+    "at": "vestry",
+    "saw": [],
+    "missed": {
+     "feba": "Bob was asleep"
+    },
+    "last": {
+     "at": "11:00",
+     "mood": "friendly"
+    }
+   },
+   "lie": "saw",
+   "says": {
+    "where": {
+     "line": "In the vestry, in the armchair by the stove. The bell's not till midnight.",
+     "claim": {
+      "at": "vestry"
+     }
+    },
+    "last": {
+     "line": "Eleven o'clock. He brought me a mince pie and asked about my knees. Lovely man.",
+     "claim": {
+      "last": {
+       "at": "11:00",
+       "mood": "friendly"
+      }
+     }
+    },
+    "saw": {
+     "line": "Emran, at his punch. I was wide awake.",
+     "claim": {
+      "saw": [
+       "emran"
+      ]
+     }
+    }
+   },
+   "caught": "I was asleep. Same as the night of the fire, when I should have rung the bell. Noel knew. I've never told a soul.",
+   "after": "In the vestry, fast asleep",
+   "secret": {
+    "word": "BELL",
+    "text": "Slept through the church fire",
+    "proof": "TAPE"
+   },
+   "miss": "Bob doesn't see what that's got to do with it."
+  }
+ },
+ "exhibits": {
+  "BODY": {
+   "kind": "body",
+   "name": "Poor Noel",
+   "room": "tower",
+   "prop": "victim",
+   "text": "One blow to the head: five small cuts, and flecks of gold. No glass. His watch smashed when he fell, at 11:41. In his glove is a list, headed NAUGHTY. \"Emran: ROOF. Feba: MUSIC. Bob: BELL. Juan: SILVER. Read out at midnight.\""
+  },
+  "STAR": {
+   "kind": "weapon",
+   "name": "The iron star",
+   "word": "star",
+   "room": "nave",
+   "prop": "starcase",
+   "reach": [
+    "feba",
+    "juan"
+   ],
+   "guilty": "a white beard hair is caught in it",
+   "text": "Locked in its glass case until midnight. Iron, painted gold. One of its five points is bent, and a white beard hair is caught in it. The lock isn't forced. Only two keys fit it, Feba's and Juan's, and neither has left its owner's belt."
+  },
+  "BOTTLE": {
+   "kind": "weapon",
+   "name": "The smashed bottle",
+   "word": "bottle",
+   "room": "vestry",
+   "prop": "bottle",
+   "guilty": "red all over the glass",
+   "clear": "There was no glass on Noel",
+   "text": "Smashed on the vestry floor, with something red all over the glass. It smells of wine. It is wine. There was no glass on Noel, so it wasn't this. Somebody knocked it over in the dark."
+  },
+  "CANDLE": {
+   "kind": "weapon",
+   "name": "The candlestick",
+   "word": "candlestick",
+   "room": "tower",
+   "prop": "candlestick",
+   "guilty": "a red smear on the base",
+   "clear": "the chain stops well short of Noel",
+   "text": "Heavy, with a dent and a red smear on the base. The smear is wax. It's chained to the wall, and the chain stops well short of Noel. The plaque says solid silver. Under the scratches, it's brass. Somebody has swapped it."
+  },
+  "BOX": {
+   "kind": "lie",
+   "name": "The clockwork collection box",
+   "room": "nave",
+   "prop": "collection",
+   "breaks": "emran.where",
+   "denies": "vestry",
+   "line": "I didn't leave it until the lights came on",
+   "proof": "11:44, in the dark",
+   "so": "His envelope was posted in the nave at 11:44. The lights didn't come on until 11:45.",
+   "text": "It stamps the time on every envelope. The last one was posted at 11:44, in the dark. Inside: £400, a smear of mincemeat, and a note. \"For the roof. I'm sorry. Emran.\"",
+   "how": "stamp"
+  },
+  "ORGAN": {
+   "kind": "lie",
+   "name": "The back of the organ",
+   "room": "nave",
+   "prop": "organ",
+   "breaks": "feba.last",
+   "line": "never a cross word between us",
+   "proof": "Told Feba at 11:15",
+   "so": "They spoke at 11:15, not at supper, and it was a threat.",
+   "text": "There's a battery cassette player inside, still warm. The tape says CHRISTMAS, ALL SONGS. Noel has stuck a note on it. \"Told Feba at 11:15: I know you can't play. Tell them, or I will.\"",
+   "how": "note"
+  },
+  "SNOW": {
+   "kind": "lie",
+   "name": "The snow at the door",
+   "room": "nave",
+   "prop": "door",
+   "breaks": "juan.where",
+   "denies": "outside",
+   "closed": true,
+   "line": "Out on the porch",
+   "proof": "Nobody had opened that door since",
+   "so": "The snow against the only door was untouched. Nobody had gone out.",
+   "text": "It stopped snowing at eleven. Until you dug your way in, the drift against the only door was knee high and perfectly smooth. Nobody had opened that door since. No one went out, and no one came in.",
+   "how": "barrier"
+  },
+  "TAPE": {
+   "kind": "lie",
+   "name": "The vicar's recorder",
+   "room": "vestry",
+   "prop": "desk",
+   "breaks": "bob.saw",
+   "places": {
+    "feba": "vestry",
+    "bob": "vestry"
+   },
+   "line": "I was wide awake",
+   "proof": "The snoring never stops",
+   "so": "He snored straight through 11:41. He can't have seen Emran.",
+   "text": "Left running on the desk, and its clock is right. At 11:41 there's loud snoring, then Feba, rummaging. \"Bob? Asleep again. Like the night of the fire, when nobody rang the bell.\" The snoring never stops.",
+   "how": "recording"
+  }
+ },
+ "near": {
+  "emran.where|TAPE": "You can't hear Emran on it. But being quiet doesn't prove he'd gone.",
+  "emran.where|BOTTLE": "Somebody knocked it over in the dark, perhaps on their way out. That's a guess, not proof.",
+  "emran.last|BOX": "That was true. The roof money was the trouble. So where was he when he posted it?",
+  "emran.last|BODY": "He's on the list, and he told you there was trouble. That part is true.",
+  "emran.saw|ORGAN": "That isn't a lie. It explains why there were no wrong notes.",
+  "feba.where|TAPE": "This backs Feba up. She was in the vestry at 11:41.",
+  "feba.where|ORGAN": "The organ was playing itself, so she could have been in the vestry. What did she say about Noel?",
+  "feba.last|BODY": "She's on his list, so perhaps it wasn't all so sweet. Find out what he said to her.",
+  "feba.saw|TAPE": "That's true. Bob was in the armchair, and you can hear him.",
+  "feba.saw|BOX": "She only said Emran was quiet. She never said he was there.",
+  "juan.where|STAR": "He has a key, but so does Feba. This doesn't show where he was.",
+  "juan.where|CANDLE": "This is about what he was hiding, not where he was.",
+  "juan.last|BODY": "That's true. This list is what Noel was going to read out.",
+  "juan.last|CANDLE": "He's leaving something out. But what he did say is true.",
+  "juan.saw|BOX": "That fits. Emran really was stumbling about in the nave.",
+  "bob.where|TAPE": "This backs Bob up. He was in the vestry. Was he really awake, though?",
+  "bob.last|TAPE": "Noel knew about the fire, and he still brought Bob a mince pie. That can be true.",
+  "bob.last|BODY": "He's on the list, but Noel may have been kind about it. This doesn't show a lie.",
+  "bob.saw|BOX": "Emran did slip out, but this only shows 11:44. What was Bob doing at 11:41?"
+ },
+ "ending": {
+  "why": "sold the church silver",
+  "confession": "He held up a candlestick and said, \"Funny sort of silver, this.\" He was going to read it out at midnight. In the middle of my finale!",
+  "explain": "Five cuts, gold paint and a beard hair: it was the star, and only Feba and Juan have a key. Feba is on the recorder in the vestry. Nobody came in from outside. That leaves Juan, who had been selling the church silver."
+ }
+}

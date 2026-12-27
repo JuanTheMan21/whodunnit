@@ -1,0 +1,89 @@
+{
+  "id": "slice-kitchen",
+  "title": "Station Two",
+  "moment": "when the extinguisher went off",
+  "strikes": 3,
+  "intro": "Studio Four, Kochi. The extinguisher went off, the cameras cut, and Chef Rocky never got up. One contestant is still in the kitchen.",
+  "goal": "Emran tells exactly one lie about the moment the extinguisher went off. Prove it.",
+  "suspect": {
+    "id": "emran",
+    "name": "Emran Hashmi",
+    "role": "Contestant, biryani",
+    "greeting": "Make it quick. I have told the others everything."
+  },
+  "statements": {
+    "where": {
+      "ask": "Where were you?",
+      "line": "Here, at my own station. Where else would I be?",
+      "lie": false
+    },
+    "with": {
+      "ask": "Who was with you?",
+      "line": "Nobody. One white cloud, and I could not see my own hands.",
+      "lie": false
+    },
+    "hands": {
+      "ask": "What was in your hands?",
+      "line": "The pressure cooker. I had both hands on the handles until the air cleared.",
+      "lie": true
+    }
+  },
+  "exhibits": {
+    "COOKER": {
+      "name": "Pressure cooker",
+      "clue": "Extinguisher powder lies over the whole cooker. It is smooth and unbroken, even on both handles.",
+      "look": "Turn it. Check the handles."
+    },
+    "PIN": {
+      "name": "Rolling pin",
+      "clue": "A clean, pin-shaped gap in the powder shows where it lay when the extinguisher went off. Somebody has moved it since.",
+      "look": "Turn it. Then look at the counter beside it."
+    },
+    "SHEET": {
+      "name": "Sign-out sheet",
+      "clue": "Station Two, E. Hashmi: one pressure cooker, one rolling pin. Both signed out before the show.",
+      "look": "Read the entries for Station Two."
+    }
+  },
+  "break": {
+    "statement": "hands",
+    "exhibit": "COOKER",
+    "head": "He was not holding the cooker.",
+    "why": "Hands on the handles would have left two clean patches. The powder on them is unbroken, so nobody was touching them when it fell.",
+    "say": "Alright. I let go. The moment it went white, I let go. I was hiding my mother's recipe. Not a body."
+  },
+  "misses": [
+    "And what does that have to do with what I said?",
+    "That proves nothing. Look again."
+  ],
+  "world": {
+    "people": {
+      "emran": { "at": "Station Two", "holds": ["recipe"], "notices": [], "missed": {} }
+    },
+    "single_objects": ["cooker", "pin", "recipe"],
+    "resting": { "cooker": "Station Two", "pin": "Station Two" },
+    "evidence_time": { "COOKER": "moment" },
+    "claims": {
+      "emran.where": { "at": "Station Two" },
+      "emran.with": { "notices": [] },
+      "emran.hands": { "holds": ["cooker"] }
+    },
+    "pairs": {
+      "emran.where": {
+        "COOKER": "The cooker is at his station whether or not he touched it, so it agrees with him.",
+        "PIN": "It shows where the pin lay, not where he stood.",
+        "SHEET": "It gives him Station Two, which is what he says."
+      },
+      "emran.with": {
+        "COOKER": "Untouched handles say nothing about who was nearby.",
+        "PIN": "The pin was moved after the powder fell, not at the moment he is describing.",
+        "SHEET": "It lists equipment, not people present."
+      },
+      "emran.hands": {
+        "COOKER": "BREAKS",
+        "PIN": "The pin was on the counter, so it was not in his hands. That fits holding the cooker.",
+        "SHEET": "It confirms the cooker was his. It does not say he was holding it."
+      }
+    }
+  }
+}

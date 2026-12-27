@@ -1,0 +1,202 @@
+{
+ "film_0": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "Half past eight. The last ferry of the night has stopped in the fog. There are five people on board. Soon there will be four."
+ ],
+ "film_1": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "This is Captain Rao. He keeps a logbook, and he writes down everything."
+ ],
+ "film_2": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "There's something about Emran."
+ ],
+ "film_3": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "Something about Feba."
+ ],
+ "film_4": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "Something about Juan."
+ ],
+ "film_5": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "And something about Bob."
+ ],
+ "film_6": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "Then the lights go out."
+ ],
+ "film_7": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "And when they come back on, Captain Rao does not get up."
+ ],
+ "film_8": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "It could have been the trophy."
+ ],
+ "film_9": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "Or the clock."
+ ],
+ "film_10": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "Or the wrench."
+ ],
+ "film_11": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "One of the four did it. And you, Detective, have just arrived."
+ ],
+ "film_12": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "Tap where you want to go. Tap a person to question them, and a gold star to search."
+ ],
+ "film_13": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "Everybody tells one lie, to hide a secret. Put the lie next to the evidence that breaks it."
+ ],
+ "film_14": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "Then find the one person with no alibi who could have reached the weapon. That's your killer."
+ ],
+ "emran_hello": [
+  "A young British Asian man with a warm, medium-low voice. Quick and friendly, a bit nervous. Greeting a detective.",
+  "Terrible, terrible. Mind the wrench, it's holding my gas pipe together."
+ ],
+ "emran_caught": [
+  "A young British Asian man with a warm, medium-low voice. Quick and friendly, a bit nervous. Caught lying: bursts out, then confesses, upset.",
+  "It was the prawns, all right? They'd been in there a while. Thirty people were ill, and he wanted me to stand up and say so."
+ ],
+ "emran_miss": [
+  "A young British Asian man with a warm, medium-low voice. Quick and friendly, a bit nervous. Relieved and mocking.",
+  "You've got nothing. Would you like some curry?"
+ ],
+ "emran_where": [
+  "A young British Asian man with a warm, medium-low voice. Quick and friendly, a bit nervous. Answering a detective, a little too casual.",
+  "In my galley, stirring the curry by feel."
+ ],
+ "emran_tie": [
+  "A young British Asian man with a warm, medium-low voice. Quick and friendly, a bit nervous. Talking about somebody they did not get on with.",
+  "The captain? My biggest fan. He never had one bad word for my cooking."
+ ],
+ "emran_saw": [
+  "A young British Asian man with a warm, medium-low voice. Quick and friendly, a bit nervous. Remembering something in the dark.",
+  "Juan. He walked into my fridge and said sorry to it."
+ ],
+ "feba_hello": [
+  "A theatrical British woman in her forties, rich, haughty, icily sweet. Greeting a detective.",
+  "Poor man. And his lovely clock's cracked as well. Who would do a thing like that?"
+ ],
+ "feba_caught": [
+  "A theatrical British woman in her forties, rich, haughty, icily sweet. Caught lying: bursts out, then confesses, upset.",
+  "Fine. I never went for ice. I was on my own, and where I was is my business."
+ ],
+ "feba_miss": [
+  "A theatrical British woman in her forties, rich, haughty, icily sweet. Relieved and mocking.",
+  "Is that all? You'll have to buy a ticket like everybody else."
+ ],
+ "feba_where": [
+  "A theatrical British woman in her forties, rich, haughty, icily sweet. Answering a detective, a little too casual.",
+  "I'd popped into the galley for some ice. It was pitch dark, so I don't suppose they noticed me."
+ ],
+ "feba_tie": [
+  "A theatrical British woman in her forties, rich, haughty, icily sweet. Talking about somebody they did not get on with.",
+  "We'd had words about money. Who hasn't?"
+ ],
+ "feba_saw": [
+  "A theatrical British woman in her forties, rich, haughty, icily sweet. Remembering something in the dark.",
+  "Not a thing. It was like being inside a sock."
+ ],
+ "juan_hello": [
+  "A pompous theatre director, male, thirties, crisp, smooth, self-important. Greeting a detective.",
+  "We're stuck until the fog lifts. The captain's trophy cabinet is up here too. Don't touch it."
+ ],
+ "juan_caught": [
+  "A pompous theatre director, male, thirties, crisp, smooth, self-important. Caught lying: bursts out, then confesses, upset.",
+  "I can't see a thing past my own arm. There wasn't any stranger. If people knew, I'd never steer a boat again."
+ ],
+ "juan_miss": [
+  "A pompous theatre director, male, thirties, crisp, smooth, self-important. Relieved and mocking.",
+  "I don't see what you mean. I mean, I see fine."
+ ],
+ "juan_where": [
+  "A pompous theatre director, male, thirties, crisp, smooth, self-important. Answering a detective, a little too casual.",
+  "In the galley. I'd smelled curry."
+ ],
+ "juan_tie": [
+  "A pompous theatre director, male, thirties, crisp, smooth, self-important. Talking about somebody they did not get on with.",
+  "He moaned about my steering, day and night."
+ ],
+ "juan_saw": [
+  "A pompous theatre director, male, thirties, crisp, smooth, self-important. Remembering something in the dark.",
+  "A stranger, right across the galley, at the far window. I saw his face as clear as day."
+ ],
+ "bob_hello": [
+  "A gruff old British man, low gravelly voice, slow, sleepy, blunt. Greeting a detective.",
+  "Engine's fine. It's the captain that's stopped."
+ ],
+ "bob_caught": [
+  "A gruff old British man, low gravelly voice, slow, sleepy, blunt. Caught lying: bursts out, then confesses, upset.",
+  "I sell a bit of diesel. Everybody does. I was hiding a can behind the sofa when my boots stuck. Bob had to leave them there."
+ ],
+ "bob_miss": [
+  "A gruff old British man, low gravelly voice, slow, sleepy, blunt. Relieved and mocking.",
+  "Bob's heard engines make more sense than that."
+ ],
+ "bob_where": [
+  "A gruff old British man, low gravelly voice, slow, sleepy, blunt. Answering a detective, a little too casual.",
+  "Out on deck, checking the anchor. I came in when the lights did."
+ ],
+ "bob_tie": [
+  "A gruff old British man, low gravelly voice, slow, sleepy, blunt. Talking about somebody they did not get on with.",
+  "He counted my diesel cans every single night. Out loud."
+ ],
+ "bob_saw": [
+  "A gruff old British man, low gravelly voice, slow, sleepy, blunt. Remembering something in the dark.",
+  "Nobody. Heard nobody either."
+ ],
+ "confession": [
+  "A theatrical British woman in her forties, rich, haughty, icily sweet. Furious, theatrical confession.",
+  "Forty-five tickets! That's all it was. He was going to hand me to the police over forty-five tickets. So I gave him first prize."
+ ],
+ "film_place": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "Half past eight. The last ferry of the night has stopped in the fog. There are five people on board. Soon there will be four."
+ ],
+ "film_victim": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "This is Captain Rao. He keeps a logbook, and he writes down everything."
+ ],
+ "film_emran": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "Emran is sniffing the prawns. He frowns, and shuts the fridge quickly."
+ ],
+ "film_feba": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "Feba is counting the ticket money. She counts it again, more quietly."
+ ],
+ "film_juan": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "Juan is at the wheel, squinting. He says it's the fog."
+ ],
+ "film_bob": [
+  "A warm, deep, elderly British male storyteller, like a classic radio mystery narrator. Unhurried and wry, with a hint of menace. Telling the opening of a murder story.",
+  "Bob is wiping his boots. The engine has been thirsty lately, he says."
+ ],
+ "emran_last": [
+  "A young British Asian man with a warm, medium-low voice. Quick and friendly, a bit nervous. Remembering the last talk they had with somebody.",
+  "Lunchtime. He had seconds! He never had one bad word for my cooking."
+ ],
+ "feba_last": [
+  "A theatrical British woman in her forties, rich, haughty, icily sweet. Remembering the last talk they had with somebody.",
+  "Nine o'clock. We had words about money. Who doesn't?"
+ ],
+ "juan_last": [
+  "A pompous theatre director, male, thirties, crisp, smooth, self-important. Remembering the last talk they had with somebody.",
+  "Twenty to nine, when we stopped. He said \"well steered\" and gave me a peppermint."
+ ],
+ "bob_last": [
+  "A gruff old British man, low gravelly voice, slow, sleepy, blunt. Remembering the last talk they had with somebody.",
+  "Half past eight. He was counting my diesel cans again. Out loud."
+ ]
+}

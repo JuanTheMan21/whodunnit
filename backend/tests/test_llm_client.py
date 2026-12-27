@@ -8,7 +8,7 @@ from __future__ import annotations
 import httpx
 import pytest
 
-from llm.client import AllProvidersFailed, LLMClient, Provider
+from llm.client import AllProvidersFailed, LLMClient, Provider, _retry_delay
 
 
 def _ok_response(content: str = "ok", prompt_tokens: int = 1, completion_tokens: int = 1):
@@ -186,3 +186,9 @@ class TestComplete:
         assert result == "hi"
         assert client.usage.responses_without_usage == 1
         assert client.usage.prompt_tokens == 0
+
+
+def test_waits_grow_even_when_the_service_keeps_saying_one_second():
+    busy = httpx.Response(429, headers={"Retry-After": "1"})
+    assert [_retry_delay(busy, n, 60.0) for n in range(1, 9)] == [1, 2, 4, 8, 16, 32, 60, 60]
+    assert _retry_delay(httpx.Response(429, headers={"Retry-After": "30"}), 1, 60.0) == 30

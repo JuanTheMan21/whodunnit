@@ -1,0 +1,68 @@
+{
+ "theme": "a desert inn by an oasis",
+ "outside": "out at the oasis",
+ "victims": [
+  "chef",
+  "explorer"
+ ],
+ "outfits": [
+  "barkeep",
+  "guide",
+  "cook",
+  "traveller"
+ ],
+ "door": "gate",
+ "sealed": "the wind has blown the sand at the only gate flat, and there is not one footprint in it",
+ "rooms": {
+  "lobby": {
+   "name": "Lobby",
+   "wall": "cream",
+   "trim": "brown",
+   "floor": "chilli",
+   "back": "canvas",
+   "furniture": [
+    "gate",
+    "lamp",
+    "mirror",
+    "plant"
+   ],
+   "exit": true
+  },
+  "bar": {
+   "name": "Bar",
+   "wall": "turmeric",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "portraits",
+   "furniture": [
+    "counter",
+    "barrel",
+    "sofa"
+   ]
+  },
+  "kitchen": {
+   "name": "Kitchen",
+   "wall": "leaf",
+   "trim": "cream",
+   "floor": "chilli",
+   "back": "panels",
+   "furniture": [
+    "stove",
+    "fridge",
+    "sink"
+   ]
+  },
+  "patio": {
+   "name": "Patio",
+   "wall": "sky",
+   "trim": "navy",
+   "floor": "plum",
+   "back": "nightsky",
+   "furniture": [
+    "palm",
+    "campfire",
+    "parasol"
+   ]
+  }
+ }
+}

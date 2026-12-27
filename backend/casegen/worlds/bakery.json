@@ -1,0 +1,68 @@
+{
+ "theme": "a famous bakery after closing time",
+ "outside": "out on the street",
+ "victims": [
+  "chef",
+  "mayor"
+ ],
+ "outfits": [
+  "cook",
+  "waiter",
+  "guest",
+  "musician"
+ ],
+ "door": "door",
+ "sealed": "there is frost all over the handle of the only door, and nobody has touched it",
+ "rooms": {
+  "frontroom": {
+   "name": "Front Room",
+   "wall": "cream",
+   "trim": "brown",
+   "floor": "pink",
+   "back": "portraits",
+   "furniture": [
+    "door",
+    "counter",
+    "window",
+    "lamp"
+   ],
+   "exit": true
+  },
+  "bakeroom": {
+   "name": "Bake Room",
+   "wall": "turmeric",
+   "trim": "cream",
+   "floor": "sky",
+   "back": "pipes",
+   "furniture": [
+    "stove",
+    "sink",
+    "shelves"
+   ]
+  },
+  "coldroom": {
+   "name": "Cold Room",
+   "wall": "sky",
+   "trim": "navy",
+   "floor": "plum",
+   "back": "skyline",
+   "furniture": [
+    "fridge",
+    "sacks",
+    "barrel"
+   ]
+  },
+  "preproom": {
+   "name": "Prep Room",
+   "wall": "chilli",
+   "trim": "teal",
+   "floor": "brown",
+   "back": "boards",
+   "furniture": [
+    "plates",
+    "jars",
+    "crates"
+   ]
+  }
+ }
+}

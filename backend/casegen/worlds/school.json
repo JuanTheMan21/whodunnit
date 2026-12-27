@@ -1,0 +1,68 @@
+{
+ "theme": "a village school on the night of the play",
+ "outside": "outside the school",
+ "victims": [
+  "mayor",
+  "chef"
+ ],
+ "outfits": [
+  "actor",
+  "usher",
+  "painter",
+  "musician"
+ ],
+ "door": "door",
+ "sealed": "the only door was painted an hour before, and the wet paint across the gap has not been broken",
+ "rooms": {
+  "hall": {
+   "name": "Hall",
+   "wall": "cream",
+   "trim": "brown",
+   "floor": "navy",
+   "back": "curtains",
+   "furniture": [
+    "door",
+    "piano",
+    "spotlight",
+    "costumes"
+   ],
+   "exit": true
+  },
+  "classroom": {
+   "name": "Classroom",
+   "wall": "leaf",
+   "trim": "pink",
+   "floor": "sky",
+   "back": "portraits",
+   "furniture": [
+    "desk",
+    "shelves",
+    "plant"
+   ]
+  },
+  "kitchen": {
+   "name": "Kitchen",
+   "wall": "turmeric",
+   "trim": "teal",
+   "floor": "chilli",
+   "back": "boards",
+   "furniture": [
+    "stove",
+    "sink",
+    "counter"
+   ]
+  },
+  "stageroom": {
+   "name": "Stage Room",
+   "wall": "pink",
+   "trim": "sky",
+   "floor": "plum",
+   "back": "nightsky",
+   "furniture": [
+    "sofa",
+    "mirror",
+    "lamp"
+   ]
+  }
+ }
+}

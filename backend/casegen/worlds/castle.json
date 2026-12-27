@@ -1,0 +1,68 @@
+{
+ "theme": "a cold old castle on a tour night",
+ "outside": "out in the snow",
+ "victims": [
+  "mayor",
+  "explorer"
+ ],
+ "outfits": [
+  "butler",
+  "guide",
+  "curator",
+  "guard"
+ ],
+ "door": "gate",
+ "sealed": "there is frost all over the handle of the only gate, and nobody has touched it",
+ "rooms": {
+  "hall": {
+   "name": "Hall",
+   "wall": "plum",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "portraits",
+   "furniture": [
+    "gate",
+    "armour",
+    "lamp",
+    "mirror"
+   ],
+   "exit": true
+  },
+  "kitchen": {
+   "name": "Kitchen",
+   "wall": "teal",
+   "trim": "pink",
+   "floor": "cream",
+   "back": "boards",
+   "furniture": [
+    "stove",
+    "sink",
+    "barrel"
+   ]
+  },
+  "gallery": {
+   "name": "Gallery",
+   "wall": "navy",
+   "trim": "sky",
+   "floor": "leaf",
+   "back": "curtains",
+   "furniture": [
+    "sofa",
+    "piano",
+    "desk"
+   ]
+  },
+  "dungeon": {
+   "name": "Dungeon",
+   "wall": "chilli",
+   "trim": "cream",
+   "floor": "sky",
+   "back": "pipes",
+   "furniture": [
+    "crates",
+    "sacks",
+    "bunk"
+   ]
+  }
+ }
+}

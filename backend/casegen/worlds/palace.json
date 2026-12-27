@@ -1,0 +1,68 @@
+{
+ "theme": "a small royal palace on a banquet night",
+ "outside": "out in the palace courtyard",
+ "victims": [
+  "chef",
+  "mayor"
+ ],
+ "outfits": [
+  "butler",
+  "cook",
+  "guard",
+  "guest"
+ ],
+ "door": "gate",
+ "sealed": "the mud at the only gate is soft from the rain, and there is not one footprint in it",
+ "rooms": {
+  "entrancehall": {
+   "name": "Entrance Hall",
+   "wall": "teal",
+   "trim": "turmeric",
+   "floor": "brown",
+   "back": "portraits",
+   "furniture": [
+    "gate",
+    "armour",
+    "lamp",
+    "clocktall"
+   ],
+   "exit": true
+  },
+  "banquethall": {
+   "name": "Banquet Hall",
+   "wall": "plum",
+   "trim": "cream",
+   "floor": "navy",
+   "back": "curtains",
+   "furniture": [
+    "dinner",
+    "fireplace",
+    "piano"
+   ]
+  },
+  "throneroom": {
+   "name": "Throne Room",
+   "wall": "cream",
+   "trim": "leaf",
+   "floor": "sky",
+   "back": "panels",
+   "furniture": [
+    "mirror",
+    "plant",
+    "spotlight"
+   ]
+  },
+  "royalkitchen": {
+   "name": "Royal Kitchen",
+   "wall": "chilli",
+   "trim": "turmeric",
+   "floor": "brown",
+   "back": "boards",
+   "furniture": [
+    "stove",
+    "sink",
+    "counter"
+   ]
+  }
+ }
+}

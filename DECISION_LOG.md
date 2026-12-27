@@ -251,3 +251,72 @@ The running record of *what* was decided, *why*, and *what was rejected* — cap
 - **Decision:** Confront and accuse run as Supabase edge functions against the server-only half of the case. The client never receives the rule table, the proof text or the killer.
 - **Why:** With client-side rules, Halcyon's `lent` proof would name the killer to anyone reading the page source.
 - **Rejected:** Shipping RULES/PROVEN to the client.
+
+## 2026-12-26 — The 3D cartoon game and the locked case format
+
+### The case format is locked
+- **Decision:** 4 suspects, 3 rooms, the same 3 questions for everyone (where were you / what was between you and the victim / what did you see or hear), 8 exhibits (4 lie-breakers, 3 possible weapons, the body), 3 final answers (weapon, killer, what they were hiding). At most 15 minutes for a careful first-time player. The numbers live in `web/toon/src/catalog.js`.
+- **Why:** Juan's playtest: exhibits had no clear job, only one weapon was ever plausible, the questions kept changing, and lies were accidents. A toolkit needs fixed numbers.
+- **Rejected:** The earlier 4 rooms / 6 exhibits shape: too much to walk, and too few exhibits for three believable weapons.
+
+### Everybody has a motive, and every lie hides it
+- **Decision:** The victim knew a secret about each suspect, and each lie deliberately protects one. The killer is the only person with no alibi who could also reach the weapon. Motive explains the lies and never proves guilt.
+- **Why:** Juan wants Murder on the Orient Express, not coincidences. Keeping motive out of the proof answers the November objection that motive is hard to make unambiguous.
+- **Rejected:** Leaving motive out (the November decision, now superseded): it made lies feel random.
+
+### One summary for every broken lie
+- **Decision:** Any broken lie shows the same lines beside the suspect: Said (crossed out if they lied about where), Really (Alibi or No alibi) and Hiding. The board opens with a floor plan whose faces move to match.
+- **Why:** Lies about a feeling or a sighting have no new location, so the summary always answers where they really were and what they were hiding.
+- **Rejected:** A different note for each kind of lie: more to learn, and harder to compare suspects.
+
+### Look, voices and toolkit
+- **Decision:** Steady ink outlines and solid two-tone colour, with comic dots only in the sky. Voices are Qwen3-TTS (Apache-2.0) run on this PC, still to be judged by Juan. A case is one JSON file, places are recipes of parts, and the opening film is generated from the case.
+- **Why:** One file per day is something an LLM can write and a checker can gate, at no running cost.
+- **Rejected:** Redrawn wobbling outlines (seen as flicker), Kokoro voices (flat), Unity (fixes none of the reported problems).
+
+## 2026-12-27 — The nightly case factory
+
+### Code plans the crime, the model only writes the words
+- **Decision:** `casegen/plan.py` decides who, where, when, which lies and what proves them. The model fills in a form of short blanks, each with its own rule, and only faulty blanks go back to it.
+- **Why:** On 2026-12-26 free models wrote whole cases that passed the checker, and all five that were read had holes. A model that never decides a fact cannot get one wrong; what is left to catch is a sentence that says too much or too little.
+- **Rejected:** Letting the model invent the plot and repairing it against the checker (the holes were in things nobody declared). LangGraph, chosen on 2026-11-19: the job turned out to be a straight line with one retry loop.
+
+### Who writes, who judges, who builds
+- **Decision:** Intellect 4 writes, with Particle 1 as backup. Particle 1 and Nemotron 3.5 Super VL judge. Nemotron and Particle fill in new worlds. All are OpenRouter `:free` models. The writer never judges its own work.
+- **Why:** Measured on 30 planted holes, this pair missed the fewest while seldom objecting to good cases. Intellect 4 as a judge blocked 7 of 9 good cases.
+- **Rejected:** Nemotron 3 Ultra (offline throughout testing). Paid models (not needed). One judge alone (each missed something the other caught).
+
+### Judges point, code decides
+- **Decision:** A judge reads each line against the one fact it must carry and may only name a line and a reason. One objection from either judge sends that line back for rewriting; a case still objected to after the allowed rounds is dropped.
+- **Why:** A yes/no verdict on a whole story was not something we could measure or repair. A named line can be rewritten alone.
+- **Rejected:** Scoring a case out of ten. Needing both judges to agree (misses more holes).
+
+### Worlds are forms filled from drawn parts
+- **Decision:** A world is a small file choosing colours, walls, furniture, outfits, victims and one sealed exit from a fixed list. Characters, movement and gestures are ready-made and shared by every world. Every new world is photographed and looked at once.
+- **Why:** Free models can choose well from a list but cannot draw. 30 of 30 worlds passed the form's rules, yet several still had wrong scenery that only showed in the photographs.
+- **Rejected:** Having the model write 3D code or animation (tried on 2026-12-26). Making a new world every night with nobody looking at it.
+
+### The middle question is "when did you last speak to the victim, and how was it?"
+- **Decision:** It replaces "what was between you and the victim". A suspect may claim a friendly early chat, and the victim's own dated note breaks it.
+- **Why:** Juan pointed out that the old question gave nothing evidence could contradict: everybody has a motive, so any "we got on fine" was obviously a lie. A time can be checked.
+- **Rejected:** Dropping to two questions (less to do, and one lie fewer to break).
+
+### Answers live on the server, not in the page
+- **Decision:** Publishing splits each case. The page gets the open half; one small Cloudflare Pages function holds the killer, the weapon and what breaks each lie, and answers one guess at a time. Secret recordings get unguessable names. A calendar fixes which case belongs to which day.
+- **Why:** It meets the launch spoiler rule at no cost, with no database.
+- **Rejected:** Supabase edge functions, for now (nothing needs a database until there are accounts).
+
+### KPIs / data produced this session (all measured, up to 05:35 on 2026-12-27)
+- Judges, first run on held-out wordings (30 planted holes): the pair caught 29 of 30 and wrongly blocked 2 of 9 good cases. The missed one is also stopped by code.
+- Judges, second run, after one judging instruction and a few case lines were corrected using the first run: 30 of 30 caught, 2 of 19 readings of good cases wrongly blocked. Not independent of the first run. The same author wrote both the holes and the judges.
+- Nightly run: 13 cases tried, 13 stocked, 12 different places, $0. 8 were right first time; judges sent 6 back. 3 were first stopped by faults in the game or the robot, since fixed, and passed on replay.
+- One of those 13 passed every gate and still had a hole, found by reading: a man shown playing the guitar that only two other people could reach. It is now a rule. So the gates are not yet proof of a sound case.
+- Worlds: 30 of 30 passed, 28 first time. 40 in total.
+- Game bugs the robot found: a walk that never ended when somebody stood in the way, an arrow that flickered at the screen edge, and taps on the top rim of any button being lost.
+- No real person has timed a case, and nothing has been tested on a real phone.
+
+### Final numbers and one correction (07:35 on 2026-12-27)
+- Nightly run in total: 20 tried, 18 stocked, 2 lost to busy free models, none rejected for good. 13 right first time, 8 sent back by a judge, 16 different places, $0.
+- 3 of those 18 passed every gate and still needed a line mended by hand after reading: the guitar above, and two titles or taglines saying "dawn" for an evening murder. Odd fixed wording in the toolkit's own text (a guitar in a drawer, a deaf person chatting) was also corrected in several cases. Each is now a rule or a changed text.
+- Stock: 30 cases with the two hand-written ones, 16 of them voiced, each of the 16 played through by the robot at phone and desktop size.
+- Correction: Particle 1 as backup writer means it can be used by changing one line. The runner does not switch by itself, and Particle would then need replacing as a judge.

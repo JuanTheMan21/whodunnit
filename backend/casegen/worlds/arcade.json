@@ -1,0 +1,68 @@
+{
+ "theme": "a seaside arcade in the rain",
+ "outside": "out on the pier",
+ "victims": [
+  "captain",
+  "explorer"
+ ],
+ "outfits": [
+  "sailor",
+  "deckhand",
+  "surfer",
+  "lifeguard"
+ ],
+ "door": "gate",
+ "sealed": "the only gate is still chained on the inside, and the dust on the padlock has not been touched",
+ "rooms": {
+  "entrance": {
+   "name": "Entrance",
+   "wall": "teal",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "portholes",
+   "furniture": [
+    "gate",
+    "railing",
+    "spotlight",
+    "plant"
+   ],
+   "exit": true
+  },
+  "pennyarcade": {
+   "name": "Penny Arcade",
+   "wall": "navy",
+   "trim": "pink",
+   "floor": "sky",
+   "back": "panels",
+   "furniture": [
+    "screens",
+    "console",
+    "clocktall"
+   ]
+  },
+  "prizeroom": {
+   "name": "Prize Room",
+   "wall": "plum",
+   "trim": "turmeric",
+   "floor": "cream",
+   "back": "curtains",
+   "furniture": [
+    "shelves",
+    "counter",
+    "jars"
+   ]
+  },
+  "backroom": {
+   "name": "Back Room",
+   "wall": "brown",
+   "trim": "leaf",
+   "floor": "navy",
+   "back": "boards",
+   "furniture": [
+    "crates",
+    "barrel",
+    "workbench"
+   ]
+  }
+ }
+}

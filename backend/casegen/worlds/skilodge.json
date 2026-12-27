@@ -1,0 +1,68 @@
+{
+ "theme": "a ski lodge in a snowstorm",
+ "outside": "out on the slopes",
+ "victims": [
+  "chef",
+  "explorer"
+ ],
+ "outfits": [
+  "skier",
+  "guide",
+  "ranger",
+  "cook"
+ ],
+ "door": "door",
+ "sealed": "snow has drifted knee high against the only door, and it is perfectly smooth",
+ "rooms": {
+  "entryhall": {
+   "name": "Entry Hall",
+   "wall": "cream",
+   "trim": "brown",
+   "floor": "navy",
+   "back": "boards",
+   "furniture": [
+    "door",
+    "lamp",
+    "luggage",
+    "mirror"
+   ],
+   "exit": true
+  },
+  "mainroom": {
+   "name": "Main Room",
+   "wall": "plum",
+   "trim": "cream",
+   "floor": "teal",
+   "back": "portraits",
+   "furniture": [
+    "fireplace",
+    "sofa",
+    "piano"
+   ]
+  },
+  "kitchen": {
+   "name": "Kitchen",
+   "wall": "turmeric",
+   "trim": "navy",
+   "floor": "brown",
+   "back": "canvas",
+   "furniture": [
+    "stove",
+    "fridge",
+    "sink"
+   ]
+  },
+  "bunkroom": {
+   "name": "Bunk Room",
+   "wall": "sky",
+   "trim": "pink",
+   "floor": "cream",
+   "back": "treetops",
+   "furniture": [
+    "bed",
+    "bunk",
+    "plant"
+   ]
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "theme": "a lighthouse in a storm",
+ "outside": "out on the rocks",
+ "victims": [
+  "captain",
+  "chef"
+ ],
+ "outfits": [
+  "sailor",
+  "deckhand",
+  "steward",
+  "engineer"
+ ],
+ "door": "door",
+ "sealed": "there is frost all over the handle of the only door, and nobody has touched it",
+ "rooms": {
+  "lobby": {
+   "name": "Lobby",
+   "wall": "teal",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "sea",
+   "furniture": [
+    "door",
+    "desk",
+    "mirror",
+    "plant"
+   ],
+   "exit": true
+  },
+  "tower": {
+   "name": "Tower",
+   "wall": "navy",
+   "trim": "cream",
+   "floor": "sky",
+   "back": "ropes",
+   "furniture": [
+    "helm",
+    "railing",
+    "clocktall"
+   ]
+  },
+  "lamproom": {
+   "name": "Lamp Room",
+   "wall": "pink",
+   "trim": "sky",
+   "floor": "leaf",
+   "back": "nightsky",
+   "furniture": [
+    "lamp",
+    "console",
+    "screens"
+   ]
+  },
+  "galley": {
+   "name": "Galley",
+   "wall": "plum",
+   "trim": "brown",
+   "floor": "chilli",
+   "back": "portholes",
+   "furniture": [
+    "stove",
+    "sink",
+    "plates"
+   ]
+  }
+ }
+}

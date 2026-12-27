@@ -1,0 +1,68 @@
+{
+ "theme": "a submarine on the sea bed",
+ "outside": "down on the sea bed",
+ "victims": [
+  "captain",
+  "chef"
+ ],
+ "outfits": [
+  "sailor",
+  "engineer",
+  "steward",
+  "diver"
+ ],
+ "door": "airlock",
+ "sealed": "the counter on the only airlock still says zero, so it has not been opened today",
+ "rooms": {
+  "diveroom": {
+   "name": "Dive Room",
+   "wall": "navy",
+   "trim": "teal",
+   "floor": "cream",
+   "back": "portholes",
+   "furniture": [
+    "airlock",
+    "helm",
+    "lockers",
+    "screens"
+   ],
+   "exit": true
+  },
+  "bridge": {
+   "name": "Bridge",
+   "wall": "teal",
+   "trim": "chilli",
+   "floor": "pink",
+   "back": "panels",
+   "furniture": [
+    "console",
+    "desk",
+    "lamp"
+   ]
+  },
+  "galley": {
+   "name": "Galley",
+   "wall": "pink",
+   "trim": "sky",
+   "floor": "leaf",
+   "back": "sea",
+   "furniture": [
+    "stove",
+    "fridge",
+    "sink"
+   ]
+  },
+  "bunks": {
+   "name": "Bunks",
+   "wall": "leaf",
+   "trim": "brown",
+   "floor": "plum",
+   "back": "pipes",
+   "furniture": [
+    "bunk",
+    "mirror",
+    "barrel"
+   ]
+  }
+ }
+}

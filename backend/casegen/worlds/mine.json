@@ -1,0 +1,68 @@
+{
+ "theme": "an old gold mine turned hotel",
+ "outside": "out on the mountain",
+ "victims": [
+  "explorer",
+  "mayor"
+ ],
+ "outfits": [
+  "engineer",
+  "digger",
+  "barkeep",
+  "guest"
+ ],
+ "door": "gate",
+ "sealed": "the only gate is still chained on the inside, and the dust on the padlock has not been touched",
+ "rooms": {
+  "entrancehall": {
+   "name": "Entrance Hall",
+   "wall": "cream",
+   "trim": "brown",
+   "floor": "teal",
+   "back": "boards",
+   "furniture": [
+    "gate",
+    "counter",
+    "lamp",
+    "clocktall"
+   ],
+   "exit": true
+  },
+  "bunkroom": {
+   "name": "Bunk Room",
+   "wall": "navy",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "ropes",
+   "furniture": [
+    "bunk",
+    "lockers",
+    "stove"
+   ]
+  },
+  "mineshaft": {
+   "name": "Mine Shaft",
+   "wall": "plum",
+   "trim": "turmeric",
+   "floor": "sky",
+   "back": "pipes",
+   "furniture": [
+    "crates",
+    "workbench",
+    "spotlight"
+   ]
+  },
+  "goldvault": {
+   "name": "Gold Vault",
+   "wall": "teal",
+   "trim": "turmeric",
+   "floor": "brown",
+   "back": "panels",
+   "furniture": [
+    "shelves",
+    "specimens",
+    "armour"
+   ]
+  }
+ }
+}

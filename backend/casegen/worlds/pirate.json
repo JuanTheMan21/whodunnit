@@ -1,0 +1,68 @@
+{
+ "theme": "a pirate ship restaurant",
+ "outside": "out on the rocks",
+ "victims": [
+  "captain",
+  "chef"
+ ],
+ "outfits": [
+  "sailor",
+  "cook",
+  "waiter",
+  "guest"
+ ],
+ "door": "door",
+ "sealed": "the only door is still chained on the inside, and the dust on the padlock has not been touched",
+ "rooms": {
+  "entrydeck": {
+   "name": "Entry Deck",
+   "wall": "teal",
+   "trim": "brown",
+   "floor": "cream",
+   "back": "portholes",
+   "furniture": [
+    "door",
+    "helm",
+    "railing",
+    "barrel"
+   ],
+   "exit": true
+  },
+  "dininghall": {
+   "name": "Dining Hall",
+   "wall": "navy",
+   "trim": "turmeric",
+   "floor": "brown",
+   "back": "sea",
+   "furniture": [
+    "dinner",
+    "plates",
+    "lamp"
+   ]
+  },
+  "galley": {
+   "name": "Galley",
+   "wall": "chilli",
+   "trim": "cream",
+   "floor": "teal",
+   "back": "panels",
+   "furniture": [
+    "stove",
+    "fridge",
+    "sink"
+   ]
+  },
+  "cabin": {
+   "name": "Cabin",
+   "wall": "plum",
+   "trim": "sky",
+   "floor": "leaf",
+   "back": "portraits",
+   "furniture": [
+    "bunk",
+    "desk",
+    "mirror"
+   ]
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+  "case": "ffiles",
+  "note": "Audit of web/game/cases/ffiles/case.js as written. BREAKS = a careful player could fairly call it proof.",
+  "people": {
+    "feba": { "at": "Rooftop", "holds": ["vadapav"], "notices": [] },
+    "juan": { "at": "Rooftop", "holds": ["laser"], "notices": ["frankie"] },
+    "bob": { "at": "Balcony", "holds": ["vadapav"], "notices": [] },
+    "frankie": { "at": "Rooftop", "holds": ["vadapav"], "notices": ["emran"] },
+    "emran": { "at": "Rooftop", "holds": [], "notices": ["frankie"], "missed": { "feba": "the victim gives no statement", "juan": "the victim gives no statement" } }
+  },
+  "single_objects": ["vadapav", "laser"],
+  "resting": { "laser": "the Stairwell" },
+  "claims": {
+    "feba.where": { "at": "Courtyard" },
+    "feba.with": { "notices": [] },
+    "feba.hands": { "holds": ["vadapav"] },
+    "juan.where": { "at": "Rooftop" },
+    "juan.with": { "notices": ["frankie"] },
+    "juan.hands": { "holds": ["vadapav"] },
+    "bob.where": {},
+    "bob.with": { "at": "Rooftop", "notices": ["frankie"] },
+    "bob.hands": { "holds": ["vadapav"] },
+    "frankie.where": { "at": "Rooftop" },
+    "frankie.with": { "notices": ["emran"] },
+    "frankie.hands": { "holds": ["catnip"] }
+  },
+  "lies": ["feba.where", "juan.hands", "bob.with", "frankie.hands"],
+  "exhibits": ["WRAPPER", "SUITCASE", "JACKET", "SANDAL", "NOTES", "COLLAR"],
+  "evidence_time": { "WRAPPER": "moment", "SUITCASE": "moment", "JACKET": "moment", "SANDAL": "after: she climbed up because she heard him cry" },
+  "rules": ["frankie.hands|WRAPPER", "bob.with|SUITCASE", "juan.hands|JACKET", "feba.where|SANDAL"],
+  "about": {
+    "WRAPPER": "It ties only Frankie to the vada pav.",
+    "SUITCASE": "It places only Bob, asleep on the Balcony.",
+    "JACKET": "It shows only what Juan was carrying.",
+    "SANDAL": "It places only Feba on the Rooftop.",
+    "NOTES": "It says what the fight was about and names nobody.",
+    "COLLAR": "It shows where the fight was and that fur was torn out."
+  },
+  "pairs": {
+    "frankie.hands": { "WRAPPER": "BREAKS" },
+    "bob.with": { "SUITCASE": "BREAKS" },
+    "juan.hands": { "JACKET": "BREAKS" },
+    "feba.where": { "SANDAL": "BREAKS" },
+    "feba.hands": { "WRAPPER": "BREAKS" },
+    "bob.hands": { "WRAPPER": "BREAKS", "SUITCASE": "BREAKS" }
+  }
+}

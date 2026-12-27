@@ -1,0 +1,378 @@
+{
+ "format": 3,
+ "id": "fog-warning",
+ "title": "Fog Warning",
+ "tagline": "A ferry is stuck in the fog, and somebody has killed the captain. He knew too much about his crew.",
+ "film": {
+  "place": "Half past eight. The last ferry of the night has stopped in the fog.",
+  "inside": "There are five people on board. Soon there will be four.",
+  "victim": "This is Captain Rao. He keeps a logbook, and he writes down everything."
+ },
+ "set": {
+  "galley": {
+   "wall": "turmeric",
+   "trim": "chilli",
+   "floor": "teal",
+   "furniture": [
+    "fridge",
+    "stove",
+    "plates"
+   ]
+  },
+  "saloon": {
+   "wall": "teal",
+   "trim": "cream",
+   "floor": "brown",
+   "furniture": [
+    "door",
+    "sofa",
+    "plant",
+    "lamp"
+   ]
+  },
+  "wheelhouse": {
+   "wall": "sky",
+   "trim": "navy",
+   "floor": "navy",
+   "furniture": [
+    "window",
+    "shelves",
+    "barrel"
+   ]
+  }
+ },
+ "victim": {
+  "name": "Captain Rao",
+  "role": "Captain of the ferry",
+  "look": "captain"
+ },
+ "moment": "9:17",
+ "scene": "wheelhouse",
+ "killer": "feba",
+ "weapon": "TROPHY",
+ "rooms": {
+  "galley": "Galley",
+  "saloon": "Saloon",
+  "wheelhouse": "Wheelhouse"
+ },
+ "setup": "The last ferry of the night is stuck in fog. Captain Rao has a secret written down about each of his crew, and he means to hand the logbook to the harbour police in the morning. At 9:15 the lights fail. At 9:20 they come back, and he is dead in the wheelhouse.",
+ "suspects": {
+  "emran": {
+   "name": "Emran",
+   "job": "Cooks for the passengers",
+   "now": "galley",
+   "intro": "Emran is sniffing the prawns. He frowns, and shuts the fridge quickly.",
+   "hello": "Terrible, terrible. Mind the wrench, it's holding my gas pipe together.",
+   "truth": {
+    "at": "galley",
+    "saw": [
+     "juan"
+    ],
+    "last": {
+     "at": "9:05",
+     "mood": "trouble"
+    }
+   },
+   "lie": "last",
+   "says": {
+    "where": {
+     "line": "In my galley, stirring the curry by feel.",
+     "claim": {
+      "at": "galley"
+     }
+    },
+    "last": {
+     "line": "Lunchtime. He had seconds! He never had one bad word for my cooking.",
+     "claim": {
+      "last": {
+       "at": "1:00",
+       "mood": "friendly"
+      }
+     }
+    },
+    "saw": {
+     "line": "Juan. He walked into my fridge and said sorry to it.",
+     "claim": {
+      "saw": [
+       "juan"
+      ]
+     }
+    }
+   },
+   "caught": "It was the prawns, all right? They'd been in there a while. Thirty people were ill, and he wanted me to stand up and say so.",
+   "after": "In the galley, stirring the curry",
+   "secret": {
+    "word": "PRAWNS",
+    "text": "Made thirty passengers ill",
+    "proof": "FRIDGE"
+   },
+   "miss": "You've got nothing. Would you like some curry?"
+  },
+  "feba": {
+   "name": "Feba",
+   "job": "Sells the tickets",
+   "now": "saloon",
+   "intro": "Feba is counting the ticket money. She counts it again, more quietly.",
+   "hello": "Poor man. And his lovely clock's cracked as well. Who would do a thing like that?",
+   "truth": {
+    "at": "wheelhouse",
+    "saw": [],
+    "last": {
+     "at": "9:00",
+     "mood": "trouble"
+    }
+   },
+   "lie": "where",
+   "says": {
+    "where": {
+     "line": "I'd popped into the galley for some ice. It was pitch dark, so I don't suppose they noticed me.",
+     "claim": {
+      "at": "galley"
+     }
+    },
+    "last": {
+     "line": "Nine o'clock. We had words about money. Who doesn't?",
+     "claim": {
+      "last": {
+       "at": "9:00",
+       "mood": "trouble"
+      }
+     }
+    },
+    "saw": {
+     "line": "Not a thing. It was like being inside a sock.",
+     "claim": {
+      "saw": []
+     }
+    }
+   },
+   "caught": "Fine. I never went for ice. I was on my own, and where I was is my business.",
+   "after": "Not in the galley. Won't say where",
+   "secret": {
+    "word": "TICKETS",
+    "text": "Kept half the ticket money",
+    "proof": "CLOCK"
+   },
+   "miss": "Is that all? You'll have to buy a ticket like everybody else."
+  },
+  "juan": {
+   "name": "Juan",
+   "job": "Steers the ferry",
+   "now": "wheelhouse",
+   "intro": "Juan is at the wheel, squinting. He says it's the fog.",
+   "hello": "We're stuck until the fog lifts. The captain's trophy cabinet is up here too. Don't touch it.",
+   "truth": {
+    "at": "galley",
+    "saw": [
+     "emran"
+    ],
+    "last": {
+     "at": "8:40",
+     "mood": "friendly"
+    }
+   },
+   "lie": "saw",
+   "says": {
+    "where": {
+     "line": "In the galley. I'd smelled curry.",
+     "claim": {
+      "at": "galley"
+     }
+    },
+    "last": {
+     "line": "Twenty to nine, when we stopped. He said \"well steered\" and gave me a peppermint.",
+     "claim": {
+      "last": {
+       "at": "8:40",
+       "mood": "friendly"
+      }
+     }
+    },
+    "saw": {
+     "line": "A stranger, right across the galley, at the far window. I saw his face as clear as day.",
+     "claim": {
+      "saw": [
+       "stranger"
+      ]
+     }
+    }
+   },
+   "caught": "I can't see a thing past my own arm. There wasn't any stranger. If people knew, I'd never steer a boat again.",
+   "after": "In the galley, following the smell of curry",
+   "secret": {
+    "word": "EYES",
+    "text": "Too short-sighted to steer",
+    "proof": "LETTER"
+   },
+   "miss": "I don't see what you mean. I mean, I see fine."
+  },
+  "bob": {
+   "name": "Bob",
+   "job": "Looks after the engine",
+   "now": "saloon",
+   "intro": "Bob is wiping his boots. The engine has been thirsty lately, he says.",
+   "hello": "Engine's fine. It's the captain that's stopped.",
+   "truth": {
+    "at": "saloon",
+    "saw": [],
+    "last": {
+     "at": "8:30",
+     "mood": "trouble"
+    }
+   },
+   "lie": "where",
+   "says": {
+    "where": {
+     "line": "Out on deck, checking the anchor. I came in when the lights did.",
+     "claim": {
+      "at": "outside"
+     }
+    },
+    "last": {
+     "line": "Half past eight. He was counting my diesel cans again. Out loud.",
+     "claim": {
+      "last": {
+       "at": "8:30",
+       "mood": "trouble"
+      }
+     }
+    },
+    "saw": {
+     "line": "Nobody. Heard nobody either.",
+     "claim": {
+      "saw": []
+     }
+    }
+   },
+   "caught": "I sell a bit of diesel. Everybody does. I was hiding a can behind the sofa when my boots stuck. Bob had to leave them there.",
+   "after": "In the saloon, hiding a diesel can",
+   "secret": {
+    "word": "DIESEL",
+    "text": "Sells the ferry's diesel",
+    "proof": "BOOTS"
+   },
+   "miss": "Bob's heard engines make more sense than that."
+  }
+ },
+ "exhibits": {
+  "BODY": {
+   "kind": "body",
+   "name": "Captain Rao",
+   "room": "wheelhouse",
+   "prop": "victim",
+   "text": "One blow to the forehead. It has left letters on his skin, backwards: RENNIW. His watch stopped when he fell, at 9:17. His logbook says: \"For the police. Emran: PRAWNS. Feba: TICKETS. Juan: EYES. Bob: DIESEL.\""
+  },
+  "TROPHY": {
+   "kind": "weapon",
+   "name": "The brass trophy",
+   "word": "trophy",
+   "room": "wheelhouse",
+   "prop": "trophy",
+   "reach": [
+    "feba",
+    "juan"
+   ],
+   "guilty": "One handle is bent",
+   "text": "The ferry race cup, with WINNER in raised letters round the rim. One handle is bent. It was back in its locked cabinet, wiped clean. The lock has a number, and the captain only ever told it to Feba and Juan."
+  },
+  "CLOCK": {
+   "kind": "weapon",
+   "name": "The ship's clock",
+   "word": "clock",
+   "room": "wheelhouse",
+   "prop": "clock",
+   "guilty": "a big crack in the glass",
+   "clear": "There isn't a letter on it, only numbers",
+   "text": "Heavy brass, knocked crooked on its stand, with a big crack in the glass. There isn't a letter on it, only numbers. Folded up inside is a note in the captain's writing: \"Feba sold 90 tickets. She paid in for 45.\""
+  },
+  "WRENCH": {
+   "kind": "weapon",
+   "name": "The big wrench",
+   "word": "wrench",
+   "room": "galley",
+   "prop": "wrench",
+   "guilty": "a wet red smear on the handle",
+   "clear": "it hasn't moved since eight",
+   "text": "Long, heavy, and there's a wet red smear on the handle. It's chilli sauce. The wrench is clamped round the gas pipe, holding it shut. If anyone had borrowed it, the stove would have gone out, so it hasn't moved since eight."
+  },
+  "FRIDGE": {
+   "kind": "lie",
+   "name": "The galley fridge",
+   "room": "galley",
+   "prop": "fridge",
+   "breaks": "emran.last",
+   "line": "He never had one bad word for my cooking",
+   "proof": "Told Emran at 9:05",
+   "so": "They spoke at 9:05, not at lunch, and it was a threat.",
+   "text": "A box of grey prawns, three weeks old. The captain has stuck a note to the lid. \"Told Emran at 9:05: thirty passengers were ill, and it was these. Own up tonight, or I will.\"",
+   "how": "note"
+  },
+  "CAMERA": {
+   "kind": "lie",
+   "name": "The galley camera",
+   "room": "galley",
+   "prop": "camera",
+   "breaks": "feba.where",
+   "denies": "galley",
+   "places": {
+    "emran": "galley",
+    "juan": "galley"
+   },
+   "line": "I'd popped into the galley for some ice",
+   "proof": "Nobody else comes in",
+   "so": "The camera can see in the dark, and Feba was never in the galley.",
+   "text": "It films Emran's cookery show, and it can see in the dark. It has the whole galley from 9:00. At 9:17 Emran is stirring and Juan is feeling his way along the fridge. Nobody else comes in until the lights do.",
+   "how": "camera"
+  },
+  "LETTER": {
+   "kind": "lie",
+   "name": "The optician's letter",
+   "room": "saloon",
+   "prop": "letter",
+   "breaks": "juan.saw",
+   "line": "I saw his face as clear as day",
+   "proof": "He cannot see past the end of his arm",
+   "so": "Juan can't see across a room, even with the lights on.",
+   "text": "Dropped behind a cushion, and dated last month. \"Juan must not steer a boat. He cannot see past the end of his arm, and glasses won't help.\" The captain has written on it: \"He never told me.\"",
+   "how": "state"
+  },
+  "BOOTS": {
+   "kind": "lie",
+   "name": "Bob's boots",
+   "room": "saloon",
+   "prop": "boots",
+   "breaks": "bob.where",
+   "denies": "outside",
+   "closed": true,
+   "line": "Out on deck, checking the anchor",
+   "proof": "The only marks in it are Bob's boots, coming from the sofa",
+   "so": "Bob was in the saloon in the dark, and nobody used the deck door.",
+   "text": "A tin of varnish fell when the lights failed, right across the only door to the deck. It set in five minutes. The only marks in it are Bob's boots, coming from the sofa, stuck fast. Beside them: a diesel can marked FOR SALE.",
+   "how": "barrier"
+  }
+ },
+ "near": {
+  "emran.where|CAMERA": "This backs Emran up. He was at the stove at 9:17.",
+  "emran.saw|CAMERA": "That's true. Juan was there, feeling his way along the fridge.",
+  "emran.last|BODY": "He's in the logbook, so something was wrong. Find out when they talked about it.",
+  "emran.where|WRENCH": "The gas stayed on, so somebody could cook. That fits what he said.",
+  "juan.where|CAMERA": "This backs Juan up. He was in the galley at 9:17.",
+  "juan.saw|CAMERA": "It shows Juan in the galley, but it doesn't show the window. Could he have seen that far?",
+  "juan.saw|BOOTS": "Nobody came in from the deck. But he said the stranger was at the window.",
+  "juan.last|LETTER": "The captain had read this, and he never said so to Juan. The peppermint can be true.",
+  "juan.last|BODY": "He's in the logbook, but the captain may not have told him. This doesn't show a lie.",
+  "juan.where|LETTER": "His eyes don't tell you where he was. What did he say he saw?",
+  "feba.where|TROPHY": "She knows the number, but so does Juan. This doesn't show where she was.",
+  "feba.where|CLOCK": "This is about what she was hiding, not where she was.",
+  "feba.last|CLOCK": "That's true. The words were about this money.",
+  "feba.last|BODY": "She's in the logbook, and she told you there was trouble. That part is true.",
+  "bob.last|BOOTS": "That's true, and here's one of the cans. So where was he when he hid it?",
+  "bob.last|BODY": "He's in the logbook, and he told you there was trouble. That part is true.",
+  "bob.saw|BOOTS": "He was in the saloon by himself, so he may well have seen nobody."
+ },
+ "ending": {
+  "why": "kept half the ticket money",
+  "confession": "Forty-five tickets! That's all it was. He was going to hand me to the police over forty-five tickets. So I gave him first prize.",
+  "explain": "The captain's forehead said WINNER, so it was the trophy, and only Feba and Juan knew the number. Juan is on camera in the galley. Nobody came in from the deck. That leaves Feba, who'd been keeping the ticket money."
+ }
+}

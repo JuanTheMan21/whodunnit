@@ -1,0 +1,68 @@
+{
+ "theme": "a newspaper office on deadline night",
+ "outside": "out on the street",
+ "victims": [
+  "mayor",
+  "chef"
+ ],
+ "outfits": [
+  "porter",
+  "guard",
+  "waiter",
+  "cook"
+ ],
+ "door": "door",
+ "sealed": "the only door was painted an hour before, and the wet paint across the gap has not been broken",
+ "rooms": {
+  "lobby": {
+   "name": "Lobby",
+   "wall": "cream",
+   "trim": "brown",
+   "floor": "teal",
+   "back": "portraits",
+   "furniture": [
+    "door",
+    "desk",
+    "lamp",
+    "mirror"
+   ],
+   "exit": true
+  },
+  "newsroom": {
+   "name": "Newsroom",
+   "wall": "navy",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "skyline",
+   "furniture": [
+    "shelves",
+    "window",
+    "clocktall"
+   ]
+  },
+  "pressroom": {
+   "name": "Pressroom",
+   "wall": "plum",
+   "trim": "sky",
+   "floor": "chilli",
+   "back": "panels",
+   "furniture": [
+    "console",
+    "screens",
+    "workbench"
+   ]
+  },
+  "darkroom": {
+   "name": "Darkroom",
+   "wall": "teal",
+   "trim": "pink",
+   "floor": "leaf",
+   "back": "city",
+   "furniture": [
+    "sink",
+    "tank",
+    "plates"
+   ]
+  }
+ }
+}

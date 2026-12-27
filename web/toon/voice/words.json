@@ -1,0 +1,162 @@
+{
+ "film_0": [
+  "bm_george",
+  "Christmas Eve. The snow has stopped, the road has gone, and the church of St Agnes is all alone."
+ ],
+ "film_1": [
+  "bm_george",
+  "Inside, five people are rehearsing for midnight. By midnight, there will be four."
+ ],
+ "film_2": [
+  "bm_george",
+  "Emran, on punch."
+ ],
+ "film_3": [
+  "bm_george",
+  "Feba, on organ."
+ ],
+ "film_4": [
+  "bm_george",
+  "Bob, on bell."
+ ],
+ "film_5": [
+  "bm_george",
+  "Juan, in charge. He says."
+ ],
+ "film_6": [
+  "bm_george",
+  "And dear old Noel. Everybody's favourite Santa."
+ ],
+ "film_7": [
+  "bm_george",
+  "Eleven forty. The lights go out."
+ ],
+ "film_8": [
+  "bm_george",
+  "Eleven forty-five. They come back on. Noel does not."
+ ],
+ "film_9": [
+  "bm_george",
+  "Nobody in. Nobody out. One of the four did it. And you, Detective, have just arrived."
+ ],
+ "film_10": [
+  "bm_george",
+  "Tap anywhere, and you'll walk there. Tap a person to question them."
+ ],
+ "film_11": [
+  "bm_george",
+  "Look for the gold stars. Each one is something worth searching."
+ ],
+ "film_12": [
+  "bm_george",
+  "Everybody tells exactly one lie. Open your case board, and pin the lie to the evidence that breaks it."
+ ],
+ "emran_hello": [
+  "hm_omega",
+  "Detective! Mind the stove. And the pies. And me, I'm very upset."
+ ],
+ "emran_miss": [
+  "hm_omega",
+  "That proves nothing, except that you're hungry."
+ ],
+ "emran_where": [
+  "hm_omega",
+  "Right here in the vestry. It's the only warm room in the building."
+ ],
+ "emran_hands": [
+  "hm_omega",
+  "A tray of mince pies. Both hands, very hot, very heroic."
+ ],
+ "emran_hands_caught": [
+  "hm_omega",
+  "All right! It was the communion wine. The punch needed help. Please don't tell the vicar."
+ ],
+ "emran_notice": [
+  "hm_omega",
+  "Snoring. Bob was in that armchair, going like a tractor."
+ ],
+ "feba_hello": [
+  "hf_beta",
+  "I played right through the dark. The show goes on, Detective. Well. It did."
+ ],
+ "feba_miss": [
+  "hf_beta",
+  "Wrong note, Detective. Try again."
+ ],
+ "feba_where": [
+  "hf_beta",
+  "At the organ, in the nave. I never left the bench."
+ ],
+ "feba_hands": [
+  "hf_beta",
+  "Organ keys, all ten fingers. It's a pump organ. It doesn't need the lights."
+ ],
+ "feba_notice": [
+  "hf_beta",
+  "Juan. He was right beside me, turning my pages."
+ ],
+ "feba_notice_caught": [
+  "hf_beta",
+  "I didn't notice anybody. Juan told me afterwards he'd been there, and I just... said it. I felt silly."
+ ],
+ "juan_hello": [
+  "am_eric",
+  "We open in twenty minutes and Santa is dead. Do you know what that does to a schedule?"
+ ],
+ "juan_miss": [
+  "am_eric",
+  "Is that it? I've had tougher notes from a sheep."
+ ],
+ "juan_where": [
+  "am_eric",
+  "In the nave, on the stool beside Feba, turning her pages."
+ ],
+ "juan_where_caught": [
+  "am_eric",
+  "Fine, I wasn't on the stool. I stepped outside, to the porch, for some air. You can't prove I didn't."
+ ],
+ "juan_again_caught": [
+  "am_eric",
+  "Then I've got nothing more to say to you."
+ ],
+ "juan_hands": [
+  "am_eric",
+  "One of the tree decorations. Somebody has to look after them."
+ ],
+ "juan_notice": [
+  "am_eric",
+  "The bell. One dull thud, right above my head."
+ ],
+ "bob_hello": [
+  "hm_psi",
+  "Evening. Bob rings the bell. Bob doesn't do the talking."
+ ],
+ "bob_miss": [
+  "hm_psi",
+  "Bob doesn't see what that's got to do with it."
+ ],
+ "bob_where": [
+  "hm_psi",
+  "Here in the tower. At my rope, where a ringer should be."
+ ],
+ "bob_where_caught": [
+  "hm_psi",
+  "I was asleep in the vestry. Thirty years a ringer, and I slept through it. I was ashamed."
+ ],
+ "bob_hands": [
+  "hm_psi",
+  "My flask. Hot chocolate. Had it on my lap."
+ ],
+ "bob_notice": [
+  "hm_psi",
+  "Nothing. Didn't hear a thing till the lights came on."
+ ],
+ "confession": [
+  "am_eric",
+  "He looked up at the tree and said, \"That's not our star.\" I sold the real one in October. It was only silver! It was only one star!"
+ ],
+ "juan_notice_caught": [
+  "am_eric",
+  "I... I have very good ears."
+ ]
+}

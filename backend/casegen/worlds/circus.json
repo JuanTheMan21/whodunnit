@@ -1,0 +1,68 @@
+{
+ "theme": "a travelling circus after the last show",
+ "outside": "out on the lot",
+ "victims": [
+  "chef",
+  "captain"
+ ],
+ "outfits": [
+  "clown",
+  "actor",
+  "usher",
+  "dancer"
+ ],
+ "door": "gate",
+ "sealed": "the only gate is still chained on the inside, and the dust on the padlock has not been touched",
+ "rooms": {
+  "tent": {
+   "name": "Tent",
+   "wall": "cream",
+   "trim": "sky",
+   "floor": "brown",
+   "back": "ropes",
+   "furniture": [
+    "gate",
+    "spotlight",
+    "costumes",
+    "luggage"
+   ],
+   "exit": true
+  },
+  "ring": {
+   "name": "Ring",
+   "wall": "teal",
+   "trim": "pink",
+   "floor": "navy",
+   "back": "canvas",
+   "furniture": [
+    "barrel",
+    "piano",
+    "crates"
+   ]
+  },
+  "cookhouse": {
+   "name": "Cookhouse",
+   "wall": "chilli",
+   "trim": "cream",
+   "floor": "turmeric",
+   "back": "panels",
+   "furniture": [
+    "stove",
+    "sink",
+    "plates"
+   ]
+  },
+  "wagon": {
+   "name": "Wagon",
+   "wall": "brown",
+   "trim": "plum",
+   "floor": "leaf",
+   "back": "boards",
+   "furniture": [
+    "bed",
+    "desk",
+    "mirror"
+   ]
+  }
+ }
+}

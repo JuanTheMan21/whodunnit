@@ -1,0 +1,68 @@
+{
+ "theme": "a zoo after closing time",
+ "outside": "outside the gates",
+ "victims": [
+  "chef",
+  "explorer"
+ ],
+ "outfits": [
+  "ranger",
+  "guide",
+  "curator",
+  "botanist"
+ ],
+ "door": "gate",
+ "sealed": "the mud at the only gate is soft from the rain, and there is not one footprint in it",
+ "rooms": {
+  "tickethall": {
+   "name": "Ticket Hall",
+   "wall": "teal",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "jungle",
+   "furniture": [
+    "gate",
+    "counter",
+    "lamp",
+    "plant"
+   ],
+   "exit": true
+  },
+  "reptilehouse": {
+   "name": "Reptile House",
+   "wall": "leaf",
+   "trim": "pink",
+   "floor": "sky",
+   "back": "panels",
+   "furniture": [
+    "tank",
+    "specimens",
+    "shelves"
+   ]
+  },
+  "lionhouse": {
+   "name": "Lion House",
+   "wall": "plum",
+   "trim": "turmeric",
+   "floor": "chilli",
+   "back": "treetops",
+   "furniture": [
+    "barrel",
+    "palm",
+    "railing"
+   ]
+  },
+  "staffkitchen": {
+   "name": "Staff Kitchen",
+   "wall": "navy",
+   "trim": "sky",
+   "floor": "cream",
+   "back": "pipes",
+   "furniture": [
+    "stove",
+    "fridge",
+    "sink"
+   ]
+  }
+ }
+}

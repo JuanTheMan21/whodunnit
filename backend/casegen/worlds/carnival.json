@@ -1,0 +1,68 @@
+{
+ "theme": "a carnival float workshop the night before the parade",
+ "outside": "out on the fairground",
+ "victims": [
+  "mayor",
+  "chef"
+ ],
+ "outfits": [
+  "painter",
+  "engineer",
+  "clown",
+  "actor"
+ ],
+ "door": "gate",
+ "sealed": "the only gate was painted an hour before, and the wet paint across the gap has not been broken",
+ "rooms": {
+  "entrance": {
+   "name": "Entrance",
+   "wall": "teal",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "curtains",
+   "furniture": [
+    "gate",
+    "railing",
+    "clocktall",
+    "spotlight"
+   ],
+   "exit": true
+  },
+  "paintshop": {
+   "name": "Paint Shop",
+   "wall": "plum",
+   "trim": "turmeric",
+   "floor": "navy",
+   "back": "boards",
+   "furniture": [
+    "workbench",
+    "jars",
+    "shelves"
+   ]
+  },
+  "propstore": {
+   "name": "Prop Store",
+   "wall": "leaf",
+   "trim": "pink",
+   "floor": "cream",
+   "back": "ropes",
+   "furniture": [
+    "crates",
+    "barrel",
+    "costumes"
+   ]
+  },
+  "paradehall": {
+   "name": "Parade Hall",
+   "wall": "chilli",
+   "trim": "sky",
+   "floor": "teal",
+   "back": "canvas",
+   "furniture": [
+    "boat",
+    "palm",
+    "parasol"
+   ]
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "theme": "a covered night market in the rain",
+ "outside": "out in the rain",
+ "victims": [
+  "chef",
+  "mayor"
+ ],
+ "outfits": [
+  "cook",
+  "waiter",
+  "guest",
+  "musician"
+ ],
+ "door": "gate",
+ "sealed": "the mud at the only gate is soft from the rain, and there is not one footprint in it",
+ "rooms": {
+  "fishstall": {
+   "name": "Fish Stall",
+   "wall": "teal",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "ropes",
+   "furniture": [
+    "gate",
+    "crates",
+    "lamp",
+    "railing"
+   ],
+   "exit": true
+  },
+  "noodlestall": {
+   "name": "Noodle Stall",
+   "wall": "chilli",
+   "trim": "turmeric",
+   "floor": "navy",
+   "back": "boards",
+   "furniture": [
+    "counter",
+    "stove",
+    "jars"
+   ]
+  },
+  "rainalley": {
+   "name": "Rain Alley",
+   "wall": "sky",
+   "trim": "plum",
+   "floor": "brown",
+   "back": "curtains",
+   "furniture": [
+    "sacks",
+    "barrel",
+    "spotlight"
+   ]
+  },
+  "teastall": {
+   "name": "Tea Stall",
+   "wall": "plum",
+   "trim": "pink",
+   "floor": "cream",
+   "back": "panels",
+   "furniture": [
+    "shelves",
+    "plates",
+    "sink"
+   ]
+  }
+ }
+}

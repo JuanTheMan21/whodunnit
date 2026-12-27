@@ -1,0 +1,68 @@
+{
+ "theme": "a farm on the eve of the country fair",
+ "outside": "down the lane",
+ "victims": [
+  "chef",
+  "mayor"
+ ],
+ "outfits": [
+  "cook",
+  "neighbour",
+  "musician",
+  "partygoer"
+ ],
+ "door": "gate",
+ "sealed": "the mud at the only gate is soft from the rain, and there is not one footprint in it",
+ "rooms": {
+  "milkingshed": {
+   "name": "Milking Shed",
+   "wall": "cream",
+   "trim": "leaf",
+   "floor": "brown",
+   "back": "boards",
+   "furniture": [
+    "gate",
+    "sacks",
+    "barrel",
+    "workbench"
+   ],
+   "exit": true
+  },
+  "tackroom": {
+   "name": "Tack Room",
+   "wall": "brown",
+   "trim": "sky",
+   "floor": "teal",
+   "back": "panels",
+   "furniture": [
+    "shelves",
+    "mirror",
+    "desk"
+   ]
+  },
+  "feedstore": {
+   "name": "Feed Store",
+   "wall": "leaf",
+   "trim": "pink",
+   "floor": "navy",
+   "back": "canvas",
+   "furniture": [
+    "jars",
+    "crates",
+    "window"
+   ]
+  },
+  "farmkitchen": {
+   "name": "Farm Kitchen",
+   "wall": "teal",
+   "trim": "chilli",
+   "floor": "plum",
+   "back": "treetops",
+   "furniture": [
+    "stove",
+    "fridge",
+    "sink"
+   ]
+  }
+ }
+}

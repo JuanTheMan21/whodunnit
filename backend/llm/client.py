@@ -148,8 +148,21 @@ def _retry_delay(response: httpx.Response, attempt: int, max_backoff_s: float) -
         if delay is not None and math.isfinite(delay) and delay >= 0:
             if delay > max_backoff_s:
                 return None
-            return delay
+            # "retry in 1 s" from a busy free model is often wrong seven times running, so still wait longer each time
+            return min(max(delay, float(2 ** (attempt - 1))), max_backoff_s)
     return float(2 ** (attempt - 1))
+
+
+def _error_text(response: httpx.Response) -> str:
+    """The provider's own reason, e.g. a 404 caused by an account privacy setting."""
+    try:
+        error = response.json()["error"]
+        message = str(error["message"])[:200]
+    except (ValueError, KeyError, TypeError):
+        return ""
+    meta = error.get("metadata")
+    raw = meta.get("raw") if isinstance(meta, dict) else None
+    return f": {message}" + (f" ({str(raw)[:200]})" if raw else "")
 
 
 def _parse_success(body: object) -> tuple[str, int, int, bool]:
@@ -236,7 +249,7 @@ class LLMClient:
                 attempt += 1
                 if attempt > self.max_retries:
                     self.usage.record_failure(provider.name)
-                    raise _ProviderFailed("429: retries exhausted")
+                    raise _ProviderFailed(f"429: retries exhausted{_error_text(response)}")
                 delay = _retry_delay(response, attempt, self.max_backoff_s)
                 if delay is None:
                     self.usage.record_failure(provider.name)
@@ -246,7 +259,7 @@ class LLMClient:
 
             if response.status_code >= 400:
                 self.usage.record_failure(provider.name)
-                raise _ProviderFailed(f"http {response.status_code}")
+                raise _ProviderFailed(f"http {response.status_code}{_error_text(response)}")
 
             try:
                 body = response.json()

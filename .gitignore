@@ -26,3 +26,9 @@ graphify-out/
 web/qa/out/
 scratch_*/
 node_modules/
+
+# The built site and generated cases: remade by backend/casegen
+dist/
+casegen_out/
+# Recordings of generated cases hold the confessions, and this repository is public
+web/toon/voice/*-[0-9]*/

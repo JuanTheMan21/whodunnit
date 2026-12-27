@@ -1,0 +1,68 @@
+{
+ "theme": "a hot spring hotel in the snow",
+ "outside": "out in the snow",
+ "victims": [
+  "explorer",
+  "mayor"
+ ],
+ "outfits": [
+  "guest",
+  "skier",
+  "porter",
+  "steward"
+ ],
+ "door": "door",
+ "sealed": "there is frost all over the handle of the only door, and nobody has touched it",
+ "rooms": {
+  "entryhall": {
+   "name": "Entry Hall",
+   "wall": "plum",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "portraits",
+   "furniture": [
+    "door",
+    "counter",
+    "lamp",
+    "plant"
+   ],
+   "exit": true
+  },
+  "bathhouse": {
+   "name": "Bathhouse",
+   "wall": "teal",
+   "trim": "cream",
+   "floor": "sky",
+   "back": "river",
+   "furniture": [
+    "sink",
+    "mirror",
+    "barrel"
+   ]
+  },
+  "skilounge": {
+   "name": "Ski Lounge",
+   "wall": "navy",
+   "trim": "turmeric",
+   "floor": "cream",
+   "back": "boards",
+   "furniture": [
+    "sofa",
+    "fireplace",
+    "tv"
+   ]
+  },
+  "guestroom": {
+   "name": "Guest Room",
+   "wall": "pink",
+   "trim": "cream",
+   "floor": "teal",
+   "back": "curtains",
+   "furniture": [
+    "bed",
+    "luggage",
+    "shelves"
+   ]
+  }
+ }
+}

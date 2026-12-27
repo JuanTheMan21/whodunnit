@@ -1,0 +1,68 @@
+{
+ "theme": "a research base on the ice",
+ "outside": "out on the ice",
+ "victims": [
+  "explorer",
+  "mayor"
+ ],
+ "outfits": [
+  "labcoat",
+  "doctor",
+  "engineer",
+  "skier"
+ ],
+ "door": "airlock",
+ "sealed": "there is frost all over the handle of the only airlock, and nobody has touched it",
+ "rooms": {
+  "suitroom": {
+   "name": "Suit Room",
+   "wall": "teal",
+   "trim": "cream",
+   "floor": "navy",
+   "back": "panels",
+   "furniture": [
+    "airlock",
+    "lockers",
+    "crates",
+    "railing"
+   ],
+   "exit": true
+  },
+  "lab": {
+   "name": "Lab",
+   "wall": "sky",
+   "trim": "plum",
+   "floor": "cream",
+   "back": "pipes",
+   "furniture": [
+    "workbench",
+    "specimens",
+    "jars"
+   ]
+  },
+  "galley": {
+   "name": "Galley",
+   "wall": "chilli",
+   "trim": "turmeric",
+   "floor": "navy",
+   "back": "portholes",
+   "furniture": [
+    "stove",
+    "sink",
+    "plates"
+   ]
+  },
+  "bunkroom": {
+   "name": "Bunkroom",
+   "wall": "navy",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "pipes",
+   "furniture": [
+    "bunk",
+    "lamp",
+    "shelves"
+   ]
+  }
+ }
+}

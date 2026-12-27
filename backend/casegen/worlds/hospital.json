@@ -1,0 +1,68 @@
+{
+ "theme": "a small hospital on the night shift",
+ "outside": "out in the night",
+ "victims": [
+  "chef",
+  "mayor"
+ ],
+ "outfits": [
+  "doctor",
+  "porter",
+  "guard",
+  "cook"
+ ],
+ "door": "door",
+ "sealed": "there is frost all over the handle of the only door, and nobody has touched it",
+ "rooms": {
+  "reception": {
+   "name": "Reception",
+   "wall": "cream",
+   "trim": "teal",
+   "floor": "pink",
+   "back": "panels",
+   "furniture": [
+    "door",
+    "counter",
+    "desk",
+    "lamp"
+   ],
+   "exit": true
+  },
+  "ward": {
+   "name": "Ward",
+   "wall": "sky",
+   "trim": "brown",
+   "floor": "leaf",
+   "back": "nightsky",
+   "furniture": [
+    "bed",
+    "sink",
+    "plant"
+   ]
+  },
+  "treatment": {
+   "name": "Treatment",
+   "wall": "plum",
+   "trim": "chilli",
+   "floor": "navy",
+   "back": "pipes",
+   "furniture": [
+    "specimens",
+    "console",
+    "screens"
+   ]
+  },
+  "morgue": {
+   "name": "Morgue",
+   "wall": "turmeric",
+   "trim": "leaf",
+   "floor": "brown",
+   "back": "curtains",
+   "furniture": [
+    "lockers",
+    "shelves",
+    "tank"
+   ]
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "theme": "a grand airship above the clouds",
+ "outside": "out on the wing",
+ "victims": [
+  "captain",
+  "chef"
+ ],
+ "outfits": [
+  "aviator",
+  "steward",
+  "engineer",
+  "guest"
+ ],
+ "door": "airlock",
+ "sealed": "there is frost all over the handle of the only airlock, and nobody has touched it",
+ "rooms": {
+  "bridge": {
+   "name": "Bridge",
+   "wall": "navy",
+   "trim": "cream",
+   "floor": "teal",
+   "back": "skyline",
+   "furniture": [
+    "airlock",
+    "helm",
+    "console",
+    "window"
+   ],
+   "exit": true
+  },
+  "galley": {
+   "name": "Galley",
+   "wall": "chilli",
+   "trim": "pink",
+   "floor": "brown",
+   "back": "panels",
+   "furniture": [
+    "stove",
+    "sink",
+    "fridge"
+   ]
+  },
+  "lounge": {
+   "name": "Lounge",
+   "wall": "sky",
+   "trim": "leaf",
+   "floor": "cream",
+   "back": "curtains",
+   "furniture": [
+    "sofa",
+    "lamp",
+    "piano"
+   ]
+  },
+  "cabin": {
+   "name": "Cabin",
+   "wall": "plum",
+   "trim": "brown",
+   "floor": "turmeric",
+   "back": "portholes",
+   "furniture": [
+    "bed",
+    "mirror",
+    "desk"
+   ]
+  }
+ }
+}

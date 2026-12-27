@@ -1,0 +1,68 @@
+{
+ "theme": "a film studio on the last night of filming",
+ "outside": "out on the backlot",
+ "victims": [
+  "captain",
+  "explorer"
+ ],
+ "outfits": [
+  "actor",
+  "clown",
+  "painter",
+  "guard"
+ ],
+ "door": "door",
+ "sealed": "the only door is still chained on the inside, and the dust on the padlock has not been touched",
+ "rooms": {
+  "entrancehall": {
+   "name": "Entrance Hall",
+   "wall": "cream",
+   "trim": "navy",
+   "floor": "brown",
+   "back": "panels",
+   "furniture": [
+    "door",
+    "desk",
+    "lamp",
+    "plant"
+   ],
+   "exit": true
+  },
+  "soundstage": {
+   "name": "Sound Stage",
+   "wall": "teal",
+   "trim": "chilli",
+   "floor": "cream",
+   "back": "curtains",
+   "furniture": [
+    "spotlight",
+    "screens",
+    "crates"
+   ]
+  },
+  "dressingroom": {
+   "name": "Dressing Room",
+   "wall": "pink",
+   "trim": "sky",
+   "floor": "plum",
+   "back": "portraits",
+   "furniture": [
+    "mirror",
+    "costumes",
+    "sofa"
+   ]
+  },
+  "propstore": {
+   "name": "Prop Store",
+   "wall": "leaf",
+   "trim": "turmeric",
+   "floor": "navy",
+   "back": "boards",
+   "furniture": [
+    "shelves",
+    "workbench",
+    "luggage"
+   ]
+  }
+ }
+}

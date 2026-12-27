@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Draws one world pack in the house style: pack.html?pack=/path/to/world.json. For looking at, not for playing. -->
+<html lang="en">
+<meta charset="utf-8"><title>World pack</title>
+<style>body{margin:0;background:#1d1030;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }
+</script>
+<canvas id="view"></canvas>
+<script type="module">
+import * as THREE from "three";
+import { createActor, LOOKS } from "./src/cast.js";
+import { add, box, floorTexture } from "./src/set.js";
+import { createPress, ink, INK, lights, outline } from "./src/style.js";
+import { POSES } from "./src/talk.js";
+
+const P = await (await fetch(new URLSearchParams(location.search).get("pack"))).json();
+const css = (c) => `#${INK[c].toString(16).padStart(6, "0")}`;
+const SOLIDS = {
+  ball: () => new THREE.SphereGeometry(0.5, 22, 16), cylinder: () => new THREE.CylinderGeometry(0.5, 0.5, 1, 22), cone: () => new THREE.CylinderGeometry(0.06, 0.5, 1, 22),
+  ring: () => new THREE.TorusGeometry(0.42, 0.08, 10, 28).rotateX(Math.PI / 2).scale(1, 6.25, 1), dome: () => new THREE.SphereGeometry(0.5, 22, 12, 0, 7, 0, Math.PI / 2).scale(1, 2, 1).translate(0, -0.5, 0),
+};
+function build(parent, parts) {
+  for (const p of parts) {
+    const [w, h, d] = p.size, mat = ink(p.color, p.shape === "dome" ? { key: "dome", side: THREE.DoubleSide } : {});
+    const m = p.shape === "box" ? box(parent, w, h, d, p.color, 0, 0, 0, 0.3) : add(parent, SOLIDS[p.shape]().scale(w, h, d), mat, 0, 0, 0);
+    m.position.set(...p.at); m.rotation.set(...(p.turn ?? [0, 0, 0]).map((a) => (a * Math.PI) / 180));
+  }
+}
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("view"), antialias: true });
+renderer.setSize(innerWidth, innerHeight, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+lights(scene);
+P.rooms.forEach((r, i) => {
+  const g = new THREE.Group(); g.position.x = (i - 1) * 5.15; scene.add(g);
+  const f = add(g, new THREE.BoxGeometry(5, 0.1, 3), new THREE.MeshToonMaterial({ map: floorTexture(css(r.floor[0]), css(r.floor[1]), i % 2) }), 0, -0.05, 0); f.castShadow = false;
+  box(g, 5, 3, 0.12, r.wall, 0, 0, -1.56, 0); box(g, 5, 0.16, 0.06, "ink", 0, 0, -1.47, 0); if (i) box(g, 0.12, 3, 1.9, r.floor[0], -2.55, 0, -0.55, 0);
+  for (const it of r.items) { const t = new THREE.Group(); t.position.set(it.x, 0, it.z); g.add(t); build(t, P.things[it.thing].parts); }
+});
+const actors = Object.entries(P.suspects).map(([id, s], i) => {
+  LOOKS[id] = { brow: 0.08, ...s, extras: s.extras ?? [] };
+  POSES[id] = s.gestures.map((q) => ({ hands: [q.left, q.right], lean: q.lean ?? 0, twist: q.twist ?? 0, tilt: q.tilt ?? 0 }));
+  const a = createActor(id, "star"); build(a.head, s.wear ?? []);
+  a.root.position.set(-5.6 + i * 3.73, 0, 1.0); a.fps = 60; scene.add(a.root); outline(a.head);
+  return a;
+});
+outline(scene);
+const camera = new THREE.PerspectiveCamera(24, innerWidth / innerHeight, 1, 60); camera.layers.enable(1);
+camera.position.set(0, 3.6, 15.6); camera.lookAt(0, 1.2, 0);
+const press = createPress(renderer); press.resize();
+press.look.rayA.value.set(INK[P.sky] ?? INK.navy); press.look.rayB.value.set(INK[P.sky] ?? INK.navy).multiplyScalar(0.82);
+/** Draw the moment `secs` into everybody's line, so a still shows the gestures. */
+window.draw = (secs) => {
+  actors.forEach((a) => a.say("Everybody here has something to hide, and I was nowhere near it, detective. Ask anyone!", 6, 0));
+  for (let t = 0.02; t <= secs; t += 0.02) actors.forEach((a) => a.update(t, false));
+  press.print(scene, camera);
+};
+window.draw(1.2);
+window.ready = true;
+</script>
+</html>

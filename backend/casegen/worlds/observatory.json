@@ -1,0 +1,68 @@
+{
+ "theme": "a hilltop observatory on the night of a comet",
+ "outside": "out on the hilltop",
+ "victims": [
+  "explorer",
+  "mayor"
+ ],
+ "outfits": [
+  "labcoat",
+  "guard",
+  "curator",
+  "engineer"
+ ],
+ "door": "door",
+ "sealed": "there is frost all over the handle of the only door, and nobody has touched it",
+ "rooms": {
+  "entryhall": {
+   "name": "Entry Hall",
+   "wall": "navy",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "panels",
+   "furniture": [
+    "door",
+    "lockers",
+    "console",
+    "lamp"
+   ],
+   "exit": true
+  },
+  "domeroom": {
+   "name": "Dome Room",
+   "wall": "teal",
+   "trim": "turmeric",
+   "floor": "brown",
+   "back": "nightsky",
+   "furniture": [
+    "screens",
+    "desk",
+    "specimens"
+   ]
+  },
+  "controlroom": {
+   "name": "Control Room",
+   "wall": "plum",
+   "trim": "sky",
+   "floor": "cream",
+   "back": "pipes",
+   "furniture": [
+    "workbench",
+    "shelves",
+    "clocktall"
+   ]
+  },
+  "specimenlab": {
+   "name": "Specimen Lab",
+   "wall": "leaf",
+   "trim": "pink",
+   "floor": "sky",
+   "back": "pipes",
+   "furniture": [
+    "jars",
+    "sink",
+    "fridge"
+   ]
+  }
+ }
+}

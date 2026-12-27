@@ -2,6 +2,12 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "lifelike",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["-y", "http-server", "web/lifelike", "-p", "8090", "-c-1"],
+      "port": 8090
+    },
+    {
       "name": "game",
       "runtimeExecutable": "npx",
       "runtimeArgs": ["-y", "http-server", "web/game", "-p", "8080", "-c-1"],

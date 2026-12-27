@@ -1,0 +1,68 @@
+{
+ "theme": "a harbour master's house in fog",
+ "outside": "out on the foggy quay",
+ "victims": [
+  "captain",
+  "explorer"
+ ],
+ "outfits": [
+  "sailor",
+  "deckhand",
+  "steward",
+  "engineer"
+ ],
+ "door": "door",
+ "sealed": "the only door is still chained on the inside, and the dust on the padlock has not been touched",
+ "rooms": {
+  "entryhall": {
+   "name": "Entry Hall",
+   "wall": "navy",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "planks",
+   "furniture": [
+    "door",
+    "clocktall",
+    "mirror",
+    "lamp"
+   ],
+   "exit": true
+  },
+  "chartroom": {
+   "name": "Chart Room",
+   "wall": "teal",
+   "trim": "turmeric",
+   "floor": "cream",
+   "back": "portholes",
+   "furniture": [
+    "desk",
+    "shelves",
+    "console"
+   ]
+  },
+  "harbouroffice": {
+   "name": "Harbour Office",
+   "wall": "plum",
+   "trim": "sky",
+   "floor": "brown",
+   "back": "portraits",
+   "furniture": [
+    "lockers",
+    "crates",
+    "workbench"
+   ]
+  },
+  "boilerroom": {
+   "name": "Boiler Room",
+   "wall": "chilli",
+   "trim": "cream",
+   "floor": "navy",
+   "back": "pipes",
+   "furniture": [
+    "boiler",
+    "tank",
+    "barrel"
+   ]
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "theme": "a grand old library after dark",
+ "outside": "out in the quad",
+ "victims": [
+  "mayor",
+  "explorer"
+ ],
+ "outfits": [
+  "curator",
+  "restorer",
+  "guest",
+  "guard"
+ ],
+ "door": "door",
+ "sealed": "there is frost all over the handle of the only door, and nobody has touched it",
+ "rooms": {
+  "entryhall": {
+   "name": "Entry Hall",
+   "wall": "teal",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "panels",
+   "furniture": [
+    "door",
+    "counter",
+    "clocktall",
+    "plant"
+   ],
+   "exit": true
+  },
+  "readingroom": {
+   "name": "Reading Room",
+   "wall": "plum",
+   "trim": "turmeric",
+   "floor": "navy",
+   "back": "portraits",
+   "furniture": [
+    "shelves",
+    "fireplace",
+    "sofa"
+   ]
+  },
+  "maproom": {
+   "name": "Map Room",
+   "wall": "brown",
+   "trim": "sky",
+   "floor": "cream",
+   "back": "riverwindow",
+   "furniture": [
+    "desk",
+    "lamp",
+    "crates"
+   ]
+  },
+  "workroom": {
+   "name": "Workroom",
+   "wall": "navy",
+   "trim": "pink",
+   "floor": "leaf",
+   "back": "curtains",
+   "furniture": [
+    "workbench",
+    "specimens",
+    "mirror"
+   ]
+  }
+ }
+}

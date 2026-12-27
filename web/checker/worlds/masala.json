@@ -1,0 +1,46 @@
+{
+  "case": "masala",
+  "note": "Audit of web/game/case/case.js as written. BREAKS = a careful player could fairly call it proof.",
+  "people": {
+    "feba": { "at": "Spice Pantry", "holds": ["flour", "pin_feba"], "notices": [], "missed": { "emran": "thick smoke, and he says nothing aloud", "bob": "thick smoke, and Bob is quiet at the back" } },
+    "emran": { "at": "Spice Pantry", "holds": ["pin_2"], "notices": ["rocky"], "missed": { "feba": "he says he could not see through the smoke", "bob": "he says he could not see through the smoke" } },
+    "juan": { "at": "Green Room", "holds": ["pin_juan"], "notices": [] },
+    "bob": { "at": "Spice Pantry", "holds": ["cleaver"], "notices": [] },
+    "rocky": { "at": "Spice Pantry", "holds": [], "notices": ["emran"], "missed": { "feba": "the victim gives no statement", "bob": "the victim gives no statement" } }
+  },
+  "single_objects": ["cleaver", "cooker", "pin_2", "pin_bob"],
+  "resting": { "pin_bob": "the dish pit", "cleaver": "the dish pit" },
+  "claims": {
+    "feba.where": { "at": "Studio Kitchen" },
+    "feba.with": { "notices": [] },
+    "feba.hands": { "holds": ["flour"] },
+    "emran.where": { "at": "Spice Pantry" },
+    "emran.with": { "notices": ["rocky"] },
+    "emran.hands": { "holds": ["cooker"] },
+    "juan.where": {},
+    "juan.with": { "at": "Spice Pantry", "notices": ["bob"] },
+    "juan.hands": { "holds": ["pin_juan"] },
+    "bob.where": { "at": "Spice Pantry" },
+    "bob.with": { "notices": [] },
+    "bob.hands": { "holds": ["pin_bob"] }
+  },
+  "lies": ["emran.hands", "bob.hands", "juan.with", "feba.where"],
+  "exhibits": ["SHEET", "SINK", "LAPTOP", "SAFFRON", "MEDIC", "WHITES"],
+  "evidence_time": { "SHEET": "moment", "SINK": "moment", "LAPTOP": "moment", "SAFFRON": "moment" },
+  "rules": ["emran.hands|SHEET", "bob.hands|SINK", "juan.with|LAPTOP", "feba.where|SAFFRON"],
+  "about": {
+    "SHEET": "It records what Emran signed out, not this statement.",
+    "SINK": "It concerns Bob's own pin and cleaver, not this statement.",
+    "LAPTOP": "It places only Juan, in the Green Room.",
+    "SAFFRON": "It places only Feba and her pin.",
+    "MEDIC": "It describes the wound and names nobody.",
+    "WHITES": "It shows where Rocky fell and a turmeric hand, which three people share."
+  },
+  "pairs": {
+    "emran.hands": { "SHEET": "BREAKS" },
+    "bob.hands": { "SINK": "BREAKS" },
+    "juan.with": { "LAPTOP": "BREAKS" },
+    "feba.where": { "SAFFRON": "BREAKS" },
+    "feba.hands": { "SAFFRON": "BREAKS" }
+  }
+}

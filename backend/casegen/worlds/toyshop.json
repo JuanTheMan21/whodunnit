@@ -1,0 +1,68 @@
+{
+ "theme": "an old toy shop at Christmas",
+ "outside": "out on the street",
+ "victims": [
+  "santa",
+  "mayor"
+ ],
+ "outfits": [
+  "clown",
+  "musician",
+  "partygoer",
+  "guest"
+ ],
+ "door": "door",
+ "sealed": "there is frost all over the handle of the only door, and nobody has touched it",
+ "rooms": {
+  "frontroom": {
+   "name": "Front Room",
+   "wall": "cream",
+   "trim": "brown",
+   "floor": "teal",
+   "back": "curtains",
+   "furniture": [
+    "door",
+    "counter",
+    "shelves",
+    "lamp"
+   ],
+   "exit": true
+  },
+  "workroom": {
+   "name": "Work Room",
+   "wall": "pink",
+   "trim": "sky",
+   "floor": "leaf",
+   "back": "panels",
+   "furniture": [
+    "workbench",
+    "jars",
+    "crates"
+   ]
+  },
+  "displayroom": {
+   "name": "Display Room",
+   "wall": "navy",
+   "trim": "plum",
+   "floor": "chilli",
+   "back": "boards",
+   "furniture": [
+    "fireplace",
+    "piano",
+    "clocktall"
+   ]
+  },
+  "storeroom": {
+   "name": "Store Room",
+   "wall": "turmeric",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "portraits",
+   "furniture": [
+    "sofa",
+    "mirror",
+    "plant"
+   ]
+  }
+ }
+}

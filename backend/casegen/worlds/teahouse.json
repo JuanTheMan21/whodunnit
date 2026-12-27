@@ -1,0 +1,68 @@
+{
+ "theme": "a mountain tea house above the clouds",
+ "outside": "out on the summit",
+ "victims": [
+  "explorer",
+  "mayor"
+ ],
+ "outfits": [
+  "ranger",
+  "botanist",
+  "guide",
+  "traveller"
+ ],
+ "door": "door",
+ "sealed": "there is frost all over the handle of the only door, and nobody has touched it",
+ "rooms": {
+  "entryhall": {
+   "name": "Entry Hall",
+   "wall": "teal",
+   "trim": "cream",
+   "floor": "brown",
+   "back": "boards",
+   "furniture": [
+    "door",
+    "counter",
+    "shelves",
+    "lamp"
+   ],
+   "exit": true
+  },
+  "tearoom": {
+   "name": "Tea Room",
+   "wall": "plum",
+   "trim": "turmeric",
+   "floor": "teal",
+   "back": "portraits",
+   "furniture": [
+    "dinner",
+    "fireplace",
+    "piano"
+   ]
+  },
+  "kitchen": {
+   "name": "Kitchen",
+   "wall": "turmeric",
+   "trim": "navy",
+   "floor": "sky",
+   "back": "pipes",
+   "furniture": [
+    "stove",
+    "sink",
+    "fridge"
+   ]
+  },
+  "cloudlounge": {
+   "name": "Cloud Lounge",
+   "wall": "navy",
+   "trim": "pink",
+   "floor": "cream",
+   "back": "riverwindow",
+   "furniture": [
+    "sofa",
+    "plant",
+    "mirror"
+   ]
+  }
+ }
+}

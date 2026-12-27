@@ -1,0 +1,68 @@
+{
+ "theme": "a radio station on the night shift",
+ "outside": "out on the moor",
+ "victims": [
+  "captain",
+  "explorer"
+ ],
+ "outfits": [
+  "engineer",
+  "labcoat",
+  "guard",
+  "cook"
+ ],
+ "door": "door",
+ "sealed": "there is frost all over the handle of the only door, and nobody has touched it",
+ "rooms": {
+  "entrance": {
+   "name": "Entrance",
+   "wall": "teal",
+   "trim": "cream",
+   "floor": "navy",
+   "back": "portraits",
+   "furniture": [
+    "door",
+    "lockers",
+    "clocktall",
+    "plant"
+   ],
+   "exit": true
+  },
+  "controlroom": {
+   "name": "Control Room",
+   "wall": "navy",
+   "trim": "turmeric",
+   "floor": "sky",
+   "back": "panels",
+   "furniture": [
+    "console",
+    "screens",
+    "desk"
+   ]
+  },
+  "studio": {
+   "name": "Studio",
+   "wall": "brown",
+   "trim": "cream",
+   "floor": "pink",
+   "back": "curtains",
+   "furniture": [
+    "spotlight",
+    "shelves",
+    "lamp"
+   ]
+  },
+  "transmitter": {
+   "name": "Transmitter",
+   "wall": "leaf",
+   "trim": "cream",
+   "floor": "plum",
+   "back": "pipes",
+   "furniture": [
+    "workbench",
+    "boiler",
+    "tv"
+   ]
+  }
+ }
+}
