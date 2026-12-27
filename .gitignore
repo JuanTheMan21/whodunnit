@@ -38,3 +38,6 @@ web/toon/poster/
 .impeccable/hook.cache.json
 .impeccable/questions/
 .impeccable/review/
+
+# Cloudflare tool cache (account name)
+.wrangler/
