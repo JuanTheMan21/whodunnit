@@ -2,7 +2,7 @@
 // The game itself (src/noel.js) is only loaded when somebody taps Play, then waits in the background when they leave.
 import * as account from "./account.js";
 import { card, ICONS } from "./art.js";
-import { SITE, SUPABASE } from "./config.js";
+import { SITE } from "./config.js";
 import { brag, clock, merge, streak } from "./progress.js";
 import * as views from "./views.js";
 import { today } from "../src/today.js";
@@ -21,7 +21,7 @@ async function open() {
   const app = $("#app"), days = await fetch("days.json").then((r) => r.json()), now = today(days);
   const challenge = { id: query.get("c"), beat: Math.min(1000, parseInt(query.get("beat"), 10) || 0) };
   const S = {
-    days, now, tab: "today", user: null, online: account.online, google: SUPABASE.google, preview: Boolean(days.open),
+    days, now, tab: "today", user: null, online: account.online, google: false, preview: Boolean(days.open),
     results: keep.get("whodunit-results", []), muted: keep.get("whodunit-muted", false), install: null,
     /** The score a friend dared this player to beat, on the case they sent and no other. */
     beat: (id) => (id === challenge.id ? challenge.beat : 0),
@@ -169,6 +169,11 @@ async function open() {
   }
 
   /* ---------- signing in ---------- */
+  async function google() {
+    if (S.google || !S.online || !(S.google = await account.hasGoogle())) return;
+    const d = $("#sheet"); // unless they have already started on the email instead
+    if (d.open && d.dataset.name === "signin" && !$("input", d)?.value) $(".inner", d).innerHTML = views.signIn(S);
+  }
   async function sync() {
     try { S.results = merge(S.results, await account.sync(S.results)); keep.set("whodunit-results", S.results); drawAll(); }
     catch { toast("Couldn't reach your account. Your results are safe on this device."); }
@@ -189,7 +194,7 @@ async function open() {
     share: (b) => { const r = S.result(b.dataset.id); share(b.dataset.secs ? { ...r, secs: +b.dataset.secs, lost: +b.dataset.lost } : r); },
     done: () => $("#result").close(),
     how: () => sheet("how", views.how()), privacy: () => sheet("privacy", views.privacy()), install: async () => { if (S.install) { const e = S.install; S.install = null; e.prompt(); draw("you"); } else sheet("install", views.installSheet()); },
-    signin: () => { if ($("#result").open) $("#result").close(); account.note("ask_signin"); sheet("signin", views.signIn(S)); },
+    signin: () => { if ($("#result").open) $("#result").close(); account.note("ask_signin"); sheet("signin", views.signIn(S)); google(); },
     google: (b) => (S.online ? busy(b, account.signInGoogle, "Couldn't reach Google. Try again.") : toast("Sign-in isn't switched on yet. Your results are saved on this device.")),
     sound: () => { shell.mute(!S.muted); shell.game?.mute(S.muted); draw("you"); },
     account: () => sheet("account", views.accountSheet(S)),

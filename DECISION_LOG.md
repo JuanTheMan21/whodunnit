@@ -396,3 +396,10 @@ The running record of *what* was decided, *why*, and *what was rejected* — cap
 - **Decision:** Supabase holds sign-in, solved cases and anonymous funnel counts in Postgres. Cloudflare serves the game and the small function that holds the answers. The game works when Supabase is down.
 - **Why:** Free at this size, and nothing to run.
 - **Rejected:** Microservices (one person, one small app). Firebase (the funnel is a question for SQL).
+
+## 2026-12-28
+
+### Live at whodunit-daily.pages.dev with the 14 machine-made cases only
+- **Decision:** The site runs on Cloudflare Pages as `whodunit-daily`, starting 28 December with 14 cases. Silent Night and Fog Warning are left out. The Google button asks Supabase whether Google is on, and shows itself when it is.
+- **Why:** Those two cases have their answers in the public repo. A flag in the code would need a new upload each time the Supabase setting changed.
+- **Rejected:** The name `whodunit` (somebody else has that address). Waiting for Google sign-in before going live (nobody needs an account to play).

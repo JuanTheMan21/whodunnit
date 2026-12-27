@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const dist = fileURLToPath(new URL("../../../dist/", import.meta.url)), site = join(dist, "site");
 const { onRequestPost } = await import(new URL("../../../dist/functions/api/ask.js", import.meta.url));
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".mp3": "audio/mpeg" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".mp3": "audio/mpeg", ".css": "text/css", ".webp": "image/webp", ".png": "image/png" };
 
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url, "http://x");

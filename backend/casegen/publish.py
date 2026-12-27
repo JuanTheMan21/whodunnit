@@ -24,7 +24,6 @@ from casegen.write_case import TOON, check
 
 DIST = ROOT / "dist"
 SPEAKER = Path("C:/Users/juant/Tools/qwen_tts/venv/Scripts/python.exe")
-HAND = ("silent-night", "fog-warning")
 
 
 def needed(case: Path) -> set[str]:
@@ -113,8 +112,8 @@ def main() -> None:
     )
     parser.add_argument("--voice", action="store_true")
     args = parser.parse_args()
-    files = [TOON / "case" / f"{n}.json" for n in HAND]
-    files += [args.stock / f"{d['case']}.json" for d in stocked(args.stock)]
+    # never the two cases in web/toon/case: their answers are in the public repo
+    files = [args.stock / f"{d['case']}.json" for d in stocked(args.stock)]
     ready = []
     for f in files:
         if problems := check(f):
@@ -141,6 +140,8 @@ def main() -> None:
     if args.restart:
         old = {"salt": old["salt"]}
     site, lib, api = DIST / "site", DIST / "lib", DIST / "functions" / "api"
+    if site.exists():  # so a case that was dropped does not linger online
+        shutil.rmtree(site)
     for d in (site, lib, api):
         d.mkdir(parents=True, exist_ok=True)
     shutil.copy2(TOON / "index.html", site)

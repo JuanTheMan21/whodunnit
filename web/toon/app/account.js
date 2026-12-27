@@ -22,6 +22,10 @@ export async function start(changed) {
   c.auth.onAuthStateChange((_, s) => { const was = user?.id; user = s?.user ?? null; if (user?.id !== was) setTimeout(() => changed(shape(user)), 0); });
   return shape(user);
 }
+/** Whether Supabase has Google switched on, so the button never leads to an error page. */
+export async function hasGoogle() {
+  try { const r = await fetch(`${SUPABASE.url}/auth/v1/settings`, { headers: { apikey: SUPABASE.key } }); return r.ok && Boolean((await r.json()).external?.google); } catch { return false; }
+}
 export async function signInGoogle() {
   const { error } = await (await lib()).auth.signInWithOAuth({ provider: "google", options: { redirectTo: home() } });
   if (error) throw error;

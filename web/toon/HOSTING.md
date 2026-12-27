@@ -19,23 +19,26 @@ Accounts and scores have their own setup: see `supabase/README.md`.
 1. Take each new case's pictures (with `npx http-server web/toon -p 8091` running):
 
 ```powershell
-python web/toon/build/pictures.py cases casegen_out/stock
+python web/toon/build/pictures.py cases casegen_out/drafts
 ```
 
 2. Build the site. `--first` is the launch day; after the first build it is remembered and cannot move:
 
 ```powershell
-cd backend; python -m casegen.publish --first 2026-12-28 --voice
+cd backend; python -m casegen.publish --first 2026-12-28 --voice --stock ../casegen_out/drafts
 ```
 
 3. Upload it. Run this from the `dist` folder, because that is where Cloudflare looks for `functions`:
 
 ```powershell
-cd dist; npx wrangler pages deploy site --project-name whodunit
+cd dist; npx wrangler pages deploy site --project-name whodunit-daily --branch main
 ```
 
-The first upload asks for a project name and a production branch: `whodunit` and `main`. The game is then at an
-address ending in `.pages.dev`.
+The game has been live at https://whodunit-daily.pages.dev since 28 December 2026. To have the robot play the real one:
+
+```powershell
+python web/toon/test/noel.py casegen_out/live phone case=beach-4000 port=https://whodunit-daily.pages.dev/
+```
 
 ## What is and is not protected
 

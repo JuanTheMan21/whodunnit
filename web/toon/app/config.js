@@ -4,7 +4,6 @@
 export const SUPABASE = {
   url: "https://cymaaxxdsftxtvplbaef.supabase.co",
   key: "sb_publishable_y70QjlsmjzHfKEHLCN9CHg_BwdIb8GV",
-  google: false, // true once Google is switched on in Supabase under Authentication, Sign In / Providers
 };
 /** The address players share. Empty means wherever the game is being played from. */
-export const SITE = "";
+export const SITE = "https://whodunit-daily.pages.dev/";

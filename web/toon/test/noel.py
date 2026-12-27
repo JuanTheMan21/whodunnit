@@ -5,7 +5,8 @@
 
 A path plays a case that is not on the site yet, which is how the nightly runner tries one before it ships.
 
-port=8092 plays the finished site as served by build/serve_dist.mjs, where the page must not hold the answers.
+port=8092 plays the finished site as served by build/serve_dist.mjs, where the page must not hold the answers;
+port=https://the-address/ plays the real one.
 
 Sizes run one after another: two copies at once have hung this laptop's graphics driver before.
 """
@@ -30,7 +31,10 @@ def run(name: str, shots: Path, pw, case: str, port: str) -> list[str]:
     try:
         source = Path(case) if case.endswith(".json") else CASES / f"{case}.json"
         if not source.exists():  # one of the machine-made cases
-            source = CASES.parents[2] / "casegen_out" / "stock" / f"{case}.json"
+            made = CASES.parents[2] / "casegen_out"
+            source = next(
+                f for d in ("drafts", "stock") if (f := made / d / f"{case}.json").exists()
+            )
         body = source.read_text(encoding="utf-8")
         if case.endswith(".json"):
             page.route(
@@ -42,7 +46,8 @@ def run(name: str, shots: Path, pw, case: str, port: str) -> list[str]:
                 lambda r: r.fulfill(body="{}", content_type="application/json"),
             )
             case = "shown"
-        page.goto(f"http://localhost:{port}/?case={case}")
+        home = port if port.startswith("https") else f"http://localhost:{port}/"
+        page.goto(f"{home}?case={case}")
         page.wait_for_function("window.noel && document.fonts.status === 'loaded'", timeout=40000)
         if port != "8091" and page.evaluate("'killer' in noel.C || 'near' in noel.C"):
             play.bad.append("the published page holds the answers")
