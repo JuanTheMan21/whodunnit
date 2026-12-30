@@ -83,7 +83,7 @@ def duties(p: Plan, words: dict[str, str]) -> dict[str, str]:
             )
         if f"{i}.doing" in words:
             out[f"{i}.doing"] = (
-                f"something {me} could do in the {p.names[truth(p, i)]}, that fits the secret; players read it only after the confession, so it may show the secret"
+                f"something {me} could do in the {p.names[truth(p, i)]}, however ordinary. It need not have anything to do with the secret, though it may: players read it only after the confession"
             )
         if i not in hushed(p):
             out[f"{i}.caught"] = f'admits this secret and no other: "{secret}"'

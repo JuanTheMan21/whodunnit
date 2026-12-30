@@ -36,11 +36,16 @@ class Writers:
                 use_model(m)
                 self.clients.append(LLMClient(timeout_s=400, max_retries=6, max_backoff_s=45))
 
-    def complete(self, prompt: str | list[dict[str, str]]) -> str:
+    def second_pen(self, prompt: str | list[dict[str, str]]) -> str:
+        """Ask somebody else first: whoever got a line wrong twice will get it wrong again."""
+        return self.complete(prompt, self.models[0])
+
+    def complete(self, prompt: str | list[dict[str, str]], last: str = "") -> str:
         why, now = {}, time.monotonic()
         # the ones that were busy a moment ago are asked last, never dropped
         order = sorted(
-            zip(self.models, self.clients, strict=True), key=lambda x: self.back.get(x[0], 0) > now
+            zip(self.models, self.clients, strict=True),
+            key=lambda x: (self.back.get(x[0], 0) > now, x[0] == last),
         )
         for model, client in order:
             try:

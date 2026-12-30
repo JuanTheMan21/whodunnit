@@ -26,6 +26,8 @@ def tidy(text: object, key: str = "") -> str:
         "\u201d": '"',
     }.items():
         s = s.replace(a, b)
+    # a semicolon stands between two whole sentences
+    s = re.sub(r"\s*;\s*(\w)", lambda m: f". {m[1].upper()}", s)
     if key.endswith(".secret"):  # the board puts "He" or "She" in front of it
         s = re.sub(r"^(he|she|they)\s+", "", s, flags=re.I)
         s = s[:1].upper() + s[1:]
@@ -129,3 +131,16 @@ def faults(form_: dict[str, Blank], words: dict[str, str]) -> dict[str, str]:
         if key.endswith(".word") and key not in out and said.count(words[key]) > 1:
             out[key] = "is the same as somebody else's word"
     return out
+
+
+def widen(bad: dict[str, str], blanks: dict, words: dict[str, str]) -> dict[str, str]:
+    """If a secret is hard because of its word in capitals, that word has to go, and so has every line built on it."""
+    out = dict(bad)
+    for key, why in bad.items():
+        i, _, what = key.partition(".")
+        word = words.get(f"{i}.word", "").lower()
+        if what == "secret" and word and word in why.lower():
+            out[f"{i}.word"] = f"may be too hard ({why}); choose an everyday word"
+            for k in ("proof", "caught"):
+                out.setdefault(f"{i}.{k}", "must fit the new word and the new secret")
+    return {k: why for k, why in out.items() if k in blanks}

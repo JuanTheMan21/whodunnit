@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, replace
 from pathlib import Path
 
-from casegen.blanks import SPOKEN, Blank, faults, tidy
+from casegen.blanks import SPOKEN, Blank, faults, tidy, widen
 from casegen.build import build
 from casegen.facts import plot
 from casegen.form import form, victim
@@ -75,6 +75,9 @@ def ask_for(
     return blanks, [{"role": "user", "content": text}]
 
 
+EXTRA, FEW = 4, 4  # more goes, when only a few lines are still wrong
+
+
 def fill(
     client: LLMClient,
     blanks: dict[str, Blank],
@@ -86,8 +89,13 @@ def fill(
 ) -> list[int]:
     """Fill `words` in place, starting with the `complaints` a judge made. Returns how many blanks were still wrong
     after each reply."""
-    bad, rounds = dict(complaints or {}), []
-    for _ in range(repairs + 1):
+    bad, rounds = widen(complaints or {}, blanks, words), []
+    before: set[str] = set()
+    for turn in range(repairs + 1 + EXTRA):
+        if turn > repairs and not 0 < len(bad) <= FEW:
+            break
+        stuck, before = before & set(bad), set(bad)
+        say = getattr(client, "second_pen", client.complete) if stuck else client.complete
         ask = talk
         if words:
             listed = "\n".join(
@@ -100,7 +108,7 @@ def fill(
                 {"role": "user", "content": AGAIN.format(bad=listed)},
             ]
         try:
-            got = read_json(client.complete(ask))
+            got = read_json(say(ask))
         except ValueError:
             rounds.append(len(blanks))
             continue
@@ -148,7 +156,7 @@ def write(
     blanks["title"] = replace(blanks["title"], ban=blanks["title"].ban + taken)
     try:
         report["rounds"] = fill(client, blanks, talk, words, repairs, old=old)
-        left = [f"{k} {why}" for k, why in faults(blanks, words).items()]
+        left = [f"{k} {why}: {words.get(k)!r}" for k, why in faults(blanks, words).items()]
         report["problems"] = left or store(p, words, parts, out)
         if not report["problems"]:
             report["outcome"] = "pass"
