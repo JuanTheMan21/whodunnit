@@ -2,9 +2,9 @@
 // All story comes from one case file (index.html?case=NAME). This file only knows how to stage a case of that shape.
 import * as THREE from "three";
 import { createBoard, suspectFile } from "./board.js";
-import { createActor, dressed } from "./cast.js";
+import { costume, createActor } from "./cast.js";
 import { FORMAT, QUESTIONS } from "./catalog.js";
-import { FACES, OUTFITS, PEOPLE } from "./people.js";
+import { PEOPLE } from "./people.js";
 import { createChase } from "./chase.js";
 import { buildOutside, createSnow } from "./church.js";
 import { problems } from "./fair.js";
@@ -60,8 +60,8 @@ night();
 
 const player = createActor("sleuth");
 const MUFFLERS = ["leaf", "chilli", "leaf", "turmeric"], IDS = Object.keys(C.suspects);
-const cast = Object.fromEntries(IDS.map((id, i) => [id, createActor(id, null, winter ? { extras: ["muffler"], muffler: MUFFLERS[i] } : dressed(id, OUTFITS[C.suspects[id].outfit], FACES[id][C.suspects[id].face ?? 0]))]));
-cast.victim = createActor(C.victim.look);
+const cast = Object.fromEntries(IDS.map((id, i) => [id, createActor(id, null, winter ? { extras: ["muffler"], muffler: MUFFLERS[i] } : costume(id, C.suspects[id]))]));
+cast.victim = createActor(C.victim.look, null, C.victim.coat ? { coat: C.victim.coat } : {});
 for (const a of [player, ...Object.values(cast)]) { a.fps = 60; a.root.rotation.order = "YXZ"; inside.add(a.root); }
 const ground = new Ground(solidsFor(C), BOUNDS);
 const me = new Walker(ground, 2.7, 0.8);
@@ -222,6 +222,14 @@ function miss(text, id) {
     text: dark ? "Nobody can blame you for guessing in the dark. Light five more, and keep everything you've found." : text, tone: "miss",
     buttons: [[dark ? "Light them again" : "Back to the board", () => openBoard(), "strong"], ["Keep looking", walkOn]],
   });
+}
+/** true: right. false: wrong, and free. null: nobody answered. */
+async function setTime(t) {
+  try {
+    const got = await asker.time(t);
+    if (got.right) { learn(C, null, got); state.time = got.time; save(); sound.play("toll", 0.6); } else sound.play("tap", 0.6);
+    return got.right;
+  } catch { return null; }
 }
 /** answer: { who, how: an exhibit, why: the suspect whose secret it is } */
 async function accuse(answer) {
@@ -405,7 +413,7 @@ function takePictures() {
 }
 
 /* ---------- film ---------- */
-const board = createBoard(C, $("board"), { pictures, ask: ASK, onTest: put, onAccuse: accuse, onNudge: async () => { try { return (await asker.nudge()).nudge ?? "Read the body and the weapons once more."; } catch { return "Monty can't be reached. Check your connection."; } }, onClose: walkOn, tap: () => sound.play("tap", 0.4) });
+const board = createBoard(C, $("board"), { pictures, ask: ASK, onTest: put, onTime: setTime, onAccuse: accuse, onNudge: async () => { try { return (await asker.nudge()).nudge ?? "Read the body and the weapons once more."; } catch { return "Monty can't be reached. Check your connection."; } }, onClose: walkOn, tap: () => sound.play("tap", 0.4) });
 const film_ = createFilm(film, C, {
   cast, player, press: look, sound, props: spots.props, floor: floorAt, now: () => clock.elapsedTime, toCrime, clear: clearView,
   setScene(n) { scene = n === "out" && winter ? outside : inside; },
@@ -450,7 +458,7 @@ const start = () => { sound.start(); state = fresh(); save(); opening(); };
 async function carryOn() {
   sound.start();
   // the page forgets what it earned when it closes, so ask again for each lie already broken
-  try { for (const [key, e] of Object.entries(saved.broken)) { const got = await asker.test(key, e); learn(C, e, got); if (got.clip) secretClips[`${key.split(".")[0]}_caught`] = got.clip; } }
+  try { for (const [key, e] of Object.entries(saved.broken)) { const got = await asker.test(key, e); learn(C, e, got); if (got.clip) secretClips[`${key.split(".")[0]}_caught`] = got.clip; } if (saved.time) learn(C, null, await asker.time(saved.time)); }
   catch { return false; }
   state = saved; begin(); return true;
 }

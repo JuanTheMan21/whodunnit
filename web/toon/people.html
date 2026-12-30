@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Everybody in costume: people.html?who=bob,gus&row=0 (12 costumes to a sheet). For looking at, not for playing. -->
+<!-- Everybody in costume: people.html?who=bob,gus&row=0 (12 costumes to a sheet; &signs shows the signs and body outlines). For looking at, not for playing. -->
 <html lang="en">
 <meta charset="utf-8"><title>Costume sheet</title>
 <style>body{margin:0;background:#1d1030;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
@@ -10,8 +10,8 @@
 <script type="module">
 import * as THREE from "three";
 import { ACTS } from "./src/acts.js";
-import { createActor, dressed } from "./src/cast.js";
-import { FACES, OUTFITS, PEOPLE } from "./src/people.js";
+import { costume, createActor, dressed } from "./src/cast.js";
+import { BUILDS, FACES, OUTFITS, PEOPLE, SIGNS } from "./src/people.js";
 import { createPress, lights } from "./src/style.js";
 
 const q = new URLSearchParams(location.search), who = q.get("who")?.split(",") ?? Object.keys(PEOPLE);
@@ -20,7 +20,8 @@ const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("view
 renderer.setSize(innerWidth, innerHeight, false); renderer.shadowMap.enabled = true;
 const scene = new THREE.Scene(); lights(scene, 14);
 who.forEach((id, r) => wear.forEach((o, i) => {
-  const a = createActor(id, "star", dressed(id, OUTFITS[o], FACES[id][q.has("faces") ? i % 4 : +(q.get("face") ?? 0)])); a.fps = 60; a.yaw = side; a.act = q.get("act") ?? "idle";
+  const n = i + from, sign = Object.values(SIGNS)[n % Object.keys(SIGNS).length], build = Object.keys(BUILDS)[(n + r) % Object.keys(BUILDS).length];
+  const a = createActor(id, "star", q.has("signs") ? costume(id, { outfit: o, wear: [sign], build, face: i % 4 }) : dressed(id, OUTFITS[o], FACES[id][q.has("faces") ? i % 4 : +(q.get("face") ?? 0)])); a.fps = 60; a.yaw = side; a.act = q.get("act") ?? "idle";
   a.root.position.set((i - (wear.length - 1) / 2) * 1.35, -r * 2.2, 0); scene.add(a.root);
   if (q.has("acts")) a.doing(Object.keys(ACTS)[i + 12 * +(q.get("acts") || 0)]);
   for (let t = 0.02; t < 1; t += 0.02) a.update(t, !q.has("acts"));

@@ -11,6 +11,8 @@ from casegen.blanks import faults
 from casegen.fill import load_parts, store
 from casegen.form import form
 from casegen.patterns import PATTERNS
+from casegen.plan import make
+from casegen.stock import lately, rarest
 from test_plan import dummy
 
 from llm.client import LLMError
@@ -35,6 +37,7 @@ def night(monkeypatch):
     monkeypatch.setattr(nightly, "judge", lambda *_a: {})
     monkeypatch.setattr(nightly, "edit", lambda *_a: {})
     monkeypatch.setattr(nightly, "proofread", lambda *_a: {})
+    monkeypatch.setattr(nightly, "garbled", lambda *_a: {})
     monkeypatch.setattr(nightly, "play", lambda *_a: [])
     monkeypatch.setattr(nightly, "fill", lambda *_a: [0])
     return monkeypatch
@@ -52,6 +55,8 @@ def raises(*_a):
         ({"edit": lambda *_a: {"title": "no"}}, "judged"),
         ({"proofread": lambda *_a: {"title": "no"}}, "judged"),
         ({"proofread": raises}, "api"),
+        ({"garbled": lambda *_a: {"title": "no"}}, "judged"),
+        ({"garbled": raises}, "api"),
         ({"judge": raises}, "api"),
         ({"play": lambda *_a: ["blank screen"]}, "played"),
         ({"write": lambda *_a, **_k: {"outcome": "logic", "problems": ["x"]}}, "logic"),
@@ -111,9 +116,17 @@ def test_odd_characters_from_the_robot_are_read(tmp_path):
     (fake / "noel.py").write_text(
         "import sys; sys.stdout.buffer.write(b'phone: PASS \\xd7 desktop: PASS')", "utf-8"
     )
+    (fake / "drawn.py").write_text(
+        "import sys; sys.exit('hat' in open(sys.argv[1]).read())", "utf-8"
+    )
+    (tmp_path / "c.json").write_text("{}", "utf-8")
+    (tmp_path / "hidden.json").write_text("hat", "utf-8")
     old, robot.TOON = robot.TOON, tmp_path
     try:
         assert robot.play(tmp_path / "c.json", tmp_path) == []
+        assert robot.play(
+            tmp_path / "hidden.json", tmp_path
+        )  # it could be played, but a clue cannot be seen
     finally:
         robot.TOON = old
 
@@ -128,6 +141,7 @@ def test_odd_characters_from_the_robot_are_read(tmp_path):
 )
 def test_only_a_dead_browser_earns_a_second_go(monkeypatch, tmp_path, runs, fails):
     left = list(runs)
+    monkeypatch.setattr(robot, "unseen", lambda _case: [])
     monkeypatch.setattr(robot, "played", lambda *_a: left.pop(0))
     assert bool(robot.play(tmp_path / "c.json", tmp_path)) is fails
 
@@ -135,7 +149,7 @@ def test_only_a_dead_browser_earns_a_second_go(monkeypatch, tmp_path, runs, fail
 def test_no_victim_comes_back_within_five_nights(parts):
     kept = []
     for seed in range(60):
-        p = nightly.make(seed, parts, frozenset(nightly.lately(kept)))
+        p = make(seed, parts, frozenset(lately(kept)))
         assert p.victim_look not in {d["victim"] for d in kept[-5:]}
         kept.append(
             {
@@ -160,9 +174,7 @@ def test_a_title_is_never_used_twice(parts, tmp_path, monkeypatch):
     monkeypatch.setattr(fill, "fill", grab)
     monkeypatch.setattr(fill, "store", lambda *_a: [])
     client = SimpleNamespace(usage=SimpleNamespace(completion_tokens=0))
-    fill.write(
-        client, nightly.make(1, parts), parts, tmp_path / "c", titles=("The Mayor's Final Bow",)
-    )
+    fill.write(client, make(1, parts), parts, tmp_path / "c", titles=("The Mayor's Final Bow",))
     assert "title" in faults({"title": seen["title"]}, {"title": "The Mayor's Final Bow!"})
     assert not faults({"title": seen["title"]}, {"title": "A Bow Too Far"})
 
@@ -176,7 +188,7 @@ def test_a_busy_model_does_not_use_up_the_case(tmp_path):
 def test_the_rarest_way_of_solving_comes_next():
     kept: list[dict] = []
     for seed in range(30):
-        kept.append({"pattern": nightly.rarest(kept, seed)})
+        kept.append({"pattern": rarest(kept, seed)})
     count = [sum(d["pattern"] == w for d in kept) for w in PATTERNS]
     assert min(count) >= 4 and max(count) <= 6
 
@@ -189,3 +201,15 @@ def test_a_busy_judge_does_not_cost_the_writing(night, parts, tmp_path):
     night.setattr(nightly, "write", raises)  # writing it again would fail
     done = nightly.one(3, parts, tmp_path, ("a", "b"))
     assert (done["outcome"], done["resumed"]) == ("stocked", True)
+
+
+@pytest.mark.parametrize(("why", "outcome"), [("obscure: x", "stocked"), ("garbled: x", "judged")])
+def test_at_the_last_reading_a_new_whim_is_let_go(night, parts, tmp_path, why, outcome):
+    says = [
+        {"title": "missing: x"},
+        {"place": "missing: x"},
+        {"title": "missing: y"},
+        {"tagline": why},
+    ]
+    night.setattr(nightly, "judge", lambda *_a: says.pop(0))
+    assert nightly.one(3, parts, tmp_path, ("a",))["outcome"] == outcome

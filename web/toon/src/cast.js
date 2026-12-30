@@ -2,7 +2,10 @@
 import * as THREE from "three";
 import { beats, POSES, script, shapeAt } from "./talk.js";
 import { ACTS } from "./acts.js";
+import { BUILDS, FACES, OUTFITS, SIGNS } from "./people.js";
 import { ink, outline } from "./style.js";
+
+const WORN = [...Object.values(SIGNS), "muffler"];
 
 /* body: [radius, height] rings from hem to neck. Everything else is colours and a list of extras. */
 export const LOOKS = {
@@ -17,6 +20,7 @@ export const LOOKS = {
   diva: { tall: 1.1, head: [0.34, 0.35, 0.33], skin: "skinB", body: [[0.56, 0], [0.38, 0.12], [0.24, 0.46], [0.18, 0.72]], coat: "turmeric", legs: "ink", shoes: "chilli", brow: 0.04, extras: ["afro", "flowers", "earrings", "lashes"] },
   professor: { tall: 1.02, head: [0.35, 0.36, 0.33], skin: "skinA", body: [[0.4, 0], [0.44, 0.2], [0.36, 0.5], [0.18, 0.72]], coat: "leaf", legs: "brown", shoes: "brown", brow: 0.11, extras: ["whitehair", "glasses", "bow"] },
   critic: { tall: 1.06, head: [0.32, 0.36, 0.32], skin: "skinB", body: [[0.3, 0], [0.32, 0.2], [0.3, 0.5], [0.17, 0.74]], coat: "teal", legs: "ink", shoes: "white", brow: 0.02, extras: ["beret", "tache", "muffler"] },
+  dame: { tall: 1.16, head: [0.33, 0.37, 0.33], skin: "skinC", body: [[0.62, 0], [0.56, 0.16], [0.4, 0.5], [0.17, 0.78]], coat: "plum", legs: "ink", shoes: "turmeric", brow: 0.09, extras: ["whitehair", "sunhat", "shades", "pearls"] },
   sleuth: { tall: 0.86, head: [0.4, 0.36, 0.38], skin: "skinA", body: [[0.42, 0], [0.4, 0.12], [0.3, 0.42], [0.2, 0.66]], coat: "turmeric", legs: "ink", shoes: "chilli", brow: 0.1, extras: ["hat", "tache", "belt", "scarf"] },
   emran: { tall: 1.22, head: [0.3, 0.38, 0.31], skin: "skinA", body: [[0.2, 0], [0.24, 0.2], [0.27, 0.5], [0.16, 0.76]], coat: "white", legs: "teal", shoes: "ink", brow: 0.02, extras: ["bandana", "apron", "stubble"] },
   feba: { tall: 0.94, head: [0.37, 0.34, 0.34], skin: "skinC", body: [[0.46, 0], [0.4, 0.1], [0.22, 0.4], [0.17, 0.62]], coat: "pink", legs: "skinC", shoes: "chilli", brow: 0.12, extras: ["bun", "apron", "lashes", "earrings"] },
@@ -27,14 +31,19 @@ export const LOOKS = {
   meera: { tall: 1.12, head: [0.31, 0.36, 0.32], skin: "skinA", body: [[0.36, 0], [0.3, 0.14], [0.2, 0.46], [0.16, 0.72]], coat: "plum", legs: "plum", shoes: "turmeric", brow: 0.06, extras: ["bob", "glasses", "lashes"] },
   gus: { tall: 0.88, head: [0.38, 0.33, 0.35], skin: "skinC", body: [[0.38, 0], [0.46, 0.2], [0.38, 0.44], [0.2, 0.62]], coat: "brown", legs: "ink", shoes: "ink", brow: 0.12, extras: ["whitehair", "whitetache", "bigNose"] },
 };
-const LOW_HATS = ["bandana", "cap", "bobble", "chefhat", "sailorhat", "santahat", "strawhat", "tophat", "pith", "beret"];
+const LOW_HATS = ["bandana", "cap", "bobble", "chefhat", "sailorhat", "santahat", "strawhat", "tophat", "pith", "beret", "mask", "visor", "sunhat"];
 /** What people have on their heads. A costume's hat takes its place. */
 const HEADGEAR = ["bandana", "cap"], UNDER_HAT = { afro: "curls", quiff: "crop", bun: "crop" }, CLOTHES = ["apron", "tie", "belt", "headset"];
+/** How one suspect of a case is dressed: the costume, then whatever sets them apart from the other three. */
+export function costume(id, s) {
+  const o = OUTFITS[s.outfit];
+  return dressed(id, o && { ...o, coat: s.coat ?? o.coat, hat: s.bare ? null : o.hat, body: BUILDS[s.build] ?? o.body, extras: s.wear ? [...o.extras.filter((e) => !WORN.includes(e)), ...s.wear] : o.extras }, FACES[id][s.face ?? 0]);
+}
 /** A recipe for somebody in a costume from people.js. Hair stays, hats and aprons change. */
 export function dressed(id, outfit, face = null) {
   if (!outfit) return {};
-  const { coat, legs, shoes, hat, extras } = outfit, own = [...(face ? face.extras : LOOKS[id].extras)].filter((e) => !CLOTHES.includes(e) && !(hat && HEADGEAR.includes(e))).map((e) => (hat && UNDER_HAT[e]) || e);
-  return { coat, legs: legs === "skinB" && face ? face.skin : legs, shoes, gloves: undefined, ...(face && { skin: face.skin, hair: face.hair, tall: face.tall ?? LOOKS[id].tall, brow: face.brow ?? LOOKS[id].brow }), only: [...own, ...(hat ? [hat] : []), ...extras] };
+  const { coat, legs, shoes, hat, extras, body } = outfit, own = [...(face ? face.extras : LOOKS[id].extras)].filter((e) => !CLOTHES.includes(e) && !(hat && HEADGEAR.includes(e))).map((e) => (hat && UNDER_HAT[e]) || e);
+  return { ...(body && { body }), coat, legs: legs === "skinB" && face ? face.skin : legs, shoes, gloves: undefined, ...(face && { skin: face.skin, hair: face.hair, tall: face.tall ?? LOOKS[id].tall, brow: face.brow ?? LOOKS[id].brow }), only: [...own, ...(hat ? [hat] : []), ...extras] };
 }
 const UP = new THREE.Vector3(0, 1, 0);
 
@@ -141,7 +150,20 @@ export const EXTRAS = {
   partyhat(h, s) { const c = at(new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.42, 20), ink("sky")), 0.06, s[1] * 0.92 + 0.17, -0.04, h); c.rotation.z = -0.14; for (const [x, y] of [[0.03, 0.02], [-0.02, 0.14], [0.13, 0.1]]) at(ball(0.035, ink("chilli")), 0.06 + x, s[1] * 0.92 + y + 0.05, 0.1 - y * 0.35, h); at(ball(0.07, ink("turmeric")), 0.09, s[1] * 0.92 + 0.39, -0.04, h); },
   bobble(h, s) { const m = ink("chilli"), c = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12, 0, 7, 0, 1.2), m); c.scale.set(s[0] * 1.1, s[1] * 1.25, s[2] * 1.1); c.rotation.x = -0.35; at(c, 0, 0.05, -0.03, h); const r = at(new THREE.Mesh(new THREE.TorusGeometry(s[0] * 0.98, 0.055, 10, 28), ink("white")), 0, s[1] * 0.55, -0.02, h); r.rotation.x = Math.PI / 2 - 0.35; at(ball(0.1, ink("white")), 0, s[1] * 1.3 + 0.05, -0.12, h); },
   helmet(h, s) { const r = Math.max(...s) * 1.42; at(new THREE.Mesh(new THREE.TorusGeometry(r * 0.72, 0.06, 10, 30), ink("steel")), 0, -s[1] * 0.92, 0, h).rotation.x = Math.PI / 2; const g = at(new THREE.Mesh(new THREE.SphereGeometry(r, 28, 18), new THREE.MeshBasicMaterial({ color: 0xbfeaf5, transparent: true, opacity: 0.07, depthWrite: false })), 0, 0.04, 0, h); g.layers.set(1); const shine = at(new THREE.Mesh(new THREE.TorusGeometry(r * 0.86, 0.02, 6, 16, 0.8), new THREE.MeshBasicMaterial({ color: 0xffffff })), 0, 0.04, r * 0.45, h); shine.rotation.z = 0.5; shine.layers.set(1); const back = at(lathe([[r * 1.0, -0.12], [r * 1.02, 0.12]], ink("steel", { key: "rim", side: THREE.DoubleSide })), 0, 0.04, 0, h); back.rotation.x = Math.PI / 2; back.scale.set(1, 0.4, 1); back.position.z = -0.1; },
+  mask(h, s) { const g = at(new THREE.Group(), 0, s[1] * 0.74, 0, h); g.rotation.x = -0.42; at(new THREE.Mesh(new THREE.TorusGeometry(s[0] * 0.98, 0.035, 8, 28), ink("ink")), 0, 0, -0.03, g).rotation.x = Math.PI / 2; const f = at(ball(0.2, ink("turmeric"), 1.45, 0.8, 0.5), 0, 0.03, s[2] * 0.86, g); at(ball(0.17, ink("sky"), 1.4, 0.68, 0.4), 0, 0, 0.065, f).scale.set(1.0, 0.98, 1.0); const t = at(new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.62, 12), ink("chilli")), s[0] * 1.2, 0.2, -0.02, g); t.rotation.z = -0.1; at(ball(0.05, ink("turmeric")), s[0] * 1.2 + 0.03, 0.52, -0.02, g); },
+  visor(h, s) { const m = ink("white", { key: "visor", side: THREE.DoubleSide }), g = at(new THREE.Group(), 0, s[1] * 0.68, 0, h); g.rotation.x = -0.24; at(lathe([[s[0] * 0.98, -0.05], [s[0] * 0.95, 0.09]], m), 0, 0, -0.03, g); at(ball(s[0], ink("chilli"), 0.95, 0.1, 0.85), 0, -0.01, s[2] * 0.72, g); },
+  sunhat(h, s) { const m = ink("cream", { key: "hat", side: THREE.DoubleSide }), g = at(new THREE.Group(), 0, s[1] * 0.84, -0.06, h); g.rotation.set(-0.3, 0, 0.1); at(lathe([[0.001, 0.27], [s[0] * 0.7, 0.23], [s[0] * 0.86, 0], [s[0] * 1.95, -0.07], [s[0] * 1.95, -0.1], [s[0] * 0.86, -0.04]], m), 0, 0, 0, g); at(lathe([[s[0] * 0.89, 0], [s[0] * 0.83, 0.11]], ink("teal", { key: "hat", side: THREE.DoubleSide })), 0, 0.01, 0, g); },
+  shades(h, s) { for (const k of [-1, 1]) at(ball(0.135, ink("ink"), 1.05, 0.95, 0.3), k * 0.135, 0.08, s[2] * 1.02, h); at(ball(0.05, ink("ink"), 1.4, 0.4, 0.4), 0, 0.1, s[2] * 1.06, h); },
   /* clothes */
+  pearls(_h, _s, b, L) { const [n, top] = L.body.at(-1); for (let i = 0; i < 13; i++) { const a = (i / 12 - 0.5) * 3, y = top - 0.05 - Math.max(0, Math.cos(a)) * 0.2, r = Math.max(n + 0.04, girth(L, y) + 0.03); at(ball(0.048, ink("white")), Math.sin(a) * r, y, Math.cos(a) * r, b); } },
+  whistle(_h, _s, b, L) { const [n, top] = L.body.at(-1), low = top * 0.46, pts = []; for (let i = 0; i <= 20; i++) { const a = (i / 20 - 0.5) * 2.7, y = top - 0.03 - (top - 0.03 - low) * Math.max(0, Math.cos(a)) ** 1.6, r = Math.max(n + 0.03, girth(L, y) + 0.025); pts.push(new THREE.Vector3(Math.sin(a) * r, y, Math.cos(a) * r)); } b.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.02, 6), ink("ink"))); const z = girth(L, low) + 0.08; const w = at(new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.09, 20), ink("turmeric")), 0, low - 0.06, z, b); w.rotation.x = Math.PI / 2; at(new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.07, 0.08), ink("turmeric")), 0.12, low - 0.02, z, b); at(ball(0.028, ink("ink")), 0, low - 0.06, z + 0.05, b); },
+  moneybag(_h, _s, b, L) { const y = L.body.at(-1)[1] * 0.42, r = girth(L, y); at(lathe(band(L, y - 0.03, y + 0.035, 0.02), ink("brown", { key: "belt", side: THREE.DoubleSide })), 0, 0, 0, b); const a = 0.35, g = at(new THREE.Group(), Math.sin(a) * (r + 0.1), y - 0.06, Math.cos(a) * (r + 0.1), b); g.rotation.y = a; at(ball(0.15, ink("turmeric"), 1.05, 1, 0.7), 0, -0.02, 0, g); at(ball(0.07, ink("turmeric"), 1.2, 0.7, 0.8), 0, 0.15, 0, g); at(new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.02, 8, 16), ink("chilli")), 0, 0.105, 0, g).rotation.x = Math.PI / 2; at(new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.02, 18), ink("white")), 0, -0.02, 0.105, g).rotation.x = Math.PI / 2; },
+  keys(_h, _s, b, L) {
+    const y = L.body.at(-1)[1] * 0.42, r = girth(L, y), a = 0.35, g = new THREE.Group(); at(lathe(band(L, y - 0.03, y + 0.035, 0.02), ink("ink", { key: "belt", side: THREE.DoubleSide })), 0, 0, 0, b);
+    at(g, Math.sin(a) * (r + 0.06), y - 0.05, Math.cos(a) * (r + 0.06), b); g.rotation.y = a; at(new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.018, 8, 20), ink("steel")), 0, 0, 0, g);
+    for (const k of [-1, 0, 1]) { const q = at(new THREE.Group(), k * 0.045, -0.07, 0.02 + (k ? 0 : 0.03), g), m = ink(k ? "turmeric" : "steel"); q.rotation.z = k * 0.42; at(new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.17, 0.025), m), 0, -0.09, 0, q); at(new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.03, 0.025), m), 0.03, -0.165, 0, q); at(new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.025), m), 0.025, -0.115, 0, q); }
+  },
+  medal(_h, _s, b, L) { const top = L.body.at(-1)[1], y = top * 0.62, a = 0.42, r = girth(L, y) + 0.03, g = at(new THREE.Group(), Math.sin(a) * r, y, Math.cos(a) * r, b); g.rotation.y = a; for (const k of [-1, 1]) at(new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.17, 0.02), ink(k > 0 ? "chilli" : "sky")), k * 0.034, 0.08, 0, g); at(new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.035, 24).rotateX(1.571), ink("turmeric")), 0, -0.07, 0.015, g); at(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 5).rotateX(1.571), ink("cream")), 0, -0.07, 0.02, g); },
   satchel(_h, _s, b, L) { const mid = L.body.at(-1)[1] * 0.52, dip = L.body.at(-1)[1] * 0.33, side = 0.8, down = (a) => mid - dip * Math.cos(a - side), pts = [];
     for (let i = 0; i < 28; i++) { const a = (i / 28) * Math.PI * 2, y = down(a), r = girth(L, y) + 0.02; pts.push(new THREE.Vector3(Math.sin(a) * r, y, Math.cos(a) * r)); }
     b.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 56, 0.024, 6, true), ink("ink")));

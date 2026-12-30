@@ -293,7 +293,10 @@
    "prop": "wrench",
    "guilty": "a wet red smear on the handle",
    "clear": "it hasn't moved since eight",
-   "text": "Long, heavy, and there's a wet red smear on the handle. It's chilli sauce. The wrench is clamped round the gas pipe, holding it shut. If anyone had borrowed it, the stove would have gone out, so it hasn't moved since eight."
+   "text": "Long, heavy, and there's a wet red smear on the handle. It's chilli sauce. The wrench is clamped round the gas pipe, holding it shut. If anyone had borrowed it, the stove would have gone out, so it hasn't moved since eight.",
+   "drawn": [
+    "smear"
+   ]
   },
   "FRIDGE": {
    "kind": "lie",
@@ -305,7 +308,10 @@
    "proof": "Told Emran at 9:05",
    "so": "They spoke at 9:05, not at lunch, and it was a threat.",
    "text": "A box of grey prawns, three weeks old. The captain has stuck a note to the lid. \"Told Emran at 9:05: thirty passengers were ill, and it was these. Own up tonight, or I will.\"",
-   "how": "note"
+   "how": "note",
+   "drawn": [
+    "note"
+   ]
   },
   "CAMERA": {
    "kind": "lie",

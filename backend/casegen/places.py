@@ -64,3 +64,13 @@ SEALS = {
     "chain": ("any", "{way} is still chained on the inside, and the dust on the padlock has not been touched"),
     "counter": ("airlock", "the counter on {way} still says zero, so it has not been opened today"),
 }  # fmt: skip
+WEATHER = ("frost", "snow", "mud", "sand")  # only where the place already has it
+
+
+def seals_for(door: str, own: str) -> list[tuple[str, str]]:
+    """(what is drawn on the way out, the fact) for this kind of door. `own` is the fact the place came with."""
+    return [
+        (k, fact.format(way=DOORS[door]))
+        for k, (needs, fact) in SEALS.items()
+        if needs in ("any", door) and (k not in WEATHER or k in own)
+    ]

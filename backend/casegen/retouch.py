@@ -10,16 +10,18 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 from pathlib import Path
 
 from casegen.blanks import Blank, faults
+from casegen.dress import dress
 from casegen.facts import proof_at
 from casegen.fill import ask_for, fill, load_parts, store
 from casegen.fresh import heard, repeats
 from casegen.judge import load
-from casegen.nightly import JUDGES, STOCK, WRITER, mend, stocked
+from casegen.nightly import JUDGES, STOCK, mend, stocked
 from casegen.plan import Plan
-from casegen.write_case import patient_client, use_model
+from casegen.writers import Writers
 from llm.client import LLMError
 
 
@@ -31,16 +33,28 @@ def stale(
     for what, why in redo.items():
         key, _, at = what.partition(":")
         out |= {f"{i}.{key}": why for i in p.cast if not at or proof_at(p, i) == at}
+        out[key] = why  # "place", say, belongs to nobody
     out = {k: v for k, v in out.items() if k in blanks}
     return out | repeats(blanks, words, heard(stock)) | faults(blanks, words)
 
 
 def one(path: Path, stock: Path, parts: dict, redo: dict[str, str]) -> dict:
     p, words = load(path)
+    if (
+        not p.signs
+    ):  # planned before dress.py: the same crime, in clothes and with clues a player can tell apart
+        p.called = {i: f"L{n[1:]}" if n[0] == "I" else n for i, n in p.called.items()}
+        if not dress(random.Random(f"dress{p.seed}"), p, parts, 400):
+            return {
+                "seed": p.seed,
+                "outcome": "logic",
+                "problems": ["this crime cannot be shown well"],
+            }
     work = stock / "work"
     work.mkdir(parents=True, exist_ok=True)
     out = work / path.with_suffix(".json").name
     blanks, talk = ask_for(p, parts["people"])
+    words = {k: v for k, v in words.items() if k in blanks}  # an older form asked for more
     done = {
         "seed": p.seed, "world": p.world, "pattern": p.pattern, "shape": p.shape, "motives": list(p.motives.values()),
         "cast": p.cast, "weapon": p.weapons[0], "victim": p.victim_look, "retouched": True, "outcome": "logic",
@@ -49,8 +63,7 @@ def one(path: Path, stock: Path, parts: dict, redo: dict[str, str]) -> dict:
         bad = stale(p, words, blanks, stock, redo)
         done["rewritten"] = sorted(bad)
         if bad:
-            use_model(WRITER)
-            fill(patient_client(), blanks, talk, words, 5, bad, heard(stock))
+            fill(Writers(), blanks, talk, words, 5, bad, heard(stock))
         left = [f"{k} {v}" for k, v in faults(blanks, words).items()]
         done["problems"] = left or store(p, words, parts, out)
         if not done["problems"]:

@@ -1,9 +1,10 @@
-// The app around the game: today's case, the stamp album, the player's rank, sign-in, results and sharing.
+// The app around the game: today's case, the album of cases, the player's rank, sign-in, results and sharing.
 // The game itself (src/noel.js) is only loaded when somebody taps Play, then waits in the background when they leave.
 import * as account from "./account.js";
 import { card, ICONS } from "./art.js";
 import { SITE } from "./config.js";
 import { brag, clock, merge, streak } from "./progress.js";
+import { createTorch, sky } from "./torch.js";
 import * as views from "./views.js";
 import { today } from "../src/today.js";
 
@@ -37,9 +38,12 @@ async function open() {
     },
     number: (id) => days.order.indexOf(id) + 1,
   };
+  let inside = false; // in the game, with the app behind it
   const known = S.album.some((c) => c.id === challenge.id);
 
-  app.innerHTML = views.frame(S); app.hidden = false;
+  app.innerHTML = views.frame(S); app.dataset.tab = "today"; app.hidden = false;
+  sky(`poster/${now.id}.webp`).then(({ hue, chroma }) => { app.style.setProperty("--hue", hue); app.style.setProperty("--chroma", chroma); $("meta[name=theme-color]", document).content = `oklch(0.235 ${chroma} ${hue})`; }).catch(() => null); // it keeps its usual night
+  const torch = createTorch(() => (inside || $("#result").open ? null : $("#sheet[open] .hero .vista:not(.on)") ?? (S.tab === "today" && !$("#sheet").open ? $("#p-today > .vista:not(.on)") : null)), calm);
   const draw = (tab) => { $(`#p-${tab}`).innerHTML = views[tab](S); };
   const drawAll = () => ["today", "cases", "you"].forEach(draw);
   drawAll();
@@ -48,17 +52,16 @@ async function open() {
   const TABS = ["today", "cases", "you"];
   function show(tab) {
     if (tab === S.tab) { $(`#p-${tab}`).scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" }); return; }
-    const forward = TABS.indexOf(tab) > TABS.indexOf(S.tab);
     S.tab = tab; draw(tab);
-    for (const t of TABS) { const p = $(`#p-${t}`); p.hidden = t !== tab; p.dataset.from = forward ? "right" : "left"; $(`#tabs [data-tab=${t}]`).setAttribute("aria-current", t === tab ? "page" : "false"); }
-    app.dataset.tab = tab;
+    for (const t of TABS) { const p = $(`#p-${t}`); p.hidden = t !== tab; $(`#tabs [data-tab=${t}]`).setAttribute("aria-current", t === tab ? "page" : "false"); }
+    app.dataset.tab = tab; torch.wake();
   }
   /** A sheet slides up over the page. It closes by its button, by a tap outside, by Escape or by pulling it down. */
   function sheet(name, html) {
     const d = $("#sheet"); d.dataset.name = name;
     d.innerHTML = `<div class="grab" aria-hidden="true"></div><button class="x" data-do="close" type="button" aria-label="Close">${ICONS.close}</button><div class="inner">${html}</div>`;
     if (!d.open) d.showModal();
-    $(".inner", d).scrollTop = 0;
+    $(".inner", d).scrollTop = 0; torch.wake();
   }
   const close = () => { const d = $("#sheet"); if (d.open) d.close(); };
   function pull(d) {
@@ -69,28 +72,45 @@ async function open() {
     d.addEventListener("pointerup", end); d.addEventListener("pointercancel", end);
     d.addEventListener("click", (e) => { if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientY < r.top || e.clientX < r.left || e.clientX > r.right || e.clientY > r.bottom) d.close(); } });
   }
-  pull($("#sheet"));
+  pull($("#sheet")); $("#sheet").addEventListener("close", () => torch.wake());
   let toastEnds = 0;
   function toast(text) { const t = $("#toast"); t.textContent = text; if (t.matches(":popover-open")) t.hidePopover(); t.showPopover(); void t.offsetWidth; t.classList.add("up"); clearTimeout(toastEnds); toastEnds = setTimeout(() => t.classList.remove("up"), 3200); }
 
   /* ---------- into the game and back ---------- */
   const shell = (window.whodunit = { id: null, muted: S.muted, audio: null, game: null, solved, leave, mute(on) { S.muted = shell.muted = on; keep.set("whodunit-muted", on); } });
-  let inside = false, going = false;
-  const openCase = (id) => {
+  let going = false;
+  const openCase = (id, tile) => {
     // a page can only ever hold one case's rooms, so a second case starts from a fresh page
     if (shell.game && shell.game.id !== id) { sessionStorage.setItem("whodunit-open", id); location.reload(); return; }
     if (id === now.id && !S.preview) { show("today"); return; }
-    sheet("case", views.caseSheet(S, id));
+    const put = () => sheet("case", views.caseSheet(S, id)), art = tile && $(".vista", tile);
+    if (!art || !document.startViewTransition || calm.matches) { put(); return; }
+    // the picture in the album is the one that opens: it flies up into the sheet
+    fly(art, () => { put(); return $("#sheet .hero .vista"); });
   };
+  /** One picture moves from where it is to where `change` puts it. */
+  function fly(from, change) {
+    const d = $("#sheet"); let to = null;
+    d.classList.add("swift"); from.style.viewTransitionName = "tile";
+    const v = document.startViewTransition(() => { from.style.viewTransitionName = ""; to = change(); if (to) to.style.viewTransitionName = "tile"; });
+    v.ready.catch(() => null); v.finished.finally(() => { if (to) to.style.viewTransitionName = ""; d.classList.remove("swift"); });
+  }
+  /** Closing a case sends its picture back to its place in the album, if that place can be seen. */
+  function shut() {
+    const hero = $("#sheet[open] .hero .vista"), home = hero && S.tab === "cases" ? $(`.tile[data-id="${$("#sheet [data-id]").dataset.id}"] .vista`) : null, r = home?.getBoundingClientRect();
+    if (!r || r.bottom < 60 || r.top > innerHeight - 60 || !document.startViewTransition || calm.matches) close(); else fly(hero, () => { close(); return home; });
+  }
   async function enter(id, again = false) {
     if (going) return;
     going = true;
     try { shell.audio ??= new (window.AudioContext || window.webkitAudioContext)(); shell.audio.resume(); } catch { /* no sound here; the captions carry it */ }
     account.note("play");
     const poster = $("#door"); poster.innerHTML = views.door(S, id);
+    // the beam opens until the whole room is lit, and only then do we walk in
+    const from = $("#sheet[open] .hero .vista") ?? $("#p-today > .vista"), to = $(".vista", poster);
+    app.classList.add("opening"); await Promise.race([torch.open(), wait(380)]); // by then the light has reached the walls
     const step = () => { poster.hidden = false; void poster.offsetWidth; app.classList.add("entering"); close(); };
     // the picture on the page and the picture you walk into are the same one, growing until it is all there is
-    const from = $("#sheet[open] .poster") ?? $(".vista .poster"), to = $(".poster", poster);
     if (document.startViewTransition && !calm.matches) {
       from.style.viewTransitionName = "place"; poster.classList.add("swift");
       const grow = document.startViewTransition(() => { from.style.viewTransitionName = ""; to.style.viewTransitionName = "place"; step(); });
@@ -99,26 +119,29 @@ async function open() {
     const least = wait(calm.matches ? 0 : 900);
     const here = shell.game?.id === id && shell.game.going && !again;
     try {
-      if (!shell.game) { shell.id = id; await import("../src/noel.js"); }
+      if (!shell.game) { shell.id = id; await import("../src/noel.js"); try { sessionStorage.removeItem("whodunit-fresh"); } catch { /* fine */ } }
       await least;
       shell.game.pause(false);
       if (!here && S.going(id) && !again) { if (!(await shell.game.carryOn())) throw new Error("no answer from the server"); }
       else if (!here) shell.game.start();
     } catch (e) {
-      console.warn(e); going = false; app.classList.remove("entering"); poster.hidden = true;
-      if (!shell.game) shell.id = null;
+      console.warn(e); going = false; app.classList.remove("entering", "opening"); torch.reset(); poster.hidden = true;
+      if (!shell.game) { // the site was updated while this page was open, so its code is gone: get the new page, once
+        shell.id = null;
+        try { if (!sessionStorage.getItem("whodunit-fresh")) { sessionStorage.setItem("whodunit-fresh", "1"); sessionStorage.setItem("whodunit-open", id); location.reload(); return; } } catch { /* say so instead */ }
+      }
       sheet("trouble", views.trouble(id)); return;
     }
     await wait(120);
     inside = true; going = false;
     app.classList.add("away"); app.inert = true;
     try { history.pushState({ inside: true }, ""); } catch { /* the back button will simply leave the page */ }
-    setTimeout(() => { if (inside) { poster.hidden = true; app.classList.remove("entering"); } }, 500);
+    setTimeout(() => { if (inside) { poster.hidden = true; app.classList.remove("entering", "opening"); } }, 500);
   }
   function out() {
     if (!inside) return;
     inside = false; shell.game.pause(true); $("#door").hidden = true;
-    app.inert = false; app.classList.remove("away", "entering"); drawAll();
+    app.inert = false; app.classList.remove("away", "entering", "opening"); drawAll(); torch.reset();
   }
   function leave() { if (!inside) return; out(); if (history.state?.inside) history.back(); }
   addEventListener("popstate", out);
@@ -131,7 +154,7 @@ async function open() {
     if (first) { S.results = merge(S.results, [r]); keep.set("whodunit-results", S.results); }
     leave(); show(first && r.day ? "today" : S.tab);
     const d = $("#result"); d.innerHTML = views.result(S, shown, { first, was }); d.showModal();
-    setTimeout(() => picture(shown), calm.matches ? 0 : 1500); // once the stamp has landed, so it lands smoothly
+    setTimeout(() => picture(shown), calm.matches ? 0 : 1500); // once the lights are up, so they come up smoothly
     if (!calm.matches) count($(".points b", d));
     if (navigator.vibrate && !calm.matches) setTimeout(() => navigator.vibrate(30), 700);
     account.note("solve");
@@ -189,7 +212,7 @@ async function open() {
   }
 
   const DO = {
-    close, tab: (b) => show(b.dataset.tab), case: (b) => openCase(b.dataset.id),
+    close: shut, tab: (b) => show(b.dataset.tab), case: (b) => openCase(b.dataset.id, b), run: () => show("you"),
     play: (b) => enter(b.dataset.id), again: (b) => enter(b.dataset.id, true),
     share: (b) => { const r = S.result(b.dataset.id); share(b.dataset.secs ? { ...r, secs: +b.dataset.secs, lost: +b.dataset.lost } : r); },
     done: () => $("#result").close(),
@@ -198,18 +221,23 @@ async function open() {
     google: (b) => (S.online ? busy(b, account.signInGoogle, "Couldn't reach Google. Try again.") : toast("Sign-in isn't switched on yet. Your results are saved on this device.")),
     sound: () => { shell.mute(!S.muted); shell.game?.mute(S.muted); draw("you"); },
     account: () => sheet("account", views.accountSheet(S)),
-    signout: (b) => busy(b, async () => { await account.sync(S.results); await account.signOut(); S.results = []; keep.set("whodunit-results", []); S.user = null; close(); drawAll(); toast("Signed out. Sign in again to get your stamps back."); }, "Couldn't sign out. Check your connection and try again."),
+    signout: (b) => busy(b, async () => { await account.sync(S.results); await account.signOut(); S.results = []; keep.set("whodunit-results", []); S.user = null; close(); drawAll(); toast("Signed out. Sign in again to get your results back."); }, "Couldn't sign out. Check your connection and try again."),
     forget: (b) => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to delete everything"; return; } busy(b, async () => { await account.forget(); S.results = []; keep.set("whodunit-results", []); S.user = null; close(); drawAll(); toast("Your account and its results are gone."); }, "Couldn't delete it. Check your connection and try again."); },
     retry: (b) => { close(); enter(b.dataset.id); },
   };
   app.addEventListener("click", (e) => { const b = e.target.closest("[data-do]"); if (b && !b.disabled) DO[b.dataset.do](b); });
+  const onPlay = (e) => Boolean(e.target.closest?.("[data-do=play]"));
+  app.addEventListener("pointerover", (e) => torch.lean(onPlay(e))); app.addEventListener("focusin", (e) => torch.lean(onPlay(e)));
+  // in the album the beam follows the mouse from picture to picture
+  app.addEventListener("pointermove", (e) => { const v = e.pointerType === "mouse" && e.target.closest?.("button.tile")?.querySelector(".vista:not(.on)"); if (!v) return; const b = v.getBoundingClientRect(); v.style.setProperty("--bx", `${e.clientX - b.left}px`); v.style.setProperty("--by", `${Math.min(b.height, e.clientY - b.top)}px`); }, { passive: true });
   app.addEventListener("submit", (e) => {
     e.preventDefault();
     const email = new FormData(e.target).get("email").trim();
     if (!S.online) { toast("Sign-in isn't switched on yet. Your results are saved on this device."); return; }
     busy($("button", e.target), async () => { await account.signInEmail(email); sheet("sent", views.sent(email)); }, "That didn't send. Check the address, or try again in a minute.");
   });
-  $("#result").addEventListener("close", drawAll);
+  $("#result").addEventListener("close", () => { drawAll(); torch.wake(); });
+  torch.wake();
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); S.install = e; draw("you"); });
   setInterval(() => {
     if (inside || document.hidden) return;

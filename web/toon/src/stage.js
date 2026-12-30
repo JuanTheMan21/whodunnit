@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { buildChurch, group, shell } from "./church.js";
 import { BACK, FRONT, lineUp, PLAN, slotsFor, VICTIMS } from "./layout.js";
+import { adorn } from "./details.js";
 import { MORE } from "./pieces.js";
 import { place } from "./props.js";
 import { backdrop } from "./scenery.js";
@@ -26,7 +27,7 @@ function buildFromParts(C) {
     fixed[i] = {};
     for (const { name, g, x } of kept) {
       g.position.set(x, 0, BACK + 0.5); world.add(g); pieces.push({ name, group: g });
-      fixed[i][name] ??= { at: [x, -1.35], look: [x, 1.0, BACK + 0.6], size: 2.1, mark: [x, 1.95, -2.1] };
+      fixed[i][name] ??= { at: [x, -1.35], look: [x, 1.0, BACK + 0.6], size: 2.1, mark: [x, 1.95, -2.1], group: g };
     }
   });
   box(world, 20.2, 0.5, 0.24, "ink", -0.5, -0.52, FRONT + 0.05, 0); // a hair below the floor: level with it, the two flicker
@@ -49,8 +50,8 @@ export function buildPlace(C) {
   const [vx, vz] = VICTIMS[rooms.indexOf(C.scene)], props = {};
   for (const [e, x] of Object.entries(C.exhibits)) {
     if (x.prop === "victim") props[e] = { at: [vx - 0.1, vz + 0.85], look: [vx, 0.3, vz], size: 2.3, mark: [vx - 0.05, 1.0, vz] };
-    else if (slots[e]) props[e] = place(made.world, x.prop, slots[e]);
-    else props[e] = made.fixed[rooms.indexOf(x.room)][x.prop];
+    else if (slots[e]) props[e] = place(made.world, x.prop, slots[e], x.drawn);
+    else { props[e] = made.fixed[rooms.indexOf(x.room)][x.prop]; adorn(props[e].group, x.drawn, 1); }
   }
   return { world: made.world, props, pieces: made.pieces ?? [], flames: made.flames, smoke: made.smoke };
 }

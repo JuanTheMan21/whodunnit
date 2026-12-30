@@ -52,7 +52,8 @@ def seen(c: dict, evidence: bool = True) -> str:
         "SUSPECTS",
     ]
     for i, s in c["suspects"].items():
-        rows.append(f"{i} = {s['name']}, {s['job']}")
+        worn = f", always seen with: {s['sign']}" if s.get("sign") else ""
+        rows.append(f"{i} = {s['name']}, {s['job']}{worn}")
         if not evidence:
             rows += [f"  before the murder: {s['intro']}", f'  first words: "{s["hello"]}"']
         rows += [f'  {t} ({ASKS[t]}?): "{x["line"]}"' for t, x in s["says"].items()]

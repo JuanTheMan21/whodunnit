@@ -17,7 +17,14 @@ def play(case: Path, shots: Path) -> list[str]:
     if bad and re.search("Target crashed|Connection closed", bad[0]):
         print(f"the browser crashed on {case.stem}: playing it again", file=sys.stderr, flush=True)
         bad = played(case, shots)
-    return bad
+    return bad or unseen(case)
+
+
+def unseen(case: Path) -> list[str]:
+    """Anything a clue describes that a player could not see on the object."""
+    look = [sys.executable, str(TOON / "test" / "drawn.py"), str(case)]
+    done = subprocess.run(look, capture_output=True, encoding="utf-8", timeout=900, check=False)
+    return [] if done.returncode == 0 else [(done.stdout + done.stderr)[-600:]]
 
 
 def played(case: Path, shots: Path) -> list[str]:

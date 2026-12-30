@@ -22,7 +22,13 @@ export const FACES = {
   meera: [f("skinA", "ink", ["bob", "glasses", "lashes"]), f("skinC", 0xe0a03a, ["bob", "lashes", "earrings"]), f("skinB", "ink", ["bun", "glasses", "lashes"]), f("skinA", 0x6b7285, ["bun", "lashes", "earrings"], { tall: 1.06 })],
   gus: [f("skinC", "white", ["whitehair", "whitetache", "bigNose"]), f("skinB", "white", ["whitehair", "whitetache", "bigNose", "glasses"]), f("skinA", "white", ["whitehair", "bigNose", "stubble"], { tall: 0.94 }), f("skinC", "ink", ["crop", "tache", "bigNose"])],
 };
-const o = (coat, legs, shoes, hat, extras = []) => ({ coat, legs, shoes, hat, extras });
+const o = (coat, legs, shoes, hat, extras = [], body) => ({ coat, legs, shoes, hat, extras, ...(body && { body }) });
+/** One thing somebody always wears. The evidence shows this and never a name, so it must be easy to see: word -> what is drawn. */
+export const SIGNS = { "whistle": "whistle", "money bag": "moneybag", "bunch of keys": "keys", "medal": "medal", "pearls": "pearls", "bow tie": "bow", "red scarf": "scarf", "white ruff": "ruff", "gold chain": "chain",
+  "satchel": "satchel", "flowers": "flowers", "headset": "headset", "yellow tie": "tie", "diving mask": "mask", "apron": "apron" };
+/** Outlines of a body, hem to neck, so that no two people in a case share one, even in the dark. */
+export const BUILDS = { barrel: [[0.4, 0], [0.54, 0.22], [0.48, 0.5], [0.2, 0.72]], bean: [[0.22, 0], [0.24, 0.2], [0.25, 0.54], [0.15, 0.82]], bell: [[0.6, 0], [0.46, 0.14], [0.24, 0.44], [0.17, 0.66]], broad: [[0.27, 0], [0.34, 0.18], [0.5, 0.52], [0.2, 0.76]],
+  stump: [[0.4, 0], [0.46, 0.16], [0.4, 0.38], [0.2, 0.54]], pear: [[0.44, 0], [0.48, 0.16], [0.28, 0.48], [0.16, 0.74]], slim: [[0.3, 0], [0.27, 0.18], [0.21, 0.46], [0.15, 0.7]] };
 /** Clothes. hat: null keeps their own hair or hat. */
 export const OUTFITS = {
   sailor: o("white", "navy", "ink", "sailorhat", ["scarf"]), deckhand: o("turmeric", "navy", "ink", null, ["muffler"]), steward: o("chilli", "ink", "ink", null, ["bow"]), engineer: o("teal", "teal", "brown", "cap", ["belt"]),
@@ -34,6 +40,9 @@ export const OUTFITS = {
   porter: o("chilli", "chilli", "ink", "cap", ["belt"]), skier: o("sky", "navy", "chilli", "bobble", ["muffler"]), traveller: o("brown", "navy", "ink", "bobble", ["muffler", "satchel"]),
   guard: o("navy", "navy", "ink", "cap", ["belt"]), curator: o("plum", "brown", "brown", null, ["bow"]), restorer: o("cream", "teal", "ink", "beret", ["apron"]), collector: o("leaf", "cream", "ink", "tophat", ["satchel"]),
   surfer: o("teal", "turmeric", "skinB", null, ["flowers"]), diver: o("navy", "sky", "turmeric", null, ["flowers"]), barkeep: o("pink", "cream", "brown", "strawhat", ["apron"]), lifeguard: o("chilli", "white", "white", "strawhat", ["flowers"]),
+  // the four of the beach: each has an outline, a colour and one thing of their own, because the evidence shows only that
+  beachguard: o("chilli", "white", "white", "visor", ["whistle"], [[0.3, 0], [0.36, 0.18], [0.5, 0.48], [0.2, 0.7]]), deepdiver: o("navy", "navy", "turmeric", "mask", [], [[0.24, 0], [0.26, 0.18], [0.24, 0.44], [0.15, 0.64]]),
+  feekeeper: o("leaf", "cream", "brown", null, ["moneybag"], [[0.4, 0], [0.32, 0.2], [0.21, 0.52], [0.15, 0.84]]), ferrykeep: o("pink", "cream", "brown", "strawhat", ["apron"], [[0.58, 0], [0.5, 0.14], [0.24, 0.42], [0.17, 0.62]]),
   doctor: o("white", "teal", "white", null, ["satchel"]), labcoat: o("white", "ink", "ink", null, ["bow"]), aviator: o("brown", "brown", "ink", "cap", ["scarf"]),
   actor: o("plum", "white", "ink", "beret", ["ruff"]), clown: o("turmeric", "leaf", "chilli", "partyhat", ["ruff"]), usher: o("chilli", "ink", "ink", "cap", ["bow"]), dancer: o("pink", "white", "pink", null, ["ruff"]),
 };

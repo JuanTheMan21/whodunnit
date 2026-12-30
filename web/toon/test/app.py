@@ -25,7 +25,7 @@ AWKWARD = """() => { const box = document.querySelector('#app dialog[open]') ?? 
   for (const b of box.querySelectorAll('button, input')) { const r = b.getBoundingClientRect(); if (!r.width) continue; const n = (b.ariaLabel || b.textContent || b.name).trim().slice(0, 30);
     if (r.left < -1 || r.right > innerWidth + 1) out.push(`off the side: ${n}`);
     if (!b.classList.contains('link') && (r.width < 43.5 || r.height < 43.5) && !b.closest('#tabs')) out.push(`too small (${Math.round(r.width)}x${Math.round(r.height)}): ${n}`);
-    if (b.scrollWidth > b.clientWidth + 2 && !b.classList.contains('stamp')) out.push(`words cut: ${n}`); }
+    if (b.scrollWidth > b.clientWidth + 2 && !b.classList.contains('tile')) out.push(`words cut: ${n}`); }
   for (const h of box.querySelectorAll('h1, h2, .tagline')) { const r = h.getBoundingClientRect(); if (r.width && h.scrollWidth > h.clientWidth + 2) out.push(`heading too wide: ${h.textContent}`); }
   return out; }"""
 

@@ -109,6 +109,21 @@ class Play:
         return self.page.locator("#cardtitle").inner_text()
 
 
+def set_time(play: Play) -> None:
+    """Where the watch lied, the player must say when it really happened before anybody can be accused."""
+    real = play.page.evaluate("answers.exhibits.BODY.times && answers.exhibits.BODY.reallyAt")
+    if not real:
+        return
+    if play.page.locator("#name").is_enabled():
+        play.bad.append("the killer can be named before the real time is known")
+    wrong = play.page.evaluate("answers.moment")
+    play.page.locator(f"[data-time='{wrong}']").click()
+    play.page.locator(".when p", has_text="doesn't fit").wait_for(timeout=9000)
+    play.page.locator(f"[data-time='{real}']").click()
+    play.page.locator(".plan h3", has_text=real).wait_for(timeout=9000)
+    play.shot("33_real_time", 300)
+
+
 def expect(play: Play, got: str, want: str, what: str) -> None:
     if got != want:
         play.bad.append(f"{what}: expected '{want}', got '{got}'")

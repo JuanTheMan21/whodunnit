@@ -14,7 +14,7 @@ class Blank:
     ban: tuple[str, ...] = ()
 
 
-def tidy(text: object) -> str:
+def tidy(text: object, key: str = "") -> str:
     """One line, plain dashes and quotes, so the voices and the screen read it the same way."""
     s = " ".join(str(text).split())
     for a, b in {
@@ -26,14 +26,49 @@ def tidy(text: object) -> str:
         "\u201d": '"',
     }.items():
         s = s.replace(a, b)
+    if key.endswith(".secret"):  # the board puts "He" or "She" in front of it
+        s = re.sub(r"^(he|she|they)\s+", "", s, flags=re.I)
+        s = s[:1].upper() + s[1:]
     return " ".join(re.sub(r"([.!?]) ?,", r"\1", s).split())
+
+
+# Words a sentence is held together with. In the hand-made cases they are a third of every line or more; in a line
+# like "9:17 last. We argued." or "He burned old aqueduct for insurance" they are missing, and it is hard to follow.
+SMALL = frozenset(
+    ["the", "a", "an", "i", "my", "me", "you", "your", "he", "she", "it", "we", "they", "his", "her", "its", "our", "their", "this", "that", "was", "is", "were", "am", "are", "be", "been", "had", "have", "has", "did", "do", "does", "and", "but", "or", "so", "to", "of", "in", "on", "at", "with", "for", "from", "by", "not", "no", "as", "if", "who", "what", "when", "where", "there", "then", "than", "nobody", "somebody", "never", "i'm", "i've", "i'd", "it's", "that's", "didn't", "don't", "couldn't", "wasn't", "isn't", "can't", "she'd", "he'd", "him", "them", "all", "up", "out", "down", "off"]
+)  # fmt: skip
+WHOLE = (".where", ".last", ".secret", ".proof")
+
+
+def clipped(key: str, text: str) -> str:
+    """Why this reads like a telegram, or nothing."""
+    words = re.findall(r"[a-z']+", text.lower())
+    if ";" in text:
+        return "has a semicolon; use a plain sentence"
+    least = (
+        0.33 if key.endswith((".where", ".last")) else 0.26
+    )  # a written note may be shorter than speech
+    if len(words) >= 6 and sum(w in SMALL for w in words) / len(words) < least:
+        return "reads like a telegram; put the small words back (the, a, my, his, was)"
+    if key.endswith((".where", ".last")):
+        if re.search(r"(^|[.!?] )(\d+:\d\d( last)?|[A-Z][a-z]+)\.", text):
+            return "has a one-word sentence; say it the way people talk"
+        if key.endswith(".where") and not re.search(r"\b(I|I'm|I've|my|me)\b", text):
+            return "must be a whole sentence about themselves, with the word I"
+    if key.endswith(".last") and not re.search(
+        r"\blast (time|spoke|talk|talked|saw|words|word|chat|conversation|met)\b|\b(spoke|talked|chatted)\b.*\blast\b",
+        text,
+        re.I,
+    ):
+        return 'must say "last" plainly, as in "the last time" or "we last spoke"'
+    return ""
 
 
 NARRATED = ("tagline", "place", "habit")
 SPOKEN = (".hello", ".where", ".last", ".saw", ".caught", ".miss", "confession")
 
 
-EARLY = ("job", "act", "hello", "where", "last", "saw", "miss")
+EARLY = ("job", "hello", "where", "last", "saw", "miss")
 
 
 def _told_early(i: str, words: dict[str, str], form_: dict, out: dict) -> dict[str, str]:
@@ -69,7 +104,7 @@ def faults(form_: dict[str, Blank], words: dict[str, str]) -> dict[str, str]:
             out[key] = f'must not mention "{banned[0]}"'
         elif key.endswith(".word") and not re.fullmatch(r"[A-Z]{3,12}", text):
             out[key] = "must be one plain word in capitals"
-        elif key in NARRATED or key.endswith(".act"):
+        elif key in NARRATED:
             if re.search(r"\b(I|me|my|we|us)\b", text):
                 out[key] = "is the narrator speaking, so it must not say I, me, my, we or us"
         elif key.endswith(SPOKEN) and re.search(
@@ -78,6 +113,12 @@ def faults(form_: dict[str, Blank], words: dict[str, str]) -> dict[str, str]:
             out[key] = "must be only the words spoken aloud, with no quote marks and no description"
         elif re.search(r"\b(the|a|an|and|or|of|to|for|from|with|their)[.!?\"']*$", text):
             out[key] = "stops in the middle of a sentence"
+        elif key.endswith(".job") and not re.match(r"[A-Za-z]+s\b", text):
+            out[key] = 'must start with a verb like "Sells" or "Paints"'
+        elif key.endswith(".doing") and re.search(r"\b(I|my|me)\b", text):
+            out[key] = "is said about them, not by them, so it must not say I, my or me"
+        elif key.endswith(WHOLE) and (why := clipped(key, text)):
+            out[key] = why
         elif re.search(r"[{}\[\]<>_*]", text):
             out[key] = "must be plain words, without symbols"
     for key in form_:

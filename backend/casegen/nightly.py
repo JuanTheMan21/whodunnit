@@ -2,9 +2,8 @@
 
   cd backend && python -m casegen.nightly --until 30 --tries 12          (needs the game served on port 8091)
 
-A case reaches the stock only if every gate says yes: the form's rules, the fairness checker, two judges, an editor and a
-proofreader, and a robot that plays it from the film to the arrest. Anything else, a busy model included, means that case is thrown away and the
-next one is tried. The stock, not tonight's luck, is what players get.
+A case reaches the stock only if every gate says yes: the form's rules, the fairness checker, the AI readers and a robot
+that plays it from the film to the arrest. If one says no, the next case is tried. variety.py picks which crime to write.
 """
 
 from __future__ import annotations
@@ -19,22 +18,38 @@ from casegen.blanks import faults
 from casegen.editor import edit
 from casegen.fill import ask_for, fill, load_parts, store, write
 from casegen.fresh import heard
+from casegen.grammar import garbled
 from casegen.judge import judge, load
-from casegen.plan import Plan, make
+from casegen.plan import Plan
 from casegen.proof import proofread
 from casegen.robot import play
-from casegen.stock import lately, rarest, stocked, tried
+from casegen.stock import stocked, tried
+from casegen.taste import add, only_taste
+from casegen.variety import alike, freshest, ingredients, remembered
 from casegen.write_case import TOON, patient_client, use_model
+from casegen.writers import Writers
 from llm.client import LLMError
 
 ROOT = TOON.parents[1]
 STOCK = ROOT / "casegen_out" / "stock"
 GOES = 4  # at one case, when the models keep being busy
-WRITER = "prime-intellect/intellect-4:free"
 JUDGES = ("particle-ai/particle-1:free", "nvidia/nemotron-3.5-super-vl:free")  # never the writer
 EDITOR = "nvidia/nemotron-3.5-super-vl:free"
 PROOFREADER = "particle-ai/particle-1:free"
+EARS = ("nvidia/nemotron-3.5-super-vl:free", "particle-ai/particle-1:free")
 REPAIRS = 3
+
+
+def heard_aloud(p: Plan, words: dict[str, str]) -> dict[str, str]:
+    """The first free model that can answer says which lines are not sound English."""
+    for model in EARS[:-1]:
+        use_model(model)
+        try:
+            return garbled(patient_client(), p, words)
+        except LLMError:
+            continue
+    use_model(EARS[-1])
+    return garbled(patient_client(), p, words)
 
 
 def judged(p: Plan, words: dict[str, str], out: Path, judges: tuple[str, ...]) -> dict[str, str]:
@@ -43,17 +58,13 @@ def judged(p: Plan, words: dict[str, str], out: Path, judges: tuple[str, ...]) -
     found: dict[str, str] = {}
     for model in judges:
         use_model(model)
-        for key, why in judge(patient_client(), p, words).items():
-            found.setdefault(key, why)
+        add(found, judge(patient_client(), p, words))
     use_model(EDITOR)
-    for key, why in edit(
-        patient_client(), json.loads(out.read_text(encoding="utf-8")), p.theme
-    ).items():
-        if key in words:
-            found.setdefault(key, why)
+    said = edit(patient_client(), json.loads(out.read_text(encoding="utf-8")), p.theme)
+    add(found, {k: why for k, why in said.items() if k in words})
     use_model(PROOFREADER)
-    for key, why in proofread(patient_client(), p, words).items():
-        found.setdefault(key, why)
+    add(found, proofread(patient_client(), p, words))
+    add(found, heard_aloud(p, words))
     return found
 
 
@@ -62,16 +73,19 @@ def mend(
 ) -> bool:
     """Judge, rewrite what they object to, judge again. True when both judges pass the same final text."""
     blanks, talk = ask_for(p, parts["people"])
-    report["objections"] = []
+    report["objections"], before = [], []
     for turn in range(REPAIRS + 1):
         found = judged(p, words, out, judges)
         report["objections"].append(found)
         if not found:
             return True
         if turn == REPAIRS:
+            report["let_go"] = only_taste(found, words, before)
+            if report["let_go"]:
+                return True
             break
-        use_model(WRITER)
-        fill(patient_client(), blanks, talk, words, 2, found)
+        before.append((found, dict(words)))
+        fill(Writers(), blanks, talk, words, 2, found)
         if faults(blanks, words) or store(p, words, parts, out):
             report["why"] = "a repair broke a rule"
             return False
@@ -92,7 +106,8 @@ def half_done(out: Path, parts: dict) -> Plan | None:
 def one(seed: int, parts: dict, stock: Path, judges: tuple[str, ...], robot: bool = True) -> dict:
     start = time.monotonic()
     kept = stocked(stock)
-    p = make(seed, parts, frozenset(lately(kept)), rarest(kept, seed))
+    old = remembered(stock, kept)
+    p = freshest(seed, parts, kept, old)
     work = stock / "work"
     work.mkdir(parents=True, exist_ok=True)
     out = work / f"case_{seed}.json"
@@ -100,10 +115,9 @@ def one(seed: int, parts: dict, stock: Path, judges: tuple[str, ...], robot: boo
     if half:
         p, report = half, {"outcome": "pass"}
     else:
-        use_model(WRITER)
         used = tuple(s for d in kept[-12:] for s in d["secrets"])
         report = write(
-            patient_client(),
+            Writers(),
             p,
             parts,
             out,
@@ -113,7 +127,7 @@ def one(seed: int, parts: dict, stock: Path, judges: tuple[str, ...], robot: boo
         )
     done = {
         "seed": seed, "world": p.world, "pattern": p.pattern, "shape": p.shape, "motives": list(p.motives.values()),
-        "cast": p.cast, "weapon": p.weapons[0], "victim": p.victim_look, "resumed": bool(half),
+        "cast": p.cast, "weapon": p.weapons[0], "victim": p.victim_look, "resumed": bool(half), "alike": alike(ingredients(p), old),
     }  # fmt: skip
     done["writer"] = {k: report[k] for k in ("outcome", "rounds", "problems") if k in report}
     done["outcome"] = {"api": "api", "logic": "logic"}.get(report["outcome"], "")

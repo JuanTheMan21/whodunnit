@@ -2,9 +2,10 @@
 // It reads the case as real events, then checks that every line, exhibit, weapon and motive agrees with them, that
 // the exhibits leave exactly one possible killer, and that it fits the locked format and the 15 minutes.
 //   node web/toon/src/fair.js case.json
-import { BACKS, COLOURS, FORMAT, FURNITURE, PROOFS, propExists, SETS, VICTIM_LOOKS } from "./catalog.js";
+import { BACKS, COLOUR_OF, COLOURS, DETAILS, FORMAT, FURNITURE, PROOFS, propExists, SETS, VICTIM_LOOKS } from "./catalog.js";
 import { slotsFor } from "./layout.js";
 import { OUTFITS, PEOPLE } from "./people.js";
+import { DRAWN_SHAPES } from "./shapes.js";
 
 const T = FORMAT.topics;
 const FIELD = { where: "at", last: "last", saw: "saw" };
@@ -12,6 +13,10 @@ const words = (s) => String(s ?? "").split(/\s+/).filter(Boolean).length;
 const same = (a, b) => (Array.isArray(a) ? a.length === b?.length && a.every((x) => b.includes(x)) : a && typeof a === "object" ? a.at === b?.at && a.mood === b?.mood : a === b);
 const clock = (t) => { const [h, m] = String(t).split(":").map(Number); return h * 60 + m; };
 const kind = (C, k) => Object.entries(C.exhibits).filter(([, x]) => x.kind === k);
+/** An exhibit may show somebody by the one thing they always wear, so the player has to look at people, not read names. */
+const shows = (C, id, text) => text.includes(C.suspects[id]?.name) || (!!C.suspects[id]?.sign && text.includes(C.suspects[id].sign));
+/** The same, for things with an initial on them: "marked E." */
+const marks = (C, id, text) => shows(C, id, text) || new RegExp(`\\b${C.suspects[id]?.name[0]}\\.`).test(text);
 const real = (C, id, t) => C.suspects[id].truth[FIELD[t]];
 
 /**
@@ -139,7 +144,7 @@ const checks = {
     for (const [e, x] of Object.entries(C.exhibits)) for (const [who, at] of Object.entries(x.places ?? {})) {
       if (C.suspects[who]?.truth.at !== at) no(`${e} puts ${who} in the ${at}, but they were in the ${C.suspects[who]?.truth.at}`);
       if (!x.text.includes(C.moment)) no(`${e} gives ${who} an alibi, but its text never says ${C.moment}`);
-      if (!x.text.includes(C.suspects[who]?.name)) no(`${e} gives ${who} an alibi, but its text never names them`);
+      if (!shows(C, who, x.text)) no(`${e} gives ${who} an alibi, but its text never names them`);
     }
     const B = kind(C, "body")[0][1];
     if (!B.text.includes(C.moment)) no(`the body must show the time, ${C.moment}`);
@@ -152,10 +157,10 @@ const checks = {
     for (const [e, x] of Object.entries(C.exhibits)) {
       for (const [who, at] of Object.entries(x.earlier ?? {})) {
         if (who === C.killer) no(`${e} gives the killer an alibi for the real time`);
-        if (at !== x.room || !x.text.includes(C.suspects[who].name)) no(`${e} cannot show that ${who} was in the ${at} earlier`);
+        if (at !== x.room || !shows(C, who, x.text)) no(`${e} cannot show that ${who} was in the ${at} earlier`);
       }
       if (x.killedIn && x.killedIn !== C.scene && (x.room !== x.killedIn || !/watch/.test(x.text) || !/missing/.test(B.text))) no(`${e} must show that the victim fell in the ${x.killedIn}, with the thing missing from the body`);
-      for (const [id, stain] of Object.entries(x.stained ?? {})) if (!x.text.includes(C.suspects[id].name) || !x.text.includes(stain)) no(`${e} must say that ${id} has ${stain} on something of theirs`);
+      for (const [id, stain] of Object.entries(x.stained ?? {})) if (!marks(C, id, x.text) || !x.text.includes(stain)) no(`${e} must say that ${id} has ${stain} on something of theirs`);
       if (x.stain && !x.text.includes(x.stain)) no(`${e} must say what is on the handle`);
       if (x.lentTo && (!x.text.includes(x.lentTo) || !B.text.includes(x.lentTo))) no(`${e} and the victim's list must both use the name ${x.lentTo}`);
     }
@@ -201,7 +206,7 @@ const checks = {
       if (e === C.weapon) {
         if (x.clear) no("the real weapon must not be ruled out");
         if (x.reach && x.reach.length !== FORMAT.reach) no(`exactly ${FORMAT.reach} suspects must be able to reach the real weapon, or anybody`);
-        for (const id of x.reach ?? []) if (!x.text.includes(C.suspects[id]?.name)) no(`${e} must say that ${id} could reach it`);
+        for (const id of x.reach ?? []) if (!marks(C, id, x.text)) no(`${e} must say that ${id} could reach it`);
       } else if (!x.clear || !x.text.includes(x.clear)) no(`${e}.clear must be the words in its text that rule it out`);
     }
   },
@@ -242,10 +247,54 @@ const checks = {
   filmHasItsLines(C, no) {
     for (const k of ["place", "inside", "victim"]) if (!C.film[k]) no(`film.${k} is missing`); else if (words(C.film[k]) > 22) no(`film.${k} is longer than 22 words`);
     for (const [i, s] of Object.entries(C.suspects)) {
-      if (!s.intro) no(`${i} has no introduction for the film`); else if (words(s.intro) > 18) no(`${i}'s introduction is longer than 18 words`);
+      if (!s.intro) no(`${i} has no introduction for the film`); else if (words(s.intro) > 23) no(`${i}'s introduction is longer than 23 words`);
       if (s.intro?.toLowerCase().includes(String(s.secret?.text).toLowerCase())) no(`${i}'s introduction gives the secret away`);
     }
     if (new RegExp(`\\b(${Object.values(C.suspects).map((s) => s.name).join("|")})\\b`).test(Object.values(C.film).join(" "))) no("the film's own lines must not name a suspect");
+  },
+
+  /** Faults the first real player found, on 28 December. Cases written before then (format 4 and under) are not held to it. */
+  playersCanFollow(C, no) {
+    if (!(C.format >= 5)) return;
+    const S = Object.entries(C.suspects), X = Object.entries(C.exhibits), B = kind(C, "body")[0][1], W = kind(C, "weapon"), K = C.suspects[C.killer];
+    for (const [id, s] of S) {
+      if (s.lie === "last" && !/\blast\b/i.test(s.says.last.line)) no(`${id}.last must say it was the LAST time, or two talks could both have happened`);
+      if (/\b(blackout|dark|lights|power)\b/i.test(Object.values(C.rooms).reduce((t, r) => t.replaceAll(r, ""), s.says.where.line)) || !s.says.where.line.includes(C.moment)) no(`${id}.where must answer for ${C.moment}, not for the whole blackout`);
+      if (words(s.secret.text) > 18 || !/^(He|She|They) /.test(s.secret.text)) no(`${id}'s secret must be one plain sentence of 18 words or fewer`);
+      if (!s.sign || !s.intro.includes(s.sign)) no(`${id} needs a "sign", one thing they always wear, and the film must point at it`);
+      for (const [e, x] of X) if (x.kind !== "body" && x.text.includes(s.name)) no(`${e} names ${s.name}: show their sign or an initial instead`);
+    }
+    if (new Set(S.map(([, s]) => s.sign)).size !== S.length) no("two suspects share a sign");
+    const coats = S.map(([, s]) => s.coat ?? OUTFITS[s.outfit]?.coat), hats = S.map(([, s]) => (s.bare ? null : OUTFITS[s.outfit]?.hat)).filter((h) => h && h !== "helmet");
+    if (new Set(coats).size !== coats.length || new Set(hats).size !== hats.length) no("two suspects wear the same colour coat or the same hat");
+    if (new Set(S.map(([, s]) => s.name[0])).size !== S.length) no("two suspects share an initial, and the clues use initials");
+    if (!B.mark?.text || !B.mark.shape) no("the body needs a mark: what the wound looks like, and its shape");
+    for (const [e, x] of W) if (!x.part?.text || (x.part.shape === B.mark?.shape) !== (e === C.weapon)) no(`${e}: only the real weapon may have a part shaped like the wound`);
+    const crime = X.find(([, x]) => x.killedIn)?.[1].killedIn ?? C.scene;
+    if (![crime, K.truth.at].includes(C.exhibits[C.weapon].room)) no("the weapon lies in a room the killer never went to, so it points at somebody else");
+    if (B.reallyAt) {
+      if (!B.times?.includes(B.reallyAt) || !B.times.includes(C.moment)) no("the board must offer both the real time and the time on the watch");
+      const seen = X.filter(([, x]) => x.earlier);
+      for (const [e, x] of seen) for (const id of Object.keys(x.earlier)) if (x.how === "camera" && !/never left/.test(x.text)) no(`${e} must say that ${id} never left`);
+      if (!X.some(([, x]) => x.later?.[C.killer] && x.text.includes(x.later[C.killer]) && clock(x.later[C.killer]) > clock(B.reallyAt))) no("an exhibit must say when the killer was first seen after the murder");
+    }
+  },
+
+  /** Found by a child on 30 December: "it is wearing a paper hat", and it was not. Whatever a clue says can be seen must be drawn. */
+  wordsMatchPictures(C, no) {
+    if (!(C.format >= 5)) return;
+    const others = [...Object.values(C.rooms), ...Object.values(C.suspects).map((s) => s.sign)].filter(Boolean);
+    for (const [e, x] of Object.entries(C.exhibits)) {
+      if (x.kind === "body") continue;
+      if (x.part && !DRAWN_SHAPES.includes(x.part.shape)) no(`${e}: there is no drawing of the shape "${x.part.shape}"`);
+      const seen = others.reduce((t, o) => t.replaceAll(o, ""), x.text.replace(/["“][^"”]*["”]/g, "")); // what is quoted is written down, not seen
+      const drawn = (x.drawn ?? []).map((d) => d.split(":"));
+      for (const [d] of drawn) if (!DETAILS[d]) no(`${e}: nothing called "${d}" can be drawn`); else if (!DETAILS[d].test(seen)) no(`${e} is drawn with "${d}", but its text never says so`);
+      for (const [d, says] of Object.entries(DETAILS)) if (says.test(seen) && d !== x.prop && !drawn.some(([k]) => k === d)) no(`${e} says "${seen.match(says)[0]}", but nothing like that is drawn on it`);
+      for (const [mess, colour] of Object.entries(COLOUR_OF)) if (seen.includes(mess) && !drawn.some(([, c]) => c === colour)) no(`${e} says ${mess}, but nothing ${colour} is drawn on it`);
+    }
+    const mark = kind(C, "body")[0][1].mark?.shape;
+    if (!DRAWN_SHAPES.includes(mark)) no(`there is no drawing of the wound "${mark}"`);
   },
 
   shortEnough(C, no) {

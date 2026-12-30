@@ -27,7 +27,7 @@ KINDS = {
     "OBSCURE": ("",),
 }
 
-TASK = """You are the proofreader of a daily cartoon murder mystery. Everybody else has approved this case. You do two jobs.
+TASK = """You are the proofreader of a daily cartoon murder mystery. Everybody else has approved this case. You do three jobs.
 
 The killer is {killer} ({job}). The other suspects are {others}.
 
@@ -48,8 +48,14 @@ TWIN: two suspects tell the same small story: the same thing done with the same 
 OBSCURE: a word or a phrase that most fifteen-year-olds would not understand, or would read as a mistake, such as a trade
   word that looks like an everyday word used wrongly. Jokes, exaggeration and odd behaviour are not faults.
 
+JOB 3. CRIMES. Two papers tell each person's old crime. For every person, name who was hurt in each, then answer same:
+false only if they cannot be one crime: another victim (a boiler man in one, a mechanic in the other), another thing stolen,
+or another deed. A shorter telling that leaves something out, or adds a detail, is the same: true.
+{crimes}
+
 Most cases have no fault, or one. Do not look for anything else. Reply with one JSON object only:
 {{"pairs": [{{"who": "the name before the dot", "says": "its object", "really": "its object", "same": true}}],
+"crimes": [{{"who": "the name before the colon", "first": "who was hurt", "second": "who was hurt", "same": true}}],
 "faults": [{{"line": "its name", "kind": "TWIN", "quote": "the exact words at fault", "why": "one sentence"}}]}}"""
 
 
@@ -66,7 +72,7 @@ def prompt(p: Plan, words: dict[str, str]) -> str:
     out = [f'{x}: "{words[x]}"' for x in ("title", "tagline", "place") if x in words]
     for i in p.cast:
         out.append(f"\n{p.called[i]}, who {words[f'{i}.job']}")
-        for t in ("secret", "act", "hello", "where", "last", "saw", "miss", "caught"):
+        for t in ("secret", "hello", "where", "last", "saw", "miss", "caught"):
             if (key := f"{i}.{t}") in words:
                 out.append(f'{key}: "{words[key]}"')
     others = ", ".join(p.called[i] for i in p.cast if i != k)
@@ -80,6 +86,9 @@ def prompt(p: Plan, words: dict[str, str]) -> str:
             for i in pairs(p, words)
         )
         or "none",
+        crimes="\n".join(
+            f'{i}: first "{words[f"{i}.secret"]}" | second "{words[f"{i}.proof"]}"' for i in p.cast
+        ),
     )
 
 
@@ -94,6 +103,12 @@ def counts(got: dict, p: Plan, words: dict[str, str]) -> dict[str, str]:
             ]  # recorded and judged already, so the other line gives way
             out[f"{f['who']}.doing"] = (
                 f'clash: they say, truthfully, "{said}" It must be that same activity, with the same object'
+            )
+    for f in got.get("crimes") or []:
+        if isinstance(f, dict) and f.get("who") in p.cast and f.get("same") is False:
+            secret = words[f"{f['who']}.secret"]
+            out[f"{f['who']}.proof"] = (
+                f'another crime: the secret is "{secret}" Tell that same crime, with the same person hurt'
             )
     for f in got.get("faults") or []:
         if not isinstance(f, dict):

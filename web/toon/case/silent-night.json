@@ -270,7 +270,11 @@
    "prop": "candlestick",
    "guilty": "a red smear on the base",
    "clear": "the chain stops well short of Noel",
-   "text": "Heavy, with a dent and a red smear on the base. The smear is wax. It's chained to the wall, and the chain stops well short of Noel. The plaque says solid silver. Under the scratches, it's brass. Somebody has swapped it."
+   "text": "Heavy, with a dent and a red smear on the base. The smear is wax. It's chained to the wall, and the chain stops well short of Noel. The plaque says solid silver. Under the scratches, it's brass. Somebody has swapped it.",
+   "drawn": [
+    "chain",
+    "smear"
+   ]
   },
   "BOX": {
    "kind": "lie",
@@ -283,7 +287,10 @@
    "proof": "11:44, in the dark",
    "so": "His envelope was posted in the nave at 11:44. The lights didn't come on until 11:45.",
    "text": "It stamps the time on every envelope. The last one was posted at 11:44, in the dark. Inside: £400, a smear of mincemeat, and a note. \"For the roof. I'm sorry. Emran.\"",
-   "how": "stamp"
+   "how": "stamp",
+   "drawn": [
+    "note"
+   ]
   },
   "ORGAN": {
    "kind": "lie",

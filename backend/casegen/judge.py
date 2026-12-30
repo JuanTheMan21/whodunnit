@@ -14,11 +14,10 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from casegen.facts import hushed, proof_ask, saw_kind, seen_by, truth, vouches_for
-from casegen.form import victim
+from casegen.facts import hushed, proof_ask, saw_kind, seen_by, truth, truth_told, vouches_for
 from casegen.motives import MOTIVES
 from casegen.plan import Plan, clock
-from casegen.weapons import WEAPONS
+from casegen.victims import victim
 from casegen.write_case import patient_client, read_json, use_model
 from llm.client import LLMClient, LLMError
 
@@ -59,7 +58,6 @@ def duties(p: Plan, words: dict[str, str]) -> dict[str, str]:
         out[f"{i}.secret"] = (
             f"names one wrong {me} did, serious enough to kill for: {MOTIVES[p.motives[i]][0]}"
         )
-        out[f"{i}.act"] = f"shows {me} busy before the murder, without stating the secret outright"
         out[f"{i}.hello"] = (
             "is the first thing said to the detective (no hello needed) and may grumble about any object in the building; says nothing about "
             "where anybody was when the murder happened (what people do on other days is fine), how the victim "
@@ -67,13 +65,13 @@ def duties(p: Plan, words: dict[str, str]) -> dict[str, str]:
         )
         lied = " (a marked lie, so it is allowed to be false)"
         out[f"{i}.where"] = (
-            f"answers where {me} was when the lights went out: {place}, with nothing about leaving it. "
-            f"The question names the moment, so the line need not mention the dark{lied if lie == 'where' else ''}"
+            f"answers where {me} was at {clock(p.moment)}: {place}, with nothing about leaving it. "
+            f"It must answer for that minute only, and never for the whole blackout{lied if lie == 'where' else ''}"
         )
         t, mood = p.said_last[i]
         how = "a friendly talk" if mood == "friendly" else "an argument or cross words"
         out[f"{i}.last"] = (
-            f"says they last spoke at {clock(t)} and that it was {how}{lied if lie == 'last' else ''}"
+            f"says the last time they spoke was at {clock(t)} and that it was {how}{lied if lie == 'last' else ''}"
         )
         out[f"{i}.saw"] = _saw(p, i, n) + (lied if lie == "saw" else "")
         out[f"{i}.miss"] = (
@@ -89,9 +87,9 @@ def duties(p: Plan, words: dict[str, str]) -> dict[str, str]:
             )
         if i not in hushed(p):
             out[f"{i}.caught"] = f'admits this secret and no other: "{secret}"'
-        about = proof_ask(p, i).format(me=me, v=v)
+        about = proof_ask(p, i, v)
         out[f"{i}.proof"] = (
-            f'is {about}. The gist of this secret must be in it, not every detail: "{secret}"'
+            f'is {about} (that initial is {me}). The gist of this secret must be in it, not every detail: "{secret}"'
         )
     k = p.who("K")
     out["confession"] = (
@@ -113,23 +111,6 @@ def _saw(p: Plan, i: str, n: dict[str, str]) -> str:
     if kind == "dark":
         return "says only that it was dark; to claim to have met or heard nobody is NOT allowed"
     return "says nobody was seen or heard (true: they were too busy to notice who was near)"
-
-
-def truth_told(p: Plan) -> str:
-    n = p.called
-    v = victim(p)[0]
-    out = [
-        f"{v} was hit once with the {WEAPONS[p.weapons[0]].word} at {clock(p.real)}, in the dark, in the {p.names[p.crime]}."
-    ]
-    if p.fast:
-        out.append(
-            f"{v}'s watch ran {p.fast} minutes fast, so everybody is asked about {clock(p.moment)} instead."
-        )
-    if p.crime != p.scene:
-        out.append(f"The killer then dragged the body to the {p.names[p.scene]}, where it was found.")  # fmt: skip
-    out += [f"{n[i]} was in the {p.names[truth(p, i)]} at {clock(p.moment)}." for i in p.cast]
-    out.append(f"{n[p.who('K')]} did it. {n[p.who('B')]} and {n[p.who('C')]} were together.")
-    return "\n".join(out)
 
 
 def prompt(p: Plan, words: dict[str, str]) -> str:

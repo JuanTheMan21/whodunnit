@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Draws any prop close up, wearing any details: draw("statue", ["hat"]). For looking at and for the picture checks, not for playing. -->
+<html lang="en">
+<meta charset="utf-8"><title>Close-up</title>
+<style>body{margin:0;background:#1d1030;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }
+</script>
+<canvas id="view"></canvas>
+<script type="module">
+import * as THREE from "three";
+import { box, PIECES } from "./src/set.js";
+import { adorn } from "./src/details.js";
+import { MORE } from "./src/pieces.js";
+import { NAMES, place } from "./src/props.js";
+import { createPress, INK, lights, outline } from "./src/style.js";
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("view"), antialias: true });
+renderer.setSize(innerWidth, innerHeight, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const press = createPress(renderer); press.resize();
+press.look.rayA.value.set(INK.navy); press.look.rayB.value.set(INK.navy).multiplyScalar(0.82);
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.5, 60); camera.layers.enable(1);
+/** Draw one prop, or one piece of furniture, the way the case file photographs it. */
+window.draw = (name, drawn = []) => {
+  const scene = new THREE.Scene(); lights(scene);
+  box(scene, 12, 0.1, 8, "turmeric", 0, -0.1, 0, 0); box(scene, 12, 6, 0.1, "teal", 0, 0, -1.6, 0);
+  let p;
+  if (NAMES.includes(name)) p = place(scene, name, { x: 0, z: 0, stand: [0, 1] }, drawn);
+  else { const g = new THREE.Group(); scene.add(g); (MORE[name] ?? PIECES[name])(g); adorn(g, drawn, 1); p = { look: [0, 1, 0.1], size: 2.1 }; }
+  outline(scene);
+  const [x, y, z] = p.look, d = p.size * 2.15;
+  camera.position.set(x + d * Math.sin(0.12), y + d * 0.2, z + d * Math.cos(0.12)); camera.lookAt(x, y, z);
+  press.print(scene, camera);
+};
+window.ready = true;
+</script>
+</html>

@@ -20,31 +20,43 @@ import subprocess
 from pathlib import Path
 
 from casegen.nightly import ROOT, STOCK, stocked
+from casegen.release import release
 from casegen.write_case import TOON, check
 
 DIST = ROOT / "dist"
 SPEAKER = Path("C:/Users/juant/Tools/qwen_tts/venv/Scripts/python.exe")
 
 
-def needed(case: Path) -> set[str]:
-    """The name of every recording this case plays."""
+def spoken(case: Path) -> dict[str, str]:
+    """Every recording this case plays, and the words it must say."""
     shots = subprocess.run(
         ["node", str(TOON / "src" / "opening.js"), str(case)],
         capture_output=True, check=True, encoding="utf-8", timeout=30,
     )  # fmt: skip
     c = json.loads(case.read_text(encoding="utf-8"))
-    keys = {s["clip"] for s in json.loads(shots.stdout)} | {"confession"}
+    out = {s["clip"]: s["say"] for s in json.loads(shots.stdout)}
     for who, s in c["suspects"].items():
-        keys |= {f"{who}_{k}" for k in ("hello", "caught", "miss", *s["says"])}
-    return keys
+        out |= {f"{who}_{k}": s[k] for k in ("hello", "caught", "miss")}
+        out |= {f"{who}_{k}": said["line"] for k, said in s["says"].items()}
+    return out | {"confession": c["ending"]["confession"]}
+
+
+def needed(case: Path) -> set[str]:
+    """The name of every recording this case plays."""
+    return set(spoken(case))
 
 
 def missing(case: Path, voice: Path = TOON / "voice") -> list[str]:
-    here = voice / case.stem
+    """What is not recorded, or was recorded before its words were changed."""
+    said = {}
+    for home in (voice / "every", voice / case.stem):
+        if (home / "words.json").exists():
+            said |= json.loads((home / "words.json").read_text(encoding="utf-8"))
+    at = lambda k: voice / f"{k}.mp3" if k.startswith("every/") else voice / case.stem / f"{k}.mp3"  # noqa: E731
     return sorted(
         k
-        for k in needed(case)
-        if not ((voice / f"{k}.mp3") if k.startswith("every/") else here / f"{k}.mp3").exists()
+        for k, text in spoken(case).items()
+        if not at(k).exists() or said.get(k, ["", ""])[1] != text
     )
 
 
@@ -147,6 +159,7 @@ def main() -> None:
     shutil.copy2(TOON / "index.html", site)
     for name in ("src", "sound", "app"):
         shutil.copytree(TOON / name, site / name, dirs_exist_ok=True)
+    release(site)
     shutil.copytree(TOON / "voice" / "every", site / "voice" / "every", dirs_exist_ok=True)
     sealed = {f.stem: put(f, old["salt"], site) for f in ready}
     (lib / "cases.js").write_text(

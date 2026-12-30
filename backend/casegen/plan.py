@@ -10,11 +10,12 @@ import random
 from dataclasses import dataclass, field
 
 from casegen import gadgets as g
+from casegen.dress import dress
 from casegen.motives import MOTIVES
 from casegen.names import called
-from casegen.patterns import ASLEEP, CLAIMS, PATTERNS, TRUTH, UNSEALED, USUAL, lies_for, shape_for
+from casegen.patterns import ASLEEP, CLAIMS, PATTERNS, TRUTH, USUAL, lies_for, shape_for
 from casegen.victims import ANYWHERE, VICTIMS
-from casegen.weapons import found_in
+from casegen.weapons import differ, found_in
 
 
 @dataclass
@@ -48,10 +49,10 @@ class Plan:
     why_reach: str
     stains: list[str]  # the weapon's, and an innocent one
     weapons: list[str]  # the real one first
-    clears: list[int]
+    clears: list[int]  # not used since dress.py; kept so that older plans still load
     watcher: tuple[str, str, str]  # how, prop, what it does
-    note: tuple[str, str]
-    sight: tuple[str, str, str, str] | None
+    note: tuple[str, ...]
+    sight: tuple[str, ...] | None
     stamp: tuple[str, str] | None
     spill: str | None
     exhibits: dict[str, tuple[str, str]] = field(default_factory=dict)  # id -> room, prop
@@ -59,6 +60,16 @@ class Plan:
     outfits: dict[str, str] = field(default_factory=dict)
     faces: dict[str, int] = field(default_factory=dict)
     acts: dict[str, str] = field(default_factory=dict)  # what they are doing when we meet them
+    # everything below is filled in by dress.py
+    they: dict[str, str] = field(default_factory=dict)  # id -> he or she
+    signs: dict[str, str] = field(default_factory=dict)  # id -> the one thing they always wear
+    coats: dict[str, str] = field(default_factory=dict)  # id -> a colour, where two clothes clash
+    bare: list[str] = field(default_factory=list)  # who goes without the hat
+    builds: dict[str, str] = field(default_factory=dict)
+    clearing: list[str] = field(default_factory=list)  # what sits on each innocent weapon
+    smears: list[str] = field(default_factory=list)
+    seal: str = ""  # what is drawn on the way out
+    victim_coat: str = ""
 
     def who(self, role: str) -> str:
         return self.roles[role]
@@ -90,38 +101,6 @@ class Plan:
 
 def clock(minutes: int) -> str:
     return f"{(minutes // 60 - 1) % 12 + 1}:{minutes % 60:02d}"
-
-
-def _place(rng: random.Random, p: Plan, parts: dict) -> bool:
-    """Give every exhibit a room and a prop the room can show. False if this throw of the dice does not fit."""
-    left = {p.rooms[0]: 2, p.rooms[1]: 3, p.rooms[2]: 2}  # free places for things that are put down
-    exit_room = next(k for k in p.rooms if parts["worlds"][p.world]["rooms"][k].get("exit"))
-    full = {k: 0 for k in p.rooms}
-    seen: set[tuple[str, str]] = set()
-
-    def put(e: str, room: str, prop: str) -> bool:
-        if prop in parts["props"]:
-            left[room] -= 1
-        full[room] += 1
-        clash = (room, prop) in seen
-        seen.add((room, prop))
-        p.exhibits[e] = (room, prop)
-        return not clash and left[room] >= 0 and full[room] <= 4
-
-    ok = put("BODY", p.scene, "victim") and put("WATCH", p.watched, p.watcher[1])
-    ok = ok and put("NOTE", rng.choice(p.rooms), p.note[0])
-    if p.shape in UNSEALED:
-        ok = ok and put("DOOR", exit_room, p.door)
-    if p.stamp:
-        ok = ok and put("STAMP", p.scene if p.shape == "moved" else p.other, p.stamp[0])
-    if p.spill:
-        ok = ok and put("SPILL", p.watched, "toolbox")
-    if p.sight:
-        ok = ok and put("SIGHT", rng.choice(p.rooms), p.sight[2])
-    for i, w in enumerate(p.weapons):
-        found = p.crime if i == 0 and p.shape == "moved" else rng.choice(p.rooms)
-        ok = ok and put(f"WEAPON{i}", found, w)
-    return ok and max(full.values()) - min(full.values()) <= 2
 
 
 def make(seed: int, parts: dict, avoid: set[str] = frozenset(), pattern: str = "") -> Plan:
@@ -165,7 +144,7 @@ def make(seed: int, parts: dict, avoid: set[str] = frozenset(), pattern: str = "
         used = {prop, note[0], sight[2] if sight else ""}
         around = [x for x in found_in(world) if x not in used]
         weapons = rng.sample(around, 3)
-        if weapons[0] in avoid:
+        if weapons[0] in avoid or not differ(weapons):
             continue
         reach = [roles["K"], rng.choice([roles["B"], roles["C"]])] if way == "two_lists" else []
         rng.shuffle(reach)
@@ -176,8 +155,8 @@ def make(seed: int, parts: dict, avoid: set[str] = frozenset(), pattern: str = "
             w["outside"], w["sealed"], w["door"], cast, called(rng, world, cast, parts["people"], victim),
             dict(zip(cast, rng.sample(fresh(sorted(MOTIVES)), 4), strict=True)), dict(zip(cast, rng.sample(g.ALIASES, 4), strict=True)),
             roles, scene, watched, other, moment, 20 if shape == "early" else 0, look, lies, claims, last, said, tuple(reach),
-            rng.choice(g.REACH if reach else g.OPEN), rng.sample(g.STAINS, 2), weapons, [rng.randint(0, 1), rng.randint(0, 1)],
-            (how, prop, does), note, sight, stamp, rng.choice(g.SPILLS) if shape == "vouched" else None,
+            rng.choice(g.REACH if reach else g.OPEN), rng.sample(sorted(g.STAINS), 2), weapons, [],
+            (how, prop, does), note, sight, stamp, rng.choice(sorted(g.SPILLS)) if shape == "vouched" else None,
         )  # fmt: skip
         waiting = [*rooms, rng.choice(rooms)]
         rng.shuffle(waiting)
@@ -188,7 +167,7 @@ def make(seed: int, parts: dict, avoid: set[str] = frozenset(), pattern: str = "
         )  # its own dice, so new faces never change an old crime
         plan.faces = {i: looks.randrange(parts["faces"][i]) for i in cast}
         plan.acts = dict(zip(cast, looks.sample(parts["acts"], 4), strict=True))
-        if _place(rng, plan, parts):
+        if dress(rng, plan, parts):
             return plan
 
 

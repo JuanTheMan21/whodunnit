@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+import random
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from casegen.plan import Plan
+
 # Name, role and pronoun, by what the victim looks like.
 VICTIMS: dict[str, list[tuple[str, str, str]]] = {
     "santa": [
@@ -52,3 +58,8 @@ VICTIMS: dict[str, list[tuple[str, str, str]]] = {
 }
 # Guests who could turn up in any place, on top of the ones who belong there.
 ANYWHERE = ("countess", "banker", "diva", "professor", "critic")
+
+
+def victim(p: Plan) -> tuple[str, str, str]:
+    """Name, role, and "he" or "she"."""
+    return random.Random(p.seed).choice(VICTIMS[p.victim_look])

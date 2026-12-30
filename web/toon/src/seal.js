@@ -8,12 +8,12 @@ const pick = (o, keys) => Object.fromEntries(keys.filter((k) => k in o).map((k) 
 export function split(C, clips = {}) {
   const open = {
     ...pick(C, ["format", "id", "title", "tagline", "world", "outside", "set", "film", "victim", "moment", "scene", "rooms", "shut"]),
-    suspects: Object.fromEntries(Object.entries(C.suspects).map(([id, s]) => [id, { ...pick(s, ["name", "job", "now", "outfit", "intro", "hello", "lie", "says", "miss"]), secret: { word: s.secret.word } }])),
-    exhibits: Object.fromEntries(Object.entries(C.exhibits).map(([e, x]) => [e, pick(x, ["kind", "name", "word", "text", "room", "prop"])])),
+    suspects: Object.fromEntries(Object.entries(C.suspects).map(([id, s]) => [id, { ...pick(s, ["name", "job", "now", "outfit", "face", "coat", "bare", "build", "wear", "doing", "intro", "hello", "lie", "says", "miss"]), secret: { word: s.secret.word } }])),
+    exhibits: Object.fromEntries(Object.entries(C.exhibits).map(([e, x]) => [e, pick(x, ["kind", "name", "word", "text", "room", "prop", "times", "mark", "part", "drawn"])])),
   };
   const sealed = {
     killer: C.killer, weapon: C.weapon, near: C.near, nudge: C.nudge, ending: C.ending, clips,
-    exhibits: Object.fromEntries(Object.entries(C.exhibits).map(([e, x]) => [e, pick(x, ["breaks", "so", "also", "places"])])),
+    exhibits: Object.fromEntries(Object.entries(C.exhibits).map(([e, x]) => [e, pick(x, ["breaks", "so", "also", "places", "reallyAt", "earlier", "later"])])),
     suspects: Object.fromEntries(Object.entries(C.suspects).map(([id, s]) => { const quiet = s.hushed ?? id === C.killer; return [id, { caught: s.caught, after: s.after, hushed: quiet, truth: { at: quiet ? null : s.truth.at }, secret: { text: s.secret.text, proof: s.secret.proof } }]; })),
   };
   return { open, sealed };
@@ -33,6 +33,13 @@ export function accuse(S, { who, how, why }) {
   return right < 3 ? { right } : { right, killer: S.killer, weapon: S.weapon, ending: S.ending, clip: S.clips.confession };
 }
 
+/** The player says when it really happened. Only the right minute is told who was seen where at that minute. */
+export function timed(S, time) {
+  const real = Object.values(S.exhibits).find((x) => x.reallyAt)?.reallyAt;
+  if (!real || time !== real) return { right: false };
+  return { right: true, time: real, seen: Object.fromEntries(Object.entries(S.exhibits).filter(([, x]) => x.earlier).map(([e, x]) => [e, pick(x, ["earlier", "later"])])) };
+}
+
 /** Monty's nudge for a player who has every lie and is stuck. It points at a clue, never at a person. */
 export const nudge = (S) => ({ nudge: S.nudge ?? null });
 
@@ -43,19 +50,20 @@ export function learn(C, exhibit, got) {
     Object.assign(s, { caught, after, hushed, truth }); Object.assign(s.secret, secret);
     C.exhibits[exhibit].so = got.so;
     for (const [e, room] of Object.entries(got.places)) (C.exhibits[e].places ??= {})[got.id] = room;
-  } else if (got.killer) Object.assign(C, { killer: got.killer, weapon: got.weapon, ending: got.ending });
+  } else if (got.seen) for (const [e, x] of Object.entries(got.seen)) Object.assign(C.exhibits[e], x);
+  else if (got.killer) Object.assign(C, { killer: got.killer, weapon: got.weapon, ending: got.ending });
 }
 
 /** Who answers the player: this page when it holds the whole case, or the server when it does not. */
 export function askerFor(full) {
   if (!full.sealed) {
     const { open, sealed } = split(full), C = structuredClone(open);
-    return { C, test: async (key, e) => answer(sealed, key, e), accuse: async (a) => accuse(sealed, a), nudge: async () => nudge(sealed) };
+    return { C, test: async (key, e) => answer(sealed, key, e), accuse: async (a) => accuse(sealed, a), time: async (t) => timed(sealed, t), nudge: async () => nudge(sealed) };
   }
   const ask = async (body) => {
     const r = await fetch("api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ case: full.id, ...body }) });
     if (!r.ok) throw new Error(`the server answered ${r.status}`);
     return r.json();
   };
-  return { C: full, test: (key, exhibit) => ask({ key, exhibit }), accuse: (a) => ask({ accuse: a }), nudge: () => ask({ nudge: true }) };
+  return { C: full, test: (key, exhibit) => ask({ key, exhibit }), accuse: (a) => ask({ accuse: a }), time: (t) => ask({ time: t }), nudge: () => ask({ nudge: true }) };
 }

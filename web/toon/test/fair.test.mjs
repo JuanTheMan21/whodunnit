@@ -29,6 +29,8 @@ const FAULTS = {
   oneKillerLeft: [(C) => { delete C.exhibits.TAPE.places.feba; }, (C) => { C.exhibits.STAR.reach = ["feba", "bob"]; }, (C) => { delete C.exhibits.SNOW.closed; }, (C) => { C.exhibits.STAR.reach = ["emran", "juan"]; }],
   noHiddenProofs: [(C) => { delete C.near["feba.where|TAPE"]; }, (C) => { C.near["emran.where|BOX"] = "hm"; }, (C) => { C.exhibits.TAPE.denies = "outside"; }],
   filmHasItsLines: [(C) => { delete C.film.place; }, (C) => { C.film.inside = "Only Juan is awake."; }],
+  playersCanFollow: [(C) => { C.format = 5; }], // each fault on its own is in follow.test.mjs
+  wordsMatchPictures: [(C) => { C.format = 5; }, (C) => { C.format = 5; C.exhibits.BOTTLE.drawn = ["unicorn"]; }],
   shortEnough: [(C) => { C.exhibits.TAPE.text += " and on".repeat(40); }, (C) => { C.setup += " word".repeat(1500); }],
 };
 for (const name of CHECKS) test(`catches planted faults: ${name}`, () => {

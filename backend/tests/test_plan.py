@@ -7,11 +7,12 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from casegen.blanks import faults, tidy
+from casegen.blanks import clipped, faults, tidy
 from casegen.build import build
 from casegen.facts import truth
 from casegen.form import form
 from casegen.fresh import repeats, runs
+from casegen.intro import DOING, intros
 from casegen.patterns import PATTERNS
 from casegen.plan import make
 from casegen.weapons import FOUND_IN, WEAPONS, found_in
@@ -38,7 +39,16 @@ def dummy(blanks: dict) -> dict[str, str]:
         must = " ".join(b.must)
         if key.endswith((".secret", ".proof")):
             must += " " + out[key.split(".")[0] + ".word"]
-        out[key] = " ".join([must, *["word"] * (b.most - len(must.split()))]).strip()
+        if key.endswith((".where", ".last", ".secret", ".proof", ".job")):  # in whole sentences
+            must = (
+                {".job": "Sells", ".last": "the last time I", ".where": "the I"}.get(
+                    key[key.index(".") :], ""
+                )
+                + " "
+                + must
+            )
+        more = b.most - len(must.split())
+        out[key] = " ".join([must, *(["the", "word"] * 20)[40 - more :]]).strip()
     return out
 
 
@@ -56,7 +66,7 @@ def batch(parts) -> list[dict]:
         p = make(seed, parts)
         words = dummy(form(p))
         assert faults(form(p), words) == {}
-        out.append(build(p, words, parts["worlds"][p.world]))
+        out.append(build(p, words, parts["worlds"][p.world], parts["signs"]))
     return out
 
 
@@ -118,6 +128,10 @@ def test_faults_are_named_per_blank(parts):
 
 def test_tidy_gives_one_plain_line():
     assert tidy("It\u2019s dark\u2014very\n dark") == "It's dark, very dark"
+    assert (
+        tidy("he sold the fakes", "bob.secret") == "Sold the fakes"
+    )  # it was shown as "He he sold"
+    assert tidy("he sold the fakes", "bob.saw") == "he sold the fakes"
 
 
 def test_the_narrator_never_says_i(parts):
@@ -149,10 +163,10 @@ def test_nobody_is_introduced_holding_a_weapon(parts):
     p = next(p for s in range(99) if (p := make(s, parts, pattern="stain")).shape == "dropped_in")
     blanks = form(p)
     word = WEAPONS[p.weapons[0]].word
-    for key in ("act", "secret", "doing"):
+    for key in ("secret", "doing"):
         blank = f"{p.who('B')}.{key}"
         words = {k: v for k, v in dummy(blanks).items() if k != blank} | {
-            blank: f"{p.called[p.who('B')] + ' ' + p.acts[p.who('B')] if key == 'act' else ''} {word}"
+            blank: f"{' '.join(blanks[blank].must)} {word}"
         }
         assert word in faults(blanks, words)[blank]
 
@@ -171,3 +185,24 @@ def test_a_phrase_from_an_older_case_goes_back(parts):
     words = {key: "You could not find a fish in a bucket."}
     assert repeats(blanks, words, frozenset()) == {}
     assert key in repeats(blanks, words, frozenset(runs("could not find a fish anywhere")))
+
+
+@pytest.mark.parametrize("key, bad, good", [
+    ("bob.where", "11:02. Entry Hall. Stood eating bread.", "At 11:02 I was in the Entry Hall, eating some bread."),
+    ("bob.where", "11:02 finds the bench in the Entry Hall and the boots on it.", "At 11:02? In the Entry Hall, with my boots off."),
+    ("bob.last", "9:17 last. We argued, and he left.", "The last time was 9:17. We argued, and he left."),
+    ("bob.secret", "Burned old aqueduct for insurance, village went thirsty", "Burned down the old aqueduct for the insurance money"),
+    ("bob.secret", "Passed off vinegar as prize wine, club ruined", "Sold the hotel's secret cove map to a rival diving club"),
+    ("bob.proof", "U. sold it; the village went thirsty.", "U. sold it, and the village went thirsty."),
+])  # fmt: skip
+def test_telegrams_go_back(key, bad, good):
+    """The backup writer's first case, on 30 December, was in telegrams from end to end."""
+    assert clipped(key, bad) and not clipped(key, good)
+
+
+def test_the_narrator_only_says_what_the_player_sees(parts):
+    assert set(DOING) == set(parts["acts"])
+    for seed in range(60):
+        p = make(seed, parts)
+        for i, said in intros(p, {i: "Sells the last few tickets" for i in p.cast}).items():
+            assert p.signs[i] in said and said.startswith(p.called[i]) and len(said.split()) <= 23

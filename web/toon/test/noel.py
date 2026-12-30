@@ -19,7 +19,7 @@ import time
 from pathlib import Path
 
 from playwright.sync_api import Error, sync_playwright
-from robot import FLAGS, FPS, ORDER, PLAN, QUESTIONS, SCREENS, Play, alone, expect, film
+from robot import FLAGS, FPS, ORDER, PLAN, QUESTIONS, SCREENS, Play, alone, expect, film, set_time
 
 CASES = Path(__file__).resolve().parents[1] / "case"
 
@@ -98,6 +98,7 @@ def run(name: str, shots: Path, pw, case: str, port: str) -> list[str]:
         play.shot("33_strings", 300)
         page.evaluate("document.querySelector('.cork').scrollTop = 420")
         play.shot("33_strings_down", 200)
+        set_time(play)
         page.locator("#name").click()
         for pick in (f"who-{other}", f"how-{weapon}", f"why-{killer}"):
             page.locator(f"[data-pick={pick}]").click()

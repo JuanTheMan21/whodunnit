@@ -6,11 +6,10 @@ import random
 from dataclasses import replace
 
 from casegen.blanks import Blank
-from casegen.facts import hushed, proof_ask, saw_kind, seen_by, truth, vouches_for
+from casegen.facts import hushed, proof_ask, truth
 from casegen.moods import (
     CRIME,
     DARK,
-    DARKNESS,
     DAYTIME,
     NOT_TONIGHT,
     OWNS_UP,
@@ -18,50 +17,20 @@ from casegen.moods import (
     SHRUGS,
     SLEEP,
     STALE,
+    WHOLE_NIGHT,
 )
 from casegen.motives import MOTIVES
 from casegen.patterns import ASLEEP
 from casegen.plan import Plan, clock
-from casegen.victims import VICTIMS
+from casegen.sights import saw
+from casegen.victims import victim
 from casegen.weapons import WEAPONS
-
-
-def victim(p: Plan) -> tuple[str, str, str]:
-    """Name, role, and "he" or "she"."""
-    return random.Random(p.seed).choice(VICTIMS[p.victim_look])
 
 
 def _copied(example: str, rule: str) -> tuple[str, ...]:
     """The words that belong to the example and not to the rule: a model likes to hand the example back."""
     words = {w.strip(".,'").lower() for w in example.split()}
     return tuple(sorted(w for w in words if len(w) > 4 and w not in rule.lower()))
-
-
-def _saw(p: Plan, i: str, everyone: tuple[str, ...], at: str) -> Blank:
-    n, me = p.called, p.called[i]
-    others = tuple(x for x in everyone if x != me)
-    kind = saw_kind(p, i)
-    if kind == "sight":
-        return Blank(f"{me} claims to have seen, heard or smelled this in the dark: {p.sight[1]} (a lie)", 16, (), (*others, at))  # fmt: skip
-    if kind == "vouch":
-        o = n[vouches_for(p)]
-        return Blank(
-            f"{me} claims to have been wide awake and to have noticed {o} there (a lie)",
-            14,
-            (o,),
-            (at,),
-        )
-    if kind == "noticed":
-        o = n[seen_by(p, i)]
-        quiet = f", before {o} went quiet. Never a snore" if p.shape in ASLEEP else ""
-        return Blank(f"{me} heard {o} nearby in the dark: one small odd noise or remark{quiet}", 14, (o,), (at, "snor", "sleep", "slept"))  # fmt: skip
-    if kind == "drag":
-        return Blank(f"{me} heard something heavy being dragged along the floor in the dark, and thought it was furniture. "
-                     "Not where it came from, and nobody's name", 16, ("dragged",), (*others, at, "body"))  # fmt: skip
-    if kind == "dark":
-        return Blank(f"{me} says only how dark it was, and {random.Random(f'{p.seed}{i}').choice(DARKNESS)}. No word at all about any person", 12, (),
-                     (*others, at, victim(p)[0], "nobody", "anybody", "no one", "alone"))  # fmt: skip
-    return Blank(f"{me} saw and heard nobody at all in the dark", 12, (), (*others, at))
 
 
 def _person(
@@ -77,15 +46,13 @@ def _person(
     others = tuple(x for x in everyone if x != me)
     did, like = MOTIVES[p.motives[i]]
     out = {
-        "job": Blank(f"{me}'s job here, as a verb phrase, like: Sells the tickets. Nothing about the secret", 6, (), everyone),
+        "job": Blank(f"{me}'s job here, as a verb phrase after \"{me} ...\", like: Sells the tickets. Nothing about the secret", 5, (), everyone),
         "word": Blank(f"one plain word in CAPITALS from {me}'s secret, that nobody could guess from the job: a thing or a place "
                       "the crime was about, never anybody's name", 1, (), (at,)),
-        "secret": Blank(f"what {me} did, years ago or in secret. It must be this: {me} {did}. Say exactly what, in this place, in a "
-                        f"way that makes it plain who was hurt. One proper verb phrase that reads well after the words \"because {me}\", keeping "
-                        f"small words like the, his and and. The form is like this, but use nothing in it: {like}. It holds the CAPITALS word",
-                        14, (), (*CRIME, *everyone, *_copied(like, did), v)),
-        "act": Blank(f"the narrator meets {me} before the murder: {me} is {p.acts[i]} something, or {p.acts[i]} at something, right "
-                     f"now. Uses the word {p.acts[i]}. One small detail looks innocent, and turns out to be a trace of the secret itself", 16, (me, p.acts[i]), (*others, *CRIME)),
+        "secret": Blank(f"what {me} did, years ago or in secret. It must be this: {me} {did}. Say exactly what, in this place, and "
+                        f"who was hurt, in the plainest everyday words: a ten-year-old must understand it at once, without a second reading. A verb phrase "
+                        f"in the past tense that reads well after \"{p.they[i].capitalize()} ...\", keeping small words like the, a and his. The form is like this, but use nothing "
+                        f"in it: {like}. It holds the CAPITALS word", 17, (), (*CRIME, *everyone, *_copied(like, did), v)),
     }  # fmt: skip
     remark = (
         f", then a grumble or a joke about {rng.choice(REMARKS).format(w=weapon)}" if weapon else ""
@@ -94,19 +61,19 @@ def _person(
                          "anything was tonight, who can get at it, or whether it works", 20, (weapon,) if weapon else (), (*others, at))  # fmt: skip
     say = p.outside if p.claims[i] == "outside" else p.names[p.claims[i]]
     stay = ("the whole time",) if i == p.who("A") and p.shape == "fast_asleep" else ()
-    out["where"] = Blank(f'{me} says where {me} was when the lights were out: "{say}"' + (", the whole time" if stay else "")
+    out["where"] = Blank(f'{me} answers the question where they were at {at}, for that minute only, in a whole sentence with "I" and "the" in it: "{say}"' + (", the whole time" if stay else "")
                          + ", and one small thing they were doing there. Nothing about who else was there, or how busy or empty it was"
-                         + (" (a lie, said calmly)" if lie == "where" else ""), 16, (say, *stay), (*others, at))  # fmt: skip
+                         + (" (a lie, said calmly)" if lie == "where" else ""), 18, (at, say, *stay), (*others, *(x for x in WHOLE_NIGHT if x not in say.lower())))  # fmt: skip
     t, mood = p.said_last[i]
     how = (f"it was friendly, with one kind or silly thing {v} said or did" if mood == "friendly"
-           else "they argued. Never says what about, and gives one vivid thing somebody did as it ended, like a hat being thrown")  # fmt: skip
+           else "they argued. Never says what about, and gives one vivid thing somebody shouted or did as it ended, that would leave no mark to look for")  # fmt: skip
     out["last"] = Blank(
-        f"{me} says the last talk with {v} was at {clock(t)}, and that {how}",
+        f"{me} says in whole sentences that the LAST time they spoke to {v} was {clock(t)}, and that {how}",
         18,
-        (clock(t),),
+        (clock(t), "last"),
         (*others, at, *NOT_TONIGHT),
     )
-    out["saw"] = _saw(p, i, everyone, at)
+    out["saw"] = saw(p, i, everyone, at)
     out["miss"] = Blank(f"the detective has just accused {me} with the wrong clue. {me} {moods[0]}. Names no object from "
                         "the case and no person", 14, (), (*others, *STALE))  # fmt: skip
     if i in hushed(p):
@@ -123,14 +90,15 @@ def _person(
                              (*everyone, *CRIME, *p.names.values()))  # fmt: skip
     # nobody who claims to have been awake may say otherwise first
     if p.shape in ASLEEP and i == p.who("B"):
-        for key in ("act", "hello", "where", "miss"):
+        for key in ("hello", "where", "miss"):
             said = " ".join(out[key].must).lower()  # a Sleeping Tent is a room
             out[key] = replace(out[key], ban=(*out[key].ban, *(x for x in SLEEP if x not in said)))
     out["proof"] = Blank(
-        proof_ask(p, i).format(me=me, v=v) + ". It holds the CAPITALS word",
-        12,
-        (me,),
-        (*others, at, *CRIME),
+        proof_ask(p, i, v)
+        + ". One plain sentence that anybody understands at once. It holds the CAPITALS word",
+        14,
+        (f"{me[0]}.",),
+        (*everyone, at, *CRIME),
     )
     for key in (
         "hello",
@@ -142,7 +110,6 @@ def _person(
     ):  # their own name makes it narration, not speech
         out[key] = replace(out[key], ban=(*out[key].ban, me))
     for key in (
-        "act",
         "where",
         "last",
         "saw",
@@ -171,8 +138,8 @@ def form(p: Plan) -> dict[str, Blank]:
         ),
         "tagline": Blank("two short sentences that sell the case: the place, and that somebody has killed "
                          f"{v}. Not that anybody knew too much", 24, (), top),
-        "place": Blank(f"the narrator's first words: that it is about {clock(p.real - 30)} at night, the place and the weather, "
-                       "and nothing else", 18, (), top),
+        "place": Blank(f"the narrator's first words, one whole sentence: that it is about {clock(p.real - 30)} at night, the place and the weather, "
+                       "and nothing that could be seen indoors", 18, (), top),
         "habit": Blank(f'the narrator on {v}: starts with "{he.capitalize()}", and says how {he} finds out and keeps '
                        "other people's secrets", 14, (), everyone),
     }  # fmt: skip
@@ -193,7 +160,7 @@ def form(p: Plan) -> dict[str, Blank]:
             ".word"
         ):  # a word some other line may not say could never be shown by its proof
             out[key] = replace(b, ban=(*b.ban, *DARK, *DAYTIME, *CRIME, *arms, *mess))
-        if key.endswith((".act", ".secret", ".doing", ".proof", ".where")):
+        if key.endswith((".secret", ".doing", ".proof", ".where")):
             out[key] = replace(
                 b, ban=b.ban + tuple(x for x in arms + mess if x not in " ".join(b.must).lower())
             )

@@ -29,5 +29,6 @@ DARKNESS = [
     "what they lost in it",
     "that they have paid good money for worse",
 ]
+WHOLE_NIGHT = ("dark", "blackout", "lights", "power", "whole evening", "all evening")
 NOT_TONIGHT = ("yesterday", "last night", "morning", "afternoon", "last week", "days ago")
 SLEEP = ("asleep", "sleep", "slept", "nap", "doz", "snor", "bed", "pillow")

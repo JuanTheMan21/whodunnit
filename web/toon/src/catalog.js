@@ -6,7 +6,7 @@ export const FORMAT = {
   exhibits: { lie: 4, weapon: 3, body: 1 },
   reach: 2, // suspects who could have picked up the real weapon
   minutes: 17, // for a careful first-time player; 20 is the ceiling
-  words: { line: 22, caught: 32, exhibit: 58, hint: 24 },
+  words: { line: 22, caught: 32, exhibit: 64, hint: 24 },
 };
 
 /** The same three questions, every day. */
@@ -17,11 +17,20 @@ export const QUESTIONS = {
 };
 
 /** Who the victim can look like. */
-export const VICTIM_LOOKS = ["santa", "chef", "mayor", "captain", "explorer", "astronaut", "countess", "banker", "diva", "professor", "critic"];
+export const VICTIM_LOOKS = ["santa", "chef", "mayor", "captain", "explorer", "astronaut", "countess", "banker", "diva", "professor", "critic", "dame"];
 
 /** Things that can be put down in any room. */
 export const PROPS = ["starcase", "bottle", "candlestick", "collection", "ledger", "letter", "trophy", "clock", "radio", "camera", "umbrella", "wrench", "vase", "cake", "toolbox", "boots", "diary", "pan", "oar", "statue", "guitar", "spade", "teapot", "lantern", "extinguisher",
-  "rollingpin", "harpoon", "telescope", "microphone", "club", "iceaxe", "rock", "cylinder", "typewriter", "handbell"];
+  "rollingpin", "harpoon", "telescope", "microphone", "club", "iceaxe", "rock", "cylinder", "typewriter", "handbell", "phone", "varnish", "whitepaint", "glue"];
+
+/** Details that can be drawn on an object (details.js), and the words that promise one. A text may only say what is drawn. */
+export const DETAILS = {
+  web: /\bwebs?\b|\bspiders?\b/i, hat: /\bhats?\b/i, nest: /\bnests?\b|\beggs?\b/i, milk: /\bmilk\b/i, cat: /\bcats?\b/i, chain: /\bchain(ed|s)?\b|\bpadlock/i, seal: /\bpaper seal\b/i, ice: /\bblock of ice\b|\bfrozen\b/i,
+  smear: /\bsmears?\b|\bstain(ed|s)?\b|\bsplash/i, wet: /\bwet with\b.*\bwhere you would hold\b|\bsticky\b/i, hanky: /\bhandkerchiefs?\b/i, glass: /\bmissing glass\b/i, note: /\bnote\b|\bscrap of paper\b|\blabel\b|\btag\b|\breceipt\b|\bbill\b/i,
+  frost: /\bfrost\b/i, paint: /\bwet paint\b/i, wax: /\bwax seal\b/i, snow: /\bsnow\b/i, mud: /\bmud\b/i, sand: /\bsand\b/i, varnish: /\bvarnish\b/i, counter: /\bcounter on\b/i,
+};
+/** A mess is a colour, and the drawing must be that colour. */
+export const COLOUR_OF = { "green paint": "green", "blue ink": "blue", "yellow mustard": "yellow", "purple jam": "purple", "silver polish": "silver", "orange marmalade": "orange" };
 
 /** Hand-built places, with what is already standing in each room. */
 export const SETS = {
@@ -35,9 +44,9 @@ export const SETS = {
 /** How an exhibit can know what it says. Only these three can place a person at a minute; a shelf or a mirror never can. */
 export const PROOFS = {
   camera: { props: ["camera"], watches: true }, // sees its own room, even in the dark
-  recording: { props: ["radio", "desk", "organ", "camera"], watches: true }, // hears its own room
+  recording: { props: ["radio", "desk", "organ", "camera", "phone"], watches: true }, // hears its own room
   stamp: { props: ["collection", "clock", "counter", "desk", "ledger", "punch"], watches: true }, // marks the minute somebody did something
-  barrier: { props: ["door", "gate", "airlock", "window", "boots", "umbrella", "crates", "barrel", "ladder", "toolbox"], watches: false }, // nobody could have passed
+  barrier: { props: ["door", "gate", "airlock", "window", "boots", "umbrella", "crates", "barrel", "ladder", "toolbox", "varnish", "whitepaint", "glue"], watches: false }, // nobody could have passed
   note: { props: null, watches: false }, // words somebody wrote down
   state: { props: null, watches: false }, // the thing itself could not have worked, or been seen, as they claim
 };

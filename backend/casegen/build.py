@@ -8,10 +8,11 @@ import re
 
 from casegen.clues import cap, end, exhibits
 from casegen.facts import hushed, proof_at, saw_kind, seen_by, truth, vouches_for
-from casegen.form import victim
+from casegen.intro import intros
 from casegen.pairs import also, near
 from casegen.patterns import ASLEEP, UNSEALED
 from casegen.plan import Plan, clock
+from casegen.victims import victim
 from casegen.weapons import WEAPONS
 
 # What Monty says if the player is stuck once every lie is broken. It points at the clue, never at the person.
@@ -20,7 +21,7 @@ NUDGE = {
     "vouched": "Whose alibi is a fact, and whose is only somebody's word?",
     "moved": "Look at the body again, then at the weapon. Was he really killed where he was found? Then an alibi may prove the opposite.",
     "early": "Read the repair ticket on that watch. What time was it really?",
-    "stain": "Whoever swung that weapon got something on their hands. Who else has it?",
+    "stain": "Whoever swung that weapon had to wipe their hands afterwards. Whose handkerchief matches?",
     "code": "The weapon was lent to a code name. Whose secret goes with that name?",
 }
 
@@ -83,14 +84,20 @@ def _quiet(p: Plan, w: dict[str, str]) -> dict[str, str]:
     return out
 
 
-def build(p: Plan, w: dict[str, str], world: dict) -> dict:
+def _low(s: str) -> str:
+    s = s.strip().rstrip(".")
+    return s[:1].lower() + s[1:]
+
+
+def build(p: Plan, w: dict[str, str], world: dict, signs: dict[str, str]) -> dict:
+    """signs: what is drawn for each sign, from people.js."""
     w = _quiet(p, w)
     n = p.called
     v, role, he = victim(p)
     at, k = clock(p.moment), p.who("K")
     shown = exhibits(p, w, n)
     also(p, n, shown)
-    suspects = {}
+    suspects, meet = {}, intros(p, {i: w[f"{i}.job"] for i in p.cast})
     for i in p.cast:
         lie, home = p.lies[i], truth(p, i)
         seen = seen_by(p, i)
@@ -111,28 +118,28 @@ def build(p: Plan, w: dict[str, str], world: dict) -> dict:
             f"In the {p.names[home]}, {w[f'{i}.doing'].strip().rstrip('.').lower()}"  # fmt: skip
         suspects[i] = {
             "name": n[i], "job": cap(w[f"{i}.job"].strip().rstrip(".")), "now": p.waits[i], "outfit": p.outfits[i], "face": p.faces[i],
-            "intro": end(w[f"{i}.act"]), "hello": end(w[f"{i}.hello"]), "truth": t, "lie": lie, "hushed": i in hushed(p),
+            "sign": p.signs[i], "wear": [signs[p.signs[i]]], "build": p.builds[i], "bare": i in p.bare, **({"coat": p.coats[i]} if i in p.coats else {}),
+            "intro": meet[i], "doing": p.acts[i], "hello": end(w[f"{i}.hello"]), "truth": t, "lie": lie, "hushed": i in hushed(p),
             "says": {
                 "where": {"line": end(w[f"{i}.where"]), "claim": {"at": claim}},
                 "last": {"line": end(w[f"{i}.last"]), "claim": {"last": {"at": clock(s_at), "mood": s_mood}}},
                 "saw": {"line": end(w[f"{i}.saw"]), "claim": {"saw": saw}},
             },
             "caught": end(w[f"{i}.caught"]), "after": after, "miss": end(w[f"{i}.miss"]),
-            "secret": {"word": w[f"{i}.word"], "text": cap(w[f"{i}.secret"].strip().rstrip(".")), "proof": proof_at(p, i)},
+            "secret": {"word": w[f"{i}.word"], "text": f"{p.they[i].capitalize()} {_low(w[f'{i}.secret'])}", "proof": proof_at(p, i)},
         }  # fmt: skip
-    why = w[f"{k}.secret"].strip().rstrip(".")
     a = p.who("A")
     nearby = f" {n[a]} was in the {p.names[truth(p, a)]}, {w[f'{a}.doing'].strip().rstrip('.').lower()}." if a in hushed(p) else ""  # fmt: skip
     case = {
-        "format": 4, "id": f"{p.world}-{p.seed}", "title": w["title"].strip().rstrip("."), "tagline": w["tagline"], "world": p.world,
+        "format": 5, "id": f"{p.world}-{p.seed}", "title": w["title"].strip().rstrip("."), "tagline": w["tagline"], "world": p.world,
         "pattern": p.pattern, "nudge": NUDGE[p.pattern].replace("Was he", f"Was {he}").replace("he was found", f"{he} was found"),
         "outside": p.outside, "set": {x: world["rooms"][x] for x in p.rooms}, "shut": p.shape not in UNSEALED,
         "film": {"place": end(w["place"]), "inside": _count(p), "victim": f"This is {v}. {end(w['habit'])}"},
-        "victim": {"name": v, "role": role, "look": p.victim_look}, "moment": at, "scene": p.scene, "killer": k, "weapon": "WEAPON0",
+        "victim": {"name": v, "role": role, "look": p.victim_look, "coat": p.victim_coat}, "moment": at, "scene": p.scene, "killer": k, "weapon": "WEAPON0",
         "rooms": {x: p.names[x] for x in p.rooms},
         "setup": f"{cap(p.theme)}. {v} has written down a secret about each of the four people here, and at midnight {he} "
                  f"means to tell. At {clock(p.real - 2)} the lights fail. At {clock(p.moment + 4)} they come back, and {v} is dead: {p.names[p.scene]}.",
         "suspects": suspects, "exhibits": shown, "near": near(p, n, shown),
-        "ending": {"why": why[:1].lower() + why[1:], "confession": end(w["confession"]), "explain": _explain(p, w, nearby)},
+        "ending": {"why": _low(w[f"{k}.secret"]), "confession": end(w["confession"]), "explain": _explain(p, w, nearby)},
     }  # fmt: skip
     return _shuffled(case, p.seed)

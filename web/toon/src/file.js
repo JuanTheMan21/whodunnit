@@ -22,6 +22,13 @@ export function whereabouts(C, state, id) {
   if (proof) return { status: "proven", said: claim.said, moved, at, really: room(C, s.truth.at), text: s.after, note: `Proven by ${lower(C.exhibits[proof].name)}` };
   return { status: "alone", said: claim.said, moved, at, really: at ? room(C, at) : "Won't say", text: s.after, note: `Nothing proves where they were at ${C.moment}` };
 }
+/** The same question for the minute it really happened, once the player has worked that minute out (state.time). */
+export function reallyThen(C, state, id) {
+  if (!isBroken(C, state, id)) return { status: "waiting", note: "Break their lie first." };
+  const seen = state.found.map((e) => C.exhibits[e]), proof = seen.find((x) => x.earlier?.[id]), late = seen.find((x) => x.later?.[id]);
+  if (proof) return { status: "proven", at: proof.earlier[id], really: room(C, proof.earlier[id]), note: `Proven by ${lower(proof.name)}` };
+  return { status: "alone", at: null, really: "Nobody saw them", note: late ? `First seen at ${late.later[id]}, by ${lower(late.name)}` : `Nothing proves where they were at ${state.time}` };
+}
 const lower = (name) => name.replace(/^The /, "the ");
 
 /** The secret: unknown, then the word on the victim's list, then what it means. */

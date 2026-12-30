@@ -2,26 +2,21 @@
 
 from __future__ import annotations
 
+from casegen.gadgets import a
 from casegen.patterns import ASLEEP
-from casegen.plan import Plan, really
+from casegen.plan import Plan, clock, really
+from casegen.victims import victim
+from casegen.weapons import WEAPONS
 
 # What sits beside each exhibit and gives a secret away.
-PROOF = {
-    "NOTE": "{v}'s own written words to {me}, naming the crime plainly",
-    "SIGHT": "a second scrap of paper found with it, which names {me}'s crime in plain words",
-    "camera": "the label {v} once wrote on an old reel kept beside it, which names {me}'s crime in plain words",
-    "recording": "the label {v} once wrote on an old tape kept beside it, which names {me}'s crime in plain words",
-    "DOOR": "a paper {me} dropped beside it, which names the crime in plain words",
-    "STAMP": "a note in {v}'s writing stuck to it, which names {me}'s crime in plain words",
-    "WEAPON2": "a note in {v}'s writing tucked underneath, which names {me}'s crime in plain words",
-    "WEAPON1": "a note in {v}'s writing tucked underneath, which names {me}'s crime in plain words",
-}
+NOTE = "a note in {v}'s writing, which names the crime of {me} plainly"
+PROOF = {"NOTE": "what {v} wrote about {me}, naming the crime plainly", "SIGHT": "a scrap of paper in {v}'s writing, which names the crime of {me} plainly"}  # fmt: skip
 truth = really
 
 
-def proof_ask(p: Plan, i: str) -> str:
-    e = proof_at(p, i)
-    return PROOF[p.watcher[0] if e == "WATCH" else e]
+def proof_ask(p: Plan, i: str, v: str) -> str:
+    """What the writer must put on it. It gives an initial, never a name, so the player has to work out who that is."""
+    return PROOF.get(proof_at(p, i), NOTE).format(v=v, me=f'"{p.called[i][0]}."')
 
 
 def hushed(p: Plan) -> tuple[str, ...]:
@@ -74,3 +69,40 @@ def proof_at(p: Plan, i: str) -> str:
     if p.lies[i] == "saw":
         return "SIGHT" if i == p.seer else "WATCH"
     return {"dropped_in": "DOOR"}.get(p.shape, "WATCH")
+
+
+def truth_told(p: Plan) -> str:
+    n = p.called
+    v = victim(p)[0]
+    out = [
+        f"{v} was hit once with the {WEAPONS[p.weapons[0]].word} at {clock(p.real)}, in the dark, in the {p.names[p.crime]}."
+    ]
+    if p.fast:
+        out.append(
+            f"{v}'s watch ran {p.fast} minutes fast, so everybody is asked about {clock(p.moment)} instead."
+        )
+    if p.crime != p.scene:
+        out.append(f"The killer then dragged the body to the {p.names[p.scene]}, where it was found.")  # fmt: skip
+    out += [f"{n[i]} was in the {p.names[truth(p, i)]} at {clock(p.moment)}." for i in p.cast]
+    out.append(f"{n[p.who('K')]} did it. {n[p.who('B')]} and {n[p.who('C')]} were together.")
+    return "\n".join(out)
+
+
+TOPIC = {"where": "where they were", "last": "the last talk", "saw": "what they saw"}
+
+
+def plot(p: Plan, people: dict) -> str:
+    n = p.called
+    v, role, he = victim(p)
+    out = [
+        f"Place: {p.theme}. Rooms: {', '.join(p.names.values())}.",
+        f"Victim: {v} ({he}). {role}. Wrote down one secret about each suspect and was going to tell at midnight.",
+        f"At {clock(p.real)}, in the dark, {n[p.who('K')]} killed {v} in the {p.names[p.crime]}. Nobody else knows.",
+    ]
+    for i in p.cast:
+        who = people[i]
+        out.append(
+            f"{n[i]} ({who['they']}): {who['nature']}. Always wears {a(p.signs[i])}. "
+            f"Really in the {p.names[truth(p, i)]}. Lies only about: {TOPIC[p.lies[i]]}."
+        )
+    return "\n".join(out)

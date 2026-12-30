@@ -1,0 +1,24 @@
+name: Watch the live game
+
+# Once a day, from outside: can today's case be played, does the page keep its secrets, and are there enough cases left?
+# A failed run emails the owner. It needs no passwords, because it only looks at what every player can see.
+# GitHub runs a schedule only from the default branch, so this starts once it is on main.
+on:
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    name: Today's case
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node web/toon/test/live.mjs

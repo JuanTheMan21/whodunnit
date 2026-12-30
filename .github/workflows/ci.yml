@@ -93,3 +93,7 @@ jobs:
         run: node web/checker/test_checker.mjs && node web/checker/test_balance.mjs
       - name: Game rules
         run: node web/game/test/rules.test.mjs
+      - name: The cartoon game (fairness, words match pictures, sealed answers, calendar, walking)
+        run: for t in web/toon/test/*.test.mjs; do node "$t" || exit 1; done
+      - name: The two hand-made cases pass the fairness checker
+        run: node web/toon/src/fair.js web/toon/case/silent-night.json web/toon/case/fog-warning.json

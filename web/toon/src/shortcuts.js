@@ -4,7 +4,7 @@
 import { solve } from "./fair.js";
 import { whereabouts } from "./file.js";
 
-const named = (C, text) => Object.keys(C.suspects).filter((id) => text.includes(C.suspects[id].name));
+const named = (C, text) => Object.keys(C.suspects).filter((id) => text.includes(C.suspects[id].name) || new RegExp(`\\b${C.suspects[id].name[0]}\\.`).test(text));
 const text = (C, kind) => Object.values(C.exhibits).filter((x) => x.kind === kind);
 const everything = (C) => ({
   heard: Object.keys(C.suspects).flatMap((id) => ["where", "last", "saw"].map((t) => `${id}.${t}`)), found: Object.keys(C.exhibits),

@@ -1,11 +1,311 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T17:49:31+00:00",
+  "generatedAt": "2026-12-27T20:31:07+00:00",
   "title": "Design System: Whodunit",
   "extensions": {
     "colorMeta": {
-      "coat": {
+      "torch": {
         "role": "primary",
+        "displayName": "Torch Yellow",
+        "canonical": "#ffc233",
+        "tonalRamp": [
+          "oklch(15% 0.161 83)",
+          "oklch(26% 0.161 83)",
+          "oklch(38% 0.161 83)",
+          "oklch(49% 0.161 83)",
+          "oklch(61% 0.161 83)",
+          "oklch(72% 0.161 83)",
+          "oklch(84% 0.161 83)",
+          "oklch(95% 0.161 83)"
+        ]
+      },
+      "torch-up": {
+        "role": "primary",
+        "displayName": "Torch Up",
+        "canonical": "#ffcf5c",
+        "tonalRamp": [
+          "oklch(15% 0.142 86)",
+          "oklch(26% 0.142 86)",
+          "oklch(38% 0.142 86)",
+          "oklch(49% 0.142 86)",
+          "oklch(61% 0.142 86)",
+          "oklch(72% 0.142 86)",
+          "oklch(84% 0.142 86)",
+          "oklch(95% 0.142 86)"
+        ]
+      },
+      "torch-down": {
+        "role": "primary",
+        "displayName": "Torch Down",
+        "canonical": "#f0ad12",
+        "tonalRamp": [
+          "oklch(15% 0.161 80)",
+          "oklch(26% 0.161 80)",
+          "oklch(38% 0.161 80)",
+          "oklch(49% 0.161 80)",
+          "oklch(61% 0.161 80)",
+          "oklch(72% 0.161 80)",
+          "oklch(84% 0.161 80)",
+          "oklch(95% 0.161 80)"
+        ]
+      },
+      "torch-spent": {
+        "role": "primary",
+        "displayName": "Torch Spent",
+        "canonical": "#e9a91b",
+        "tonalRamp": [
+          "oklch(15% 0.155 80)",
+          "oklch(26% 0.155 80)",
+          "oklch(38% 0.155 80)",
+          "oklch(49% 0.155 80)",
+          "oklch(61% 0.155 80)",
+          "oklch(72% 0.155 80)",
+          "oklch(84% 0.155 80)",
+          "oklch(95% 0.155 80)"
+        ]
+      },
+      "torch-spent-mark": {
+        "role": "primary",
+        "displayName": "Torch Spent Mark",
+        "canonical": "#7a5000",
+        "tonalRamp": [
+          "oklch(15% 0.124 76)",
+          "oklch(26% 0.124 76)",
+          "oklch(38% 0.124 76)",
+          "oklch(49% 0.124 76)",
+          "oklch(61% 0.124 76)",
+          "oklch(72% 0.124 76)",
+          "oklch(84% 0.124 76)",
+          "oklch(95% 0.124 76)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1c1226",
+        "tonalRamp": [
+          "oklch(15% 0.041 306)",
+          "oklch(26% 0.041 306)",
+          "oklch(38% 0.041 306)",
+          "oklch(49% 0.041 306)",
+          "oklch(61% 0.041 306)",
+          "oklch(72% 0.041 306)",
+          "oklch(84% 0.041 306)",
+          "oklch(95% 0.041 306)"
+        ]
+      },
+      "ink-up": {
+        "role": "neutral",
+        "displayName": "Ink Up",
+        "canonical": "#35243f",
+        "tonalRamp": [
+          "oklch(15% 0.053 312)",
+          "oklch(26% 0.053 312)",
+          "oklch(38% 0.053 312)",
+          "oklch(49% 0.053 312)",
+          "oklch(61% 0.053 312)",
+          "oklch(72% 0.053 312)",
+          "oklch(84% 0.053 312)",
+          "oklch(95% 0.053 312)"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "oklch(0.235 var(--chroma) var(--hue))",
+        "tonalRamp": [
+          "oklch(15% 0.050 300)",
+          "oklch(26% 0.050 300)",
+          "oklch(38% 0.050 300)",
+          "oklch(49% 0.050 300)",
+          "oklch(61% 0.050 300)",
+          "oklch(72% 0.050 300)",
+          "oklch(84% 0.050 300)",
+          "oklch(95% 0.050 300)"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised",
+        "canonical": "oklch(0.3 var(--chroma) var(--hue))",
+        "tonalRamp": [
+          "oklch(15% 0.050 300)",
+          "oklch(26% 0.050 300)",
+          "oklch(38% 0.050 300)",
+          "oklch(49% 0.050 300)",
+          "oklch(61% 0.050 300)",
+          "oklch(72% 0.050 300)",
+          "oklch(84% 0.050 300)",
+          "oklch(95% 0.050 300)"
+        ]
+      },
+      "lifted": {
+        "role": "neutral",
+        "displayName": "Lifted",
+        "canonical": "oklch(0.375 var(--chroma) var(--hue))",
+        "tonalRamp": [
+          "oklch(15% 0.050 300)",
+          "oklch(26% 0.050 300)",
+          "oklch(38% 0.050 300)",
+          "oklch(49% 0.050 300)",
+          "oklch(61% 0.050 300)",
+          "oklch(72% 0.050 300)",
+          "oklch(84% 0.050 300)",
+          "oklch(95% 0.050 300)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(0.4 var(--chroma) var(--hue))",
+        "tonalRamp": [
+          "oklch(15% 0.050 300)",
+          "oklch(26% 0.050 300)",
+          "oklch(38% 0.050 300)",
+          "oklch(49% 0.050 300)",
+          "oklch(61% 0.050 300)",
+          "oklch(72% 0.050 300)",
+          "oklch(84% 0.050 300)",
+          "oklch(95% 0.050 300)"
+        ]
+      },
+      "capsule": {
+        "role": "neutral",
+        "displayName": "Capsule",
+        "canonical": "oklch(0.33 var(--chroma) var(--hue))",
+        "tonalRamp": [
+          "oklch(15% 0.050 300)",
+          "oklch(26% 0.050 300)",
+          "oklch(38% 0.050 300)",
+          "oklch(49% 0.050 300)",
+          "oklch(61% 0.050 300)",
+          "oklch(72% 0.050 300)",
+          "oklch(84% 0.050 300)",
+          "oklch(95% 0.050 300)"
+        ]
+      },
+      "field-line": {
+        "role": "neutral",
+        "displayName": "Field Line",
+        "canonical": "oklch(0.5 var(--chroma) var(--hue))",
+        "tonalRamp": [
+          "oklch(15% 0.050 300)",
+          "oklch(26% 0.050 300)",
+          "oklch(38% 0.050 300)",
+          "oklch(49% 0.050 300)",
+          "oklch(61% 0.050 300)",
+          "oklch(72% 0.050 300)",
+          "oklch(84% 0.050 300)",
+          "oklch(95% 0.050 300)"
+        ]
+      },
+      "unlit": {
+        "role": "neutral",
+        "displayName": "Unlit",
+        "canonical": "oklch(0.7 var(--chroma) var(--hue))",
+        "tonalRamp": [
+          "oklch(15% 0.050 300)",
+          "oklch(26% 0.050 300)",
+          "oklch(38% 0.050 300)",
+          "oklch(49% 0.050 300)",
+          "oklch(61% 0.050 300)",
+          "oklch(72% 0.050 300)",
+          "oklch(84% 0.050 300)",
+          "oklch(95% 0.050 300)"
+        ]
+      },
+      "behind": {
+        "role": "neutral",
+        "displayName": "Behind",
+        "canonical": "oklch(0.12 0.03 var(--hue))",
+        "tonalRamp": [
+          "oklch(15% 0.030 300)",
+          "oklch(26% 0.030 300)",
+          "oklch(38% 0.030 300)",
+          "oklch(49% 0.030 300)",
+          "oklch(61% 0.030 300)",
+          "oklch(72% 0.030 300)",
+          "oklch(84% 0.030 300)",
+          "oklch(95% 0.030 300)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "oklch(0.975 0.008 var(--hue))",
+        "tonalRamp": [
+          "oklch(15% 0.008 300)",
+          "oklch(26% 0.008 300)",
+          "oklch(38% 0.008 300)",
+          "oklch(49% 0.008 300)",
+          "oklch(61% 0.008 300)",
+          "oklch(72% 0.008 300)",
+          "oklch(84% 0.008 300)",
+          "oklch(95% 0.008 300)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft",
+        "canonical": "oklch(0.8 0.028 var(--hue))",
+        "tonalRamp": [
+          "oklch(15% 0.028 300)",
+          "oklch(26% 0.028 300)",
+          "oklch(38% 0.028 300)",
+          "oklch(49% 0.028 300)",
+          "oklch(61% 0.028 300)",
+          "oklch(72% 0.028 300)",
+          "oklch(84% 0.028 300)",
+          "oklch(95% 0.028 300)"
+        ]
+      },
+      "alarm": {
+        "role": "tertiary",
+        "displayName": "Alarm Coral",
+        "canonical": "#ff9d8c",
+        "tonalRamp": [
+          "oklch(15% 0.121 31)",
+          "oklch(26% 0.121 31)",
+          "oklch(38% 0.121 31)",
+          "oklch(49% 0.121 31)",
+          "oklch(61% 0.121 31)",
+          "oklch(72% 0.121 31)",
+          "oklch(84% 0.121 31)",
+          "oklch(95% 0.121 31)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "shade": {
+        "role": "neutral",
+        "displayName": "Shade",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "coat": {
+        "role": "tertiary",
         "displayName": "Coat Yellow",
         "canonical": "#ffb01f",
         "tonalRamp": [
@@ -19,68 +319,23 @@
           "oklch(95% 0.165 75)"
         ]
       },
-      "coat-hover": {
-        "role": "primary",
-        "displayName": "Coat Hover",
-        "canonical": "#ffbb3d",
+      "coat-up": {
+        "role": "tertiary",
+        "displayName": "Coat Up",
+        "canonical": "#ffbd45",
         "tonalRamp": [
-          "oklch(15% 0.155 78)",
-          "oklch(26% 0.155 78)",
-          "oklch(38% 0.155 78)",
-          "oklch(49% 0.155 78)",
-          "oklch(61% 0.155 78)",
-          "oklch(72% 0.155 78)",
-          "oklch(84% 0.155 78)",
-          "oklch(95% 0.155 78)"
-        ]
-      },
-      "coat-down": {
-        "role": "primary",
-        "displayName": "Coat Down",
-        "canonical": "#f29d00",
-        "tonalRamp": [
-          "oklch(15% 0.164 71)",
-          "oklch(26% 0.164 71)",
-          "oklch(38% 0.164 71)",
-          "oklch(49% 0.164 71)",
-          "oklch(61% 0.164 71)",
-          "oklch(72% 0.164 71)",
-          "oklch(84% 0.164 71)",
-          "oklch(95% 0.164 71)"
-        ]
-      },
-      "coat-pale": {
-        "role": "primary",
-        "displayName": "Coat Pale",
-        "canonical": "#ffd077",
-        "tonalRamp": [
-          "oklch(15% 0.120 82)",
-          "oklch(26% 0.120 82)",
-          "oklch(38% 0.120 82)",
-          "oklch(49% 0.120 82)",
-          "oklch(61% 0.120 82)",
-          "oklch(72% 0.120 82)",
-          "oklch(84% 0.120 82)",
-          "oklch(95% 0.120 82)"
-        ]
-      },
-      "scarf": {
-        "role": "secondary",
-        "displayName": "Scarf Red",
-        "canonical": "#d3240f",
-        "tonalRamp": [
-          "oklch(15% 0.210 31)",
-          "oklch(26% 0.210 31)",
-          "oklch(38% 0.210 31)",
-          "oklch(49% 0.210 31)",
-          "oklch(61% 0.210 31)",
-          "oklch(72% 0.210 31)",
-          "oklch(84% 0.210 31)",
-          "oklch(95% 0.210 31)"
+          "oklch(15% 0.151 79)",
+          "oklch(26% 0.151 79)",
+          "oklch(38% 0.151 79)",
+          "oklch(49% 0.151 79)",
+          "oklch(61% 0.151 79)",
+          "oklch(72% 0.151 79)",
+          "oklch(84% 0.151 79)",
+          "oklch(95% 0.151 79)"
         ]
       },
       "lie-red": {
-        "role": "secondary",
+        "role": "tertiary",
         "displayName": "Lie Red",
         "canonical": "#b01d10",
         "tonalRamp": [
@@ -109,39 +364,24 @@
           "oklch(95% 0.075 183)"
         ]
       },
-      "switch-green": {
+      "game-focus": {
         "role": "tertiary",
-        "displayName": "Switch Green",
-        "canonical": "#1f8a4c",
+        "displayName": "Game Focus",
+        "canonical": "#74bfc4",
         "tonalRamp": [
-          "oklch(15% 0.134 153)",
-          "oklch(26% 0.134 153)",
-          "oklch(38% 0.134 153)",
-          "oklch(49% 0.134 153)",
-          "oklch(61% 0.134 153)",
-          "oklch(72% 0.134 153)",
-          "oklch(84% 0.134 153)",
-          "oklch(95% 0.134 153)"
+          "oklch(15% 0.075 201)",
+          "oklch(26% 0.075 201)",
+          "oklch(38% 0.075 201)",
+          "oklch(49% 0.075 201)",
+          "oklch(61% 0.075 201)",
+          "oklch(72% 0.075 201)",
+          "oklch(84% 0.075 201)",
+          "oklch(95% 0.075 201)"
         ]
       },
-      "focus-blue": {
-        "role": "tertiary",
-        "displayName": "Focus Blue",
-        "canonical": "#1d6fd1",
-        "tonalRamp": [
-          "oklch(15% 0.169 256)",
-          "oklch(26% 0.169 256)",
-          "oklch(38% 0.169 256)",
-          "oklch(49% 0.169 256)",
-          "oklch(61% 0.169 256)",
-          "oklch(72% 0.169 256)",
-          "oklch(84% 0.169 256)",
-          "oklch(95% 0.169 256)"
-        ]
-      },
-      "ink": {
+      "game-ink": {
         "role": "neutral",
-        "displayName": "Ink",
+        "displayName": "Game Ink",
         "canonical": "#24122b",
         "tonalRamp": [
           "oklch(15% 0.053 316)",
@@ -152,96 +392,6 @@
           "oklch(72% 0.053 316)",
           "oklch(84% 0.053 316)",
           "oklch(95% 0.053 316)"
-        ]
-      },
-      "ink-hover": {
-        "role": "neutral",
-        "displayName": "Ink Hover",
-        "canonical": "#3a2343",
-        "tonalRamp": [
-          "oklch(15% 0.063 316)",
-          "oklch(26% 0.063 316)",
-          "oklch(38% 0.063 316)",
-          "oklch(49% 0.063 316)",
-          "oklch(61% 0.063 316)",
-          "oklch(72% 0.063 316)",
-          "oklch(84% 0.063 316)",
-          "oklch(95% 0.063 316)"
-        ]
-      },
-      "soft-ink": {
-        "role": "neutral",
-        "displayName": "Soft Ink",
-        "canonical": "#655a6b",
-        "tonalRamp": [
-          "oklch(15% 0.030 314)",
-          "oklch(26% 0.030 314)",
-          "oklch(38% 0.030 314)",
-          "oklch(49% 0.030 314)",
-          "oklch(61% 0.030 314)",
-          "oklch(72% 0.030 314)",
-          "oklch(84% 0.030 314)",
-          "oklch(95% 0.030 314)"
-        ]
-      },
-      "page": {
-        "role": "neutral",
-        "displayName": "Page",
-        "canonical": "#e9eef2",
-        "tonalRamp": [
-          "oklch(15% 0.008 242)",
-          "oklch(26% 0.008 242)",
-          "oklch(38% 0.008 242)",
-          "oklch(49% 0.008 242)",
-          "oklch(61% 0.008 242)",
-          "oklch(72% 0.008 242)",
-          "oklch(84% 0.008 242)",
-          "oklch(95% 0.008 242)"
-        ]
-      },
-      "white": {
-        "role": "neutral",
-        "displayName": "White",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "oklch(15% 0.000 0)",
-          "oklch(26% 0.000 0)",
-          "oklch(38% 0.000 0)",
-          "oklch(49% 0.000 0)",
-          "oklch(61% 0.000 0)",
-          "oklch(72% 0.000 0)",
-          "oklch(84% 0.000 0)",
-          "oklch(95% 0.000 0)"
-        ]
-      },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Rule",
-        "canonical": "#d8dfe5",
-        "tonalRamp": [
-          "oklch(15% 0.011 244)",
-          "oklch(26% 0.011 244)",
-          "oklch(38% 0.011 244)",
-          "oklch(49% 0.011 244)",
-          "oklch(61% 0.011 244)",
-          "oklch(72% 0.011 244)",
-          "oklch(84% 0.011 244)",
-          "oklch(95% 0.011 244)"
-        ]
-      },
-      "field-line": {
-        "role": "neutral",
-        "displayName": "Field Line",
-        "canonical": "#8d99a3",
-        "tonalRamp": [
-          "oklch(15% 0.020 243)",
-          "oklch(26% 0.020 243)",
-          "oklch(38% 0.020 243)",
-          "oklch(49% 0.020 243)",
-          "oklch(61% 0.020 243)",
-          "oklch(72% 0.020 243)",
-          "oklch(84% 0.020 243)",
-          "oklch(95% 0.020 243)"
         ]
       },
       "cream": {
@@ -257,6 +407,21 @@
           "oklch(72% 0.064 86)",
           "oklch(84% 0.064 86)",
           "oklch(95% 0.064 86)"
+        ]
+      },
+      "cream-down": {
+        "role": "neutral",
+        "displayName": "Cream Down",
+        "canonical": "#ecd3a0",
+        "tonalRamp": [
+          "oklch(15% 0.072 85)",
+          "oklch(26% 0.072 85)",
+          "oklch(38% 0.072 85)",
+          "oklch(49% 0.072 85)",
+          "oklch(61% 0.072 85)",
+          "oklch(72% 0.072 85)",
+          "oklch(84% 0.072 85)",
+          "oklch(95% 0.072 85)"
         ]
       },
       "paper": {
@@ -289,9 +454,9 @@
           "oklch(95% 0.107 32)"
         ]
       },
-      "night": {
+      "game-night": {
         "role": "neutral",
-        "displayName": "Night",
+        "displayName": "Game Night",
         "canonical": "#223c88",
         "tonalRamp": [
           "oklch(15% 0.131 266)",
@@ -323,27 +488,87 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Case title over its picture."
+        "purpose": "Today's case title and the result heading."
+      },
+      "display-wide": {
+        "displayName": "Display Wide",
+        "purpose": "Today's case title on desktop."
+      },
+      "score": {
+        "displayName": "Score",
+        "purpose": "The number on the result."
+      },
+      "score-short": {
+        "displayName": "Score Short",
+        "purpose": "The score on short screens."
+      },
+      "score-landscape": {
+        "displayName": "Score Landscape",
+        "purpose": "The score on a phone on its side."
       },
       "headline": {
         "displayName": "Headline",
         "purpose": "Tab titles."
       },
+      "headline-wide": {
+        "displayName": "Headline Wide",
+        "purpose": "Tab titles on desktop."
+      },
+      "headline-case": {
+        "displayName": "Headline Case",
+        "purpose": "Title in a sheet with a picture."
+      },
       "headline-sheet": {
         "displayName": "Headline Sheet",
-        "purpose": "Sheet titles."
+        "purpose": "Other sheet titles and the rank."
+      },
+      "title-wide": {
+        "displayName": "Title Wide",
+        "purpose": "First case in the album on desktop."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Row and group headings."
+        "purpose": "First case in the album."
       },
       "body": {
         "displayName": "Body",
         "purpose": "App reading text."
       },
+      "button": {
+        "displayName": "Button",
+        "purpose": "App button labels."
+      },
+      "title-small": {
+        "displayName": "Title Small",
+        "purpose": "Case titles in the album."
+      },
       "label": {
         "displayName": "Label",
-        "purpose": "Hints and secondary lines."
+        "purpose": "Monty's line, the date, text buttons."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Hints, case status and notes."
+      },
+      "day": {
+        "displayName": "Day",
+        "purpose": "Letters under the week."
+      },
+      "tab": {
+        "displayName": "Tab",
+        "purpose": "Tab labels."
+      },
+      "game-display": {
+        "displayName": "Game Display",
+        "purpose": "The accusing screen in the game."
+      },
+      "game-headline": {
+        "displayName": "Game Headline",
+        "purpose": "Names on game cards."
+      },
+      "game-reading": {
+        "displayName": "Game Reading",
+        "purpose": "The main text on a game card."
       },
       "game-body": {
         "displayName": "Game Body",
@@ -356,41 +581,46 @@
     },
     "shadows": [
       {
-        "name": "panel-lip",
-        "value": "0 -6px 24px rgb(24 12 30 / 0.16)",
-        "purpose": "the Today panel over its picture."
-      },
-      {
-        "name": "floating-card",
-        "value": "0 14px 44px rgb(24 12 30 / 0.35)",
-        "purpose": "the desktop Today panel."
-      },
-      {
         "name": "floating-tabs",
-        "value": "0 6px 22px rgb(24 12 30 / 0.22)",
-        "purpose": "the desktop tab bar."
+        "value": "0 10px 30px rgb(0 0 0 / 0.38), inset 0 0 0 0.5px rgb(255 255 255 / 0.16)",
+        "purpose": "The floating tab bar."
       },
       {
-        "name": "stamp-paper",
-        "value": "drop-shadow(0 2px 4px rgb(36 18 43 / 0.28))",
-        "purpose": "follows the perforated edge."
+        "name": "switch-knob",
+        "value": "0 2px 5px rgb(0 0 0 / 0.3)",
+        "purpose": "The white knob on a switch."
       }
     ],
     "motion": [
       {
         "name": "ease",
         "value": "cubic-bezier(0.22, 1, 0.36, 1)",
-        "purpose": "Pages, sheets, panels and the picture growing into the game."
+        "purpose": "Pages, sheets, pictures and the yellow that opens on the result."
       },
       {
         "name": "spring",
         "value": "linear(0, 0.31 7%, 0.7 17%, 0.92 27%, 1.006 38%, 1.016 48%, 1.006 65%, 1)",
-        "purpose": "Buttons, icons, stamps, Monty and toasts."
+        "purpose": "Buttons, icons, tab highlight, Monty and toasts. Overshoots by 1.6%."
       },
       {
-        "name": "thump",
-        "value": "0.42s cubic-bezier(0.3, 0, 0.2, 1)",
-        "purpose": "The postmark landing on the result stamp."
+        "name": "tile-flight",
+        "value": "0.5s cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "A case picture flying from the album into its sheet, and back."
+      },
+      {
+        "name": "into-the-room",
+        "value": "0.55s cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "The case picture growing to fill the screen after Play."
+      },
+      {
+        "name": "lights-on",
+        "value": "0.7s cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Yellow opening over the screen when a case is solved."
+      },
+      {
+        "name": "waiting",
+        "value": "1.2s infinite",
+        "purpose": "The three Going in dots, only while a case loads."
       }
     ],
     "breakpoints": [
@@ -407,6 +637,10 @@
         "value": "(max-height: 520px) and (min-width: 560px)"
       },
       {
+        "name": "page-steps-back",
+        "value": "(max-width: 899px) and (min-height: 521px)"
+      },
+      {
         "name": "game-narrow",
         "value": "(max-width: 760px)"
       },
@@ -417,6 +651,10 @@
       {
         "name": "desktop",
         "value": "(min-width: 900px)"
+      },
+      {
+        "name": "short-laptop",
+        "value": "(min-width: 900px) and (max-height: 820px)"
       }
     ]
   },
@@ -426,56 +664,72 @@
       "kind": "button",
       "refersTo": "button-main",
       "description": "The one main action on an app screen.",
-      "html": "<button class=\"ds-main\">Play</button>",
-      "css": ".ds-main{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:0 20px;border:0;border-radius:15px;background:#ffb01f;color:#24122b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;font-size:18px;font-weight:650;letter-spacing:-.01em;cursor:pointer;transition:scale .35s cubic-bezier(.22,1,.36,1),background .15s;}.ds-main:hover{background:#ffbb3d}.ds-main:active{scale:.97;background:#f29d00}.ds-main:focus-visible{outline:3px solid #1d6fd1;outline-offset:2px}"
+      "html": "<button class=\"ds-main\"><svg  viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7.500 5.700v12.600a1.200 1.200 0 0 0 1.800 1l10.300-6.300a1.200 1.200 0 0 0 0-2L9.300 4.700a1.200 1.200 0 0 0-1.800 1Z\"/></svg><span>Play</span></button>",
+      "css": ".ds-main{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:0 22px;border:0;border-radius:27px;background:#ffc233;color:#1c1226;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;font-size:17px;font-weight:650;letter-spacing:-.011em;cursor:pointer;transition:scale .4s linear(0,.31 7%,.7 17%,.92 27%,1.006 38%,1.016 48%,1.006 65%,1),background .18s;}.ds-main:hover{background:#ffcf5c}.ds-main:active{scale:.965;background:#f0ad12}.ds-main:focus-visible{outline:3px solid oklch(.975 .008 300);outline-offset:3px}.ds-main svg{width:20px;height:24px;fill:currentColor}"
     },
     {
       "name": "Dark Button",
       "kind": "button",
       "refersTo": "button-dark",
-      "description": "The main action on yellow; a secondary action in a group.",
-      "html": "<button class=\"ds-dark\">Challenge a friend</button>",
-      "css": ".ds-dark{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:0 20px;border:0;border-radius:15px;background:#24122b;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;font-size:18px;font-weight:650;letter-spacing:-.01em;cursor:pointer;transition:scale .35s cubic-bezier(.22,1,.36,1),background .15s;}.ds-dark:hover{background:#3a2343}.ds-dark:active{scale:.97;background:#24122b}.ds-dark:focus-visible{outline:3px solid #1d6fd1;outline-offset:2px}"
+      "description": "The main action when the screen is yellow.",
+      "html": "<div class=\"ds-lit\"><button class=\"ds-dark\">Challenge a friend</button></div>",
+      "css": ".ds-lit{padding:18px;background:#ffc233}.ds-dark{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:0 22px;border:0;border-radius:27px;background:#1c1226;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;font-size:17px;font-weight:650;letter-spacing:-.011em;cursor:pointer;transition:scale .4s linear(0,.31 7%,.7 17%,.92 27%,1.006 38%,1.016 48%,1.006 65%,1),background .18s;}.ds-dark:hover{background:#35243f}.ds-dark:active{scale:.965;background:#1c1226}.ds-dark:focus-visible{outline:3px solid #1c1226;outline-offset:3px}"
+    },
+    {
+      "name": "Clear Button",
+      "kind": "button",
+      "refersTo": "button-clear",
+      "description": "A second choice on a night surface.",
+      "html": "<button class=\"ds-clear\">Sign in</button>",
+      "css": ".ds-clear{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:0 22px;border:0;border-radius:27px;background:oklch(.375 .05 300);color:oklch(.975 .008 300);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;font-size:17px;font-weight:650;letter-spacing:-.011em;cursor:pointer;transition:scale .4s linear(0,.31 7%,.7 17%,.92 27%,1.006 38%,1.016 48%,1.006 65%,1),background .18s;}.ds-clear:hover{background:oklch(.4 .05 300)}.ds-clear:active{scale:.965;background:oklch(.375 .05 300)}.ds-clear:focus-visible{outline:3px solid oklch(.975 .008 300);outline-offset:3px}"
     },
     {
       "name": "Text Button",
       "kind": "button",
       "refersTo": "button-text",
       "description": "The way out, under the main action.",
-      "html": "<button class=\"ds-text\">Done</button>",
-      "css": ".ds-text{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:0 20px;border:0;border-radius:15px;background:none;color:#24122b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;font-size:18px;font-weight:650;letter-spacing:-.01em;cursor:pointer;transition:scale .35s cubic-bezier(.22,1,.36,1),background .15s;min-height:44px;font-size:16px;font-weight:550;}.ds-text:hover{background:none}.ds-text:active{scale:.97;background:none}.ds-text:focus-visible{outline:3px solid #1d6fd1;outline-offset:2px}.ds-text:hover{text-decoration:underline;text-underline-offset:3px}"
+      "html": "<div class=\"ds-ground\"><button class=\"ds-text\">Play it again</button></div>",
+      "css": ".ds-ground{padding:12px;background:oklch(.235 .05 300)}.ds-text{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:0 22px;border:0;border-radius:27px;background:none;color:oklch(.8 .028 300);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;font-size:17px;font-weight:650;letter-spacing:-.011em;cursor:pointer;transition:scale .4s linear(0,.31 7%,.7 17%,.92 27%,1.006 38%,1.016 48%,1.006 65%,1),background .18s;min-height:44px;font-size:15px;font-weight:550}.ds-text:hover{color:oklch(.975 .008 300)}.ds-text:active{scale:.965;background:none}.ds-text:focus-visible{outline:3px solid oklch(.975 .008 300);outline-offset:3px}"
     },
     {
       "name": "Field",
       "kind": "input",
       "refersTo": "field",
       "description": "Text entry in a sheet, with its label above.",
-      "html": "<label class=\"ds-label\" for=\"ds-email\">Email me a sign-in link</label><input class=\"ds-field\" id=\"ds-email\" type=\"email\" placeholder=\"you@example.com\">",
-      "css": ".ds-label{display:block;margin-bottom:8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;font-size:16px;font-weight:600;color:#24122b}.ds-field{box-sizing:border-box;width:100%;min-height:50px;padding:0 14px;border:1px solid #8d99a3;border-radius:13px;background:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;font-size:17px;color:#24122b;caret-color:#d3240f}.ds-field::placeholder{color:#655a6b}.ds-field:focus-visible{outline:3px solid #1d6fd1;outline-offset:2px}"
+      "html": "<div class=\"ds-form\"><label class=\"ds-label\" for=\"ds-email\">Or get a link by email</label><input class=\"ds-field\" id=\"ds-email\" type=\"email\" placeholder=\"you@example.com\"></div>",
+      "css": ".ds-form{padding:20px;background:oklch(.3 .05 300);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif}.ds-label{display:block;margin-bottom:8px;font-size:15px;color:oklch(.8 .028 300)}.ds-field{box-sizing:border-box;width:100%;min-height:50px;padding:0 18px;border:0;border-radius:25px;background:oklch(.235 .05 300);box-shadow:inset 0 0 0 1px oklch(.5 .05 300);font:400 17px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;color:oklch(.975 .008 300);caret-color:#ffc233}.ds-field::placeholder{color:oklch(.8 .028 300);opacity:1}.ds-field:focus-visible{outline:3px solid oklch(.975 .008 300);outline-offset:3px}"
     },
     {
       "name": "Tab Bar",
       "kind": "nav",
       "refersTo": "tab-bar",
-      "description": "Three drawn tabs; the current icon is filled with coat yellow.",
-      "html": "<nav class=\"ds-tabs\" aria-label=\"Main\"><button aria-current=\"page\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.200c2.600 3 3.800 4.700 3.800 6.600a3.800 3.800 0 0 1-7.600 0c0-1.900 1.200-3.600 3.800-6.600Z\"/><path d=\"M8.500 14.500h7V21h-7Z\"/></svg><span>Today</span></button><button aria-current=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h16v16H4Z\"/><path d=\"M4 15.500 9 11l4 3.500 2.500-2 4.500 4\"/><path d=\"M15.500 8.200h.01\"/></svg><span>Cases</span></button><button aria-current=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12.500h18\"/><path d=\"M7 12.500 8 5.800c.2-1.200 1.500-1.600 2.500-1l1.500.9 1.500-.9c1-.6 2.300-.2 2.500 1l1 6.700\"/><path d=\"M7.500 12.500a4.500 6 0 0 0 9 0\"/></svg><span>You</span></button></nav>",
-      "css": ".ds-tabs{display:flex;padding:6px 10px;background:#fff;border-top:1px solid #d8dfe5}.ds-tabs button{flex:1;display:grid;justify-items:center;gap:1px;min-height:50px;padding:5px 0 3px;border:0;border-radius:12px;background:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;font-size:12px;font-weight:600;color:#655a6b;cursor:pointer}.ds-tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ds-tabs button:hover,.ds-tabs [aria-current=page]{color:#24122b}.ds-tabs [aria-current=page] svg{fill:#ffb01f}.ds-tabs button:focus-visible{outline:3px solid #1d6fd1;outline-offset:2px}"
+      "description": "A floating capsule; the current tab is lit yellow over a pale highlight.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Main\"><button aria-current=\"page\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path class=\"ray\" pathLength=\"1\" d=\"M12 4.800V2.300M7.200 5.600 5.600 3.600M16.800 5.600l1.600-2\"/><path class=\"fill\" d=\"M7 8.500h10l-2.300 4v7.200a1.800 1.800 0 0 1-1.800 1.800h-1.800a1.800 1.800 0 0 1-1.800-1.800v-7.200Z\"/><path d=\"M12 15.200v1.600\"/></svg><span>Today</span></button><button aria-current=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3.500 17.200V6.800a2 2 0 0 1 2-2h3.700l2.200 2.400h6.600a2 2 0 0 1 2 2v.6\"/><path class=\"fill lid\" d=\"M3.700 17.900 6 11.200a1.800 1.800 0 0 1 1.700-1.200h11.500a1.500 1.500 0 0 1 1.400 2l-2 6a1.800 1.800 0 0 1-1.700 1.200H4.600a1 1 0 0 1-.9-1.300Z\"/></svg><span>Cases</span></button><button aria-current=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g class=\"hat\"><path d=\"M3 12.500h18\"/><path class=\"fill\" d=\"M7 12.500 8 5.800c.2-1.200 1.500-1.600 2.500-1l1.500.9 1.500-.9c1-.6 2.300-.2 2.500 1l1 6.700Z\"/></g><path d=\"M12 17.500c-1-1.400-2.700-1.500-3.800-.4-.6.6-1.300.8-2 .7.6 1.600 2.500 2.400 4 1.800.8-.3 1.400-.8 1.800-1.500.4.7 1 1.200 1.800 1.500 1.500.6 3.400-.2 4-1.800-.7.1-1.400-.1-2-.7-1.100-1.100-2.800-1-3.800.4Z\"/></svg><span>You</span></button></nav>",
+      "css": ".ds-tabs{display:flex;box-sizing:border-box;width:276px;padding:5px;border-radius:34px;background:oklch(.33 .05 300 / .82);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 10px 30px rgb(0 0 0 / .38),inset 0 0 0 .5px rgb(255 255 255 / .16)}.ds-tabs button{flex:1;display:grid;justify-items:center;align-content:center;gap:1px;min-height:54px;padding:0;border:0;border-radius:29px;background:none;font:600 11px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;color:oklch(.8 .028 300);cursor:pointer;transition:color .25s}.ds-tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-tabs .ray{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s}.ds-tabs button:hover{color:oklch(.975 .008 300)}.ds-tabs button:hover .ray,.ds-tabs [aria-current=page] .ray{stroke-dashoffset:0}.ds-tabs [aria-current=page]{color:#ffc233;background:rgb(255 255 255 / .13)}.ds-tabs [aria-current=page] .fill{fill:#ffc233}.ds-tabs [aria-current=page] .fill+path{stroke:#1c1226}.ds-tabs button:focus-visible{outline:3px solid oklch(.975 .008 300);outline-offset:3px}"
     },
     {
-      "name": "Week of Candles",
+      "name": "Streak Chip",
+      "kind": "chip",
+      "refersTo": "streak-chip-lit",
+      "description": "Days in a row, on Today. Grey until today is solved.",
+      "html": "<button class=\"ds-chip\" aria-label=\"5 days in a row\"><svg class=\"ds-flame\" viewBox=\"0 0 16 20\" aria-hidden=\"true\"><path d=\"M8.600.8c.5 3.300 6.400 5.900 6.400 11.200A7 7 0 0 1 8 19.200 7 7 0 0 1 1 12c0-2.600 1.500-4.400 2.900-5.700.3 1.500 1 2.300 1.900 2.700C5.600 5.700 6.400 2.700 8.600.8Z\"/></svg><b>5</b></button>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 12px;border:0;border-radius:22px;background:oklch(.33 .05 300 / .82);backdrop-filter:blur(22px);font:700 16px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#ffc233;cursor:pointer;transition:scale .4s linear(0,.31 7%,.7 17%,.92 27%,1.006 38%,1.016 48%,1.006 65%,1)}.ds-chip svg{height:19px;fill:currentColor;transform-origin:50% 90%;transition:scale .4s linear(0,.31 7%,.7 17%,.92 27%,1.006 38%,1.016 48%,1.006 65%,1)}.ds-chip:hover svg{scale:1.14}.ds-chip:active{scale:.92}.ds-chip:focus-visible{outline:3px solid oklch(.975 .008 300);outline-offset:3px}"
+    },
+    {
+      "name": "Week of Light",
       "kind": "card",
       "refersTo": "group",
-      "description": "Seven days of streak: lit, covered by Monty, or still to solve.",
-      "html": "<div class=\"ds-group\"><strong>5 days in a row</strong><ol class=\"ds-week\"><li class=\"\"><svg viewBox=\"0 0 24 27\" aria-hidden=\"true\"><path class=\"s\" d=\"M8 14.500h8V26H8Z\"/><path class=\"f\" d=\"M12 1.500c3 3.400 4.200 5.300 4.200 7.300a4.200 4.200 0 0 1-8.400 0c0-2 1.200-3.900 4.200-7.300Z\"/></svg>S</li><li class=\"\"><svg viewBox=\"0 0 24 27\" aria-hidden=\"true\"><path class=\"s\" d=\"M8 14.500h8V26H8Z\"/><path class=\"f\" d=\"M12 1.500c3 3.400 4.200 5.300 4.200 7.300a4.200 4.200 0 0 1-8.400 0c0-2 1.200-3.900 4.200-7.300Z\"/></svg>M</li><li class=\"\"><svg viewBox=\"0 0 24 27\" aria-hidden=\"true\"><path class=\"s\" d=\"M8 14.500h8V26H8Z\"/><path class=\"f\" d=\"M12 1.500c3 3.400 4.200 5.300 4.200 7.300a4.200 4.200 0 0 1-8.400 0c0-2 1.200-3.900 4.200-7.300Z\"/></svg>T</li><li class=\"\"><svg viewBox=\"0 0 24 27\" aria-hidden=\"true\"><path class=\"t\" d=\"M12 13.200c-1.800-2.400-5-2.600-7-.6-1.300 1.300-2.700 1.600-4 1.300 1 3 4.800 4.800 7.700 3.600 1.500-.6 2.700-1.600 3.300-2.800.6 1.200 1.800 2.200 3.300 2.800 2.900 1.200 6.700-.6 7.700-3.600-1.300.3-2.700 0-4-1.300-2-2-5.200-1.800-7 .6Z\"/></svg>W</li><li class=\"\"><svg viewBox=\"0 0 24 27\" aria-hidden=\"true\"><path class=\"s\" d=\"M8 14.500h8V26H8Z\"/><path class=\"f\" d=\"M12 1.500c3 3.400 4.200 5.300 4.200 7.300a4.200 4.200 0 0 1-8.400 0c0-2 1.200-3.900 4.200-7.300Z\"/></svg>T</li><li class=\"\"><svg viewBox=\"0 0 24 27\" aria-hidden=\"true\"><path class=\"s\" d=\"M8 14.500h8V26H8Z\"/><path class=\"f\" d=\"M12 1.500c3 3.400 4.200 5.300 4.200 7.300a4.200 4.200 0 0 1-8.400 0c0-2 1.200-3.900 4.200-7.300Z\"/></svg>F</li><li class=\"now\"><svg viewBox=\"0 0 24 27\" aria-hidden=\"true\"><path class=\"s\" d=\"M8 14.500h8V26H8Z\"/><path class=\"w\" d=\"M12 14.5v-4\"/></svg>S</li></ol></div>",
-      "css": ".ds-group{padding:16px 18px;border-radius:18px;background:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;color:#24122b}.ds-group strong{font-size:18px;font-weight:650}.ds-week{display:grid;grid-template-columns:repeat(7,1fr);list-style:none;margin:10px -6px 0;padding:0;text-align:center;font-size:13px;font-weight:600;color:#655a6b}.ds-week li{padding:7px 0 5px;border-radius:12px}.ds-week .now{background:#e9eef2;color:#24122b}.ds-week svg{display:block;height:36px;margin:0 auto 5px;overflow:visible}.ds-week path{stroke:#24122b;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}.ds-week .s{fill:#fff3d4}.ds-week .f{fill:#ffb01f}.ds-week .w{fill:none}.ds-week .t{fill:#24122b}"
+      "description": "Seven days of streak: missed, solved, covered by Monty, and today still to solve.",
+      "html": "<div class=\"ds-group\"><strong>5 days in a row</strong><ol class=\"ds-week\"><li class=\"\"><i><svg class=\"ds-flame\" viewBox=\"0 0 16 20\" aria-hidden=\"true\"><path d=\"M8.600.8c.5 3.300 6.400 5.900 6.400 11.200A7 7 0 0 1 8 19.200 7 7 0 0 1 1 12c0-2.600 1.500-4.400 2.900-5.700.3 1.500 1 2.300 1.900 2.700C5.600 5.700 6.400 2.700 8.600.8Z\"/></svg></i>S</li><li class=\"on\"><i><svg class=\"ds-flame\" viewBox=\"0 0 16 20\" aria-hidden=\"true\"><path d=\"M8.600.8c.5 3.300 6.400 5.900 6.400 11.200A7 7 0 0 1 8 19.200 7 7 0 0 1 1 12c0-2.600 1.500-4.400 2.900-5.700.3 1.500 1 2.300 1.900 2.700C5.600 5.700 6.400 2.700 8.600.8Z\"/></svg></i>M</li><li class=\"on\"><i><svg class=\"ds-flame\" viewBox=\"0 0 16 20\" aria-hidden=\"true\"><path d=\"M8.600.8c.5 3.300 6.400 5.900 6.400 11.200A7 7 0 0 1 8 19.200 7 7 0 0 1 1 12c0-2.600 1.500-4.400 2.900-5.700.3 1.500 1 2.300 1.900 2.700C5.600 5.700 6.400 2.700 8.600.8Z\"/></svg></i>T</li><li class=\"cover\"><i><svg class=\"ds-tache\" viewBox=\"0 9 24 10\" aria-hidden=\"true\"><path d=\"M12 13.200c-1.800-2.400-5-2.600-7-.6-1.300 1.300-2.700 1.600-4 1.300 1 3 4.800 4.800 7.700 3.600 1.500-.6 2.700-1.600 3.300-2.800.6 1.200 1.800 2.200 3.300 2.800 2.900 1.200 6.700-.6 7.700-3.600-1.300.3-2.700 0-4-1.300-2-2-5.200-1.800-7 .6Z\"/></svg></i>W</li><li class=\"on\"><i><svg class=\"ds-flame\" viewBox=\"0 0 16 20\" aria-hidden=\"true\"><path d=\"M8.600.8c.5 3.300 6.400 5.900 6.400 11.200A7 7 0 0 1 8 19.200 7 7 0 0 1 1 12c0-2.600 1.500-4.400 2.900-5.700.3 1.500 1 2.300 1.900 2.700C5.600 5.700 6.400 2.700 8.600.8Z\"/></svg></i>T</li><li class=\"on\"><i><svg class=\"ds-flame\" viewBox=\"0 0 16 20\" aria-hidden=\"true\"><path d=\"M8.600.8c.5 3.300 6.400 5.900 6.400 11.200A7 7 0 0 1 8 19.200 7 7 0 0 1 1 12c0-2.600 1.500-4.400 2.900-5.700.3 1.500 1 2.300 1.900 2.700C5.600 5.700 6.400 2.700 8.600.8Z\"/></svg></i>F</li><li class=\"now\"><i><svg class=\"ds-flame\" viewBox=\"0 0 16 20\" aria-hidden=\"true\"><path d=\"M8.600.8c.5 3.300 6.400 5.900 6.400 11.200A7 7 0 0 1 8 19.200 7 7 0 0 1 1 12c0-2.600 1.500-4.400 2.900-5.700.3 1.500 1 2.300 1.900 2.700C5.600 5.700 6.400 2.700 8.600.8Z\"/></svg></i>S</li></ol></div>",
+      "css": ".ds-group{padding:16px 18px;border-radius:22px;background:oklch(.3 .05 300);font:400 17px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;color:oklch(.975 .008 300)}.ds-group strong{font-weight:650}.ds-week{display:grid;grid-template-columns:repeat(7,1fr);list-style:none;margin:14px 0 0;padding:0;text-align:center;font-size:12px;font-weight:600;color:oklch(.8 .028 300)}.ds-week i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;background:oklch(.375 .05 300);color:oklch(.57 .05 300)}.ds-week svg{fill:currentColor}.ds-flame{height:17px}.ds-tache{width:23px}.ds-week .on i{background:#ffc233;color:#1c1226}.ds-week .cover i{color:#ffc233}.ds-week .now{color:oklch(.975 .008 300)}.ds-week .now i{box-shadow:inset 0 0 0 2px #ffc233;color:#ffc233}"
     },
     {
-      "name": "Solved Stamp",
-      "kind": "custom",
-      "refersTo": "stamp",
-      "description": "A solved case in the album. A flat ground stands in for the case picture.",
-      "html": "<div class=\"ds-stamp\"><span class=\"cast\"><span class=\"paper\"><b></b></span></span><svg viewBox=\"0 0 120 84\" role=\"img\" aria-label=\"915 points\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.500\"><circle cx=\"42\" cy=\"42\" r=\"37\"/><circle cx=\"42\" cy=\"42\" r=\"28\" stroke-width=\"2\"/><path d=\"M80 24c7-5 13 5 20 0s13 5 20 0M82 36c7-5 12 5 19 0s12 5 19 0M82 48c7-5 12 5 19 0s12 5 19 0M80 60c7-5 13 5 20 0s13 5 20 0\"/></g><text x=\"42\" y=\"50\" text-anchor=\"middle\" fill=\"currentColor\">915</text></svg></div>",
-      "css": ".ds-stamp{position:relative;width:108px;height:132px;margin:8px 24px 12px 8px}.ds-stamp .cast{display:block;height:100%;filter:drop-shadow(0 2px 4px rgb(36 18 43 / .28))}.ds-stamp .paper{box-sizing:border-box;display:block;height:100%;padding:9px;background:#fff;-webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 8px) calc(100% - 8px) no-repeat,radial-gradient(circle 3.7px,transparent 96%,#000) 6px 6px/12px 12px;mask:linear-gradient(#000 0 0) center/calc(100% - 8px) calc(100% - 8px) no-repeat,radial-gradient(circle 3.7px,transparent 96%,#000) 6px 6px/12px 12px}.ds-stamp b{display:block;height:100%;background:#223c88}.ds-stamp svg{position:absolute;right:-16px;bottom:-7px;width:92px;rotate:-14deg;color:#d3240f;overflow:visible}.ds-stamp circle+circle{fill:rgb(255 255 255 / .9)}.ds-stamp text{font:700 22px system-ui,sans-serif;letter-spacing:-.03em;stroke:#fff;stroke-width:5px;paint-order:stroke}"
+      "name": "Case Tile",
+      "kind": "card",
+      "refersTo": "case-tile",
+      "description": "An unsolved case in the album. A flat drawing stands in for the case picture.",
+      "html": "<button class=\"ds-tile\"><span class=\"ds-vista\"><svg class=\"dim\" viewBox=\"0 0 160 160\" aria-hidden=\"true\"><path fill=\"#223c88\" d=\"M0 0h160v160H0Z\"/><path fill=\"#0a5f56\" d=\"M0 50h160v66H0Z\"/><path fill=\"#b9793f\" d=\"M0 112h160v48H0Z\"/><path fill=\"#b01d10\" stroke=\"#24122b\" stroke-width=\"3\" d=\"M24 64h34v52H24Z\"/></svg><svg class=\"halo\" viewBox=\"0 0 160 160\" aria-hidden=\"true\"><path fill=\"#223c88\" d=\"M0 0h160v160H0Z\"/><path fill=\"#0a5f56\" d=\"M0 50h160v66H0Z\"/><path fill=\"#b9793f\" d=\"M0 112h160v48H0Z\"/><path fill=\"#b01d10\" stroke=\"#24122b\" stroke-width=\"3\" d=\"M24 64h34v52H24Z\"/></svg><svg class=\"beam\" viewBox=\"0 0 160 160\" aria-hidden=\"true\"><path fill=\"#223c88\" d=\"M0 0h160v160H0Z\"/><path fill=\"#0a5f56\" d=\"M0 50h160v66H0Z\"/><path fill=\"#b9793f\" d=\"M0 112h160v48H0Z\"/><path fill=\"#b01d10\" stroke=\"#24122b\" stroke-width=\"3\" d=\"M24 64h34v52H24Z\"/></svg></span><strong>The Locked Library</strong><span class=\"ds-meta\">Case 3</span></button>",
+      "css": "@property --ds-br{syntax:'<length>';inherits:true;initial-value:40px}.ds-tile{display:block;width:165px;padding:0;border:0;background:none;text-align:left;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;color:oklch(.975 .008 300);cursor:pointer}.ds-vista{--ds-br:40px;position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:20px;background:oklch(.15 .03 300);transition:--ds-br .5s cubic-bezier(.22,1,.36,1),scale .45s linear(0,.31 7%,.7 17%,.92 27%,1.006 38%,1.016 48%,1.006 65%,1)}.ds-vista svg{position:absolute;inset:0;width:100%;height:100%}.ds-vista .dim{filter:brightness(.27) saturate(.7)}.ds-vista .halo{filter:brightness(.6) saturate(.9);clip-path:circle(calc(var(--ds-br)*1.22) at 25% 58%)}.ds-vista .beam{clip-path:circle(var(--ds-br) at 25% 58%)}.ds-tile:hover .ds-vista{--ds-br:74px}.ds-tile:active .ds-vista{scale:.97}.ds-tile strong{display:block;margin-top:10px;font-size:16px;font-weight:600;line-height:1.25}.ds-meta{font-size:14px;color:oklch(.8 .028 300)}.ds-tile:focus-visible{outline:3px solid oklch(.975 .008 300);outline-offset:5px;border-radius:20px}"
     },
     {
       "name": "Game Button",
@@ -487,50 +741,58 @@
     }
   ],
   "narrative": {
-    "northStar": "The Crime Scene Is the Front Door",
-    "overview": "The day's crime scene, drawn, is the home screen, and pressing Play walks into that same picture. Everything a player collects belongs to the detective's world: candles count days, stamps hold cases, a red postmark records a win. Monty, the detective, stands on the edge of the panel and talks.\n\nThere are two registers in one world. **The app** (today, cases, you, sheets, result) behaves like an iPhone app: system text, large titles, sheets, three tabs, quiet cool pages. **The game** (controls, cards, case board, film) is drawn like the cartoon itself: cream and paper panels, thick ink outlines, Baloo 2. Both share ink, coat yellow, paper and Modak.",
+    "northStar": "You Arrive With a Torch",
+    "overview": "An unsolved case is dark, with one round beam wandering over it. A solved case has its lights on. That one idea runs the whole app: the home screen, the album, the sheet, the way into the game and the result.\n\nThere are two registers. **The app** (today, cases, you, sheets, result) behaves like an iPhone app: large titles that collapse, sheets, a floating tab bar, system text, and very little on each screen. Its pages take their colour from the night sky in today's case, so the app changes colour every day. **The game** (controls, cards, case board, film) is drawn like the cartoon itself: cream and paper panels, thick ink outlines, Modak and Baloo 2. The two share the pictures and Monty the detective, and not their type, surfaces or controls.",
     "keyCharacteristics": [
-      "Pictures rendered from the game's own models",
-      "One yellow main action on a calm page",
-      "Flat colour, with ink doing the drawing",
-      "Objects as status: candles, moustache, stamp, postmark",
+      "Dark means unsolved, lit means solved",
+      "One colour of the day, taken from the case picture",
+      "One accent, torch yellow",
+      "Pictures rendered from the game's own models, shown without frames",
       "Quick, springy motion with one big moment, the result"
     ],
     "rules": [
       {
-        "name": "The One Coat Rule",
-        "body": "On an app screen, coat yellow marks one main action. When the whole screen turns yellow, the main action turns ink.",
+        "name": "The Yellow Is Light Rule",
+        "body": "In the app, yellow marks what is lit, on, current or next to press. It is never decoration. When the whole screen turns yellow, the main action turns ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Colour of the Night Rule",
+        "body": "App surfaces never carry a fixed hue. Build a new one from the day's hue and chroma, and choose only its lightness.",
         "section": "colors"
       },
       {
         "name": "The Two Grounds Rule",
-        "body": "Cool page and white surfaces belong to the app; cream and paper surfaces belong to the game. Inside the app, paper appears only as lettering, candle wax, or an inset on yellow.",
+        "body": "Night surfaces belong to the app; cream and paper surfaces belong to the game.",
         "section": "colors"
       },
       {
-        "name": "The Inked Letter Rule",
-        "body": "In the app, lettering over a picture is paper-coloured with an ink stroke painted behind it (9px on titles, 4px on the line below). On a flat ground, Modak has no stroke.",
+        "name": "The Titles Only Rule",
+        "body": "Gabarito sets titles, ranks, verdicts and scores, and the words on the share picture. Buttons, rows and paragraphs use the system face.",
         "section": "typography"
       },
       {
-        "name": "The Modak Is a Name Rule",
-        "body": "Modak sets titles, ranks, verdicts, scores and shouts. It never sets paragraphs or buttons.",
+        "name": "The Game Keeps Its Voice Rule",
+        "body": "Modak and Baloo 2 stay inside the game. In there, Modak sets titles, verdicts and shouts, never paragraphs or buttons.",
         "section": "typography"
       }
     ],
     "dos": [
       "**Do** render new pictures from the game's own models, with its ink lines and flat shading.",
+      "**Do** show the state of a case with light: a beam while it is open, the whole room once it is solved.",
       "**Do** keep the main action on screen on short phones, by dropping helper lines first.",
-      "**Do** pair every status colour with a shape or words: a strike, a postmark, a flame.",
+      "**Do** pair every status colour with a shape or words: a flame, a moustache, a ring, points, a strike.",
       "**Do** use tabular figures for countdowns and scores.",
-      "**Do** let each case bring its own colours inside its picture, while the frame around it stays the same."
+      "**Do** check a new app surface at several hues, because tomorrow's page will be another colour."
     ],
     "donts": [
-      "**Don't** put decorative gradients or glass on app surfaces.",
+      "**Don't** add a second accent to the app, or use yellow as decoration.",
+      "**Don't** put see-through blur on anything but the small controls that float over a picture or page.",
+      "**Don't** use gradients as decoration. The app's only ones fade a picture into the page or keep the date readable.",
       "**Don't** turn Today into a grid of cards; it is one picture, one sentence and one action.",
-      "**Don't** carry the game's cream panels and thick outlines into app pages, or system text into the game.",
-      "**Don't** use scarf red for a main button.",
-      "**Don't** show who did it, or any answer, in a poster, stamp or share picture."
+      "**Don't** bring speech balloons, bubble lettering, stamps, cream panels or thick outlines into the app, or system text into the game.",
+      "**Don't** show loading dots anywhere that is not actually loading.",
+      "**Don't** show who did it, or any answer, in a poster, tile or share picture."
     ]
   }
 }

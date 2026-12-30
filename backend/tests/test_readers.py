@@ -23,7 +23,7 @@ def cases() -> list[dict]:
     out = []
     for i, way in enumerate(PATTERNS):
         p = make(i, parts, pattern=way)
-        out.append(build(p, dummy(form(p)), parts["worlds"][p.world]))
+        out.append(build(p, dummy(form(p)), parts["worlds"][p.world], parts["signs"]))
     return out
 
 

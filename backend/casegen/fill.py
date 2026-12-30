@@ -18,10 +18,10 @@ from pathlib import Path
 
 from casegen.blanks import SPOKEN, Blank, faults, tidy
 from casegen.build import build
-from casegen.facts import truth
+from casegen.facts import plot
 from casegen.form import form, victim
 from casegen.fresh import repeats
-from casegen.plan import Plan, clock, make
+from casegen.plan import Plan, make
 from casegen.write_case import TOON, check, patient_client, read_json, use_model
 from llm.client import LLMClient, LLMError
 
@@ -39,6 +39,8 @@ never in the crime. Then every blank about a person tells that same secret, in n
 Nobody greets the detective with "Ah" or "Detective" first. Each person opens in a way only they would.
 Never add a fact that is not in the blank: no other people, places, times, weapons, wounds or alibis.
 Never hint in any blank who the killer is.
+Players see every person and object, so never describe how anybody or anything looks unless the blank tells you to.
+Tonight's facts must be clear at first reading: prefer the plain word, and one idea in each sentence.
 Secrets already used in other cases, so choose nothing like them: {used}.
 
 THE BLANKS: name | most words | what to write
@@ -50,25 +52,6 @@ AGAIN = """These blanks break a rule. Write each of them again and keep to the s
 {bad}
 
 Reply with one JSON object only, holding just these blanks."""
-
-TOPIC = {"where": "where they were", "last": "the last talk", "saw": "what they saw"}
-
-
-def plot(p: Plan, people: dict) -> str:
-    n = p.called
-    v, role, he = victim(p)
-    out = [
-        f"Place: {p.theme}. Rooms: {', '.join(p.names.values())}.",
-        f"Victim: {v} ({he}). {role}. Wrote down one secret about each suspect and was going to tell at midnight.",
-        f"At {clock(p.real)}, in the dark, {n[p.who('K')]} killed {v} in the {p.names[p.crime]}. Nobody else knows.",
-    ]
-    for i in p.cast:
-        who = people[i]
-        out.append(
-            f"{n[i]} ({who['they']}): {who['nature']}. Dressed as a {p.outfits[i]}. "
-            f"Really in the {p.names[truth(p, i)]}. Lies only about: {TOPIC[p.lies[i]]}."
-        )
-    return "\n".join(out)
 
 
 def _line(key: str, b: Blank) -> str:
@@ -121,7 +104,7 @@ def fill(
         except ValueError:
             rounds.append(len(blanks))
             continue
-        words.update({k: tidy(v) for k, v in got.items() if k in blanks})
+        words.update({k: tidy(v, k) for k, v in got.items() if k in blanks})
         bad = repeats(blanks, words, old) | faults(blanks, words)
         rounds.append(len(bad))
         if not bad:
@@ -140,7 +123,7 @@ def load_parts() -> dict:
 
 def store(p: Plan, words: dict[str, str], parts: dict, out: Path) -> list[str]:
     """Build the case file, keep the words beside it, and return what the fairness checker says."""
-    case = build(p, words, parts["worlds"][p.world])
+    case = build(p, words, parts["worlds"][p.world], parts["signs"])
     out.write_text(json.dumps(case, ensure_ascii=False, indent=1), encoding="utf-8")
     kept = json.dumps({"plan": asdict(p), "words": words}, ensure_ascii=False, indent=1)
     out.with_suffix(".words").write_text(kept, encoding="utf-8")

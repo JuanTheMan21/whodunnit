@@ -30,6 +30,8 @@ After any lie breaks, the same three lines appear for that suspect: **Said**, **
 | `src/props.js`, `src/set.js`, `src/pieces.js`, `src/scenery.js` | the props, the furniture and the painted backdrops |
 | `src/worlds.js` | ten worlds: rooms, furniture, outfits, victims and the sealed door of each |
 | `src/people.js` | the eight suspects and the forty outfits they can wear |
+| `src/details.js` | everything a clue may say is ON an object (a hat, a smear, a web, a note, a marked handkerchief), drawn |
+| `src/shapes.js` | the wound and the part of each weapon that could make it, side by side on the board |
 | `src/seal.js`, `src/server.js`, `src/ask.js` | splits a case into an open and a sealed half, and answers the player's guesses |
 | `src/today.js`, `days.json` | which case is today's |
 | `app/` | the app around the game: today, the stamp album, score, streak, sharing, sign-in (`supabase/README.md`) |
@@ -54,6 +56,10 @@ After any lie breaks, the same three lines appear for that suspect: **Said**, **
 | Rules | code, `src/fair.js` | who can be proved where, one killer, fair clues, reading time |
 | Meaning | two model judges, `casegen/judge.py` | each checks every line against the one fact it must carry; code decides what blocks |
 | Reading | a proofreader, `casegen/proof.py` | compares lines with each other: a title that points at somebody, one minute described two ways, the same story told twice, odd words. The writer mends what any reader finds |
+| Grammar | the ear, `casegen/grammar.py` | gives a verdict on every single line: missing small words, sentences that run together, who did what to whom. Bad lines go back to the writer |
+| Variety | code, `casegen/variety.py` | plans 40 crimes a night (free) and writes the one least like the last ten. A choice, not a gate: it never rejects a case |
+| Taste | code, `casegen/taste.py` | at the last reading, a new quibble about the wording of a line already passed is let go. Real faults never are |
+| Words match pictures | code, `src/fair.js` then `test/drawn.py` | a clue may only mention a detail the case declares, and a declared detail must change the picture enough to be seen |
 | Playing it | a robot, `test/noel.py` | film to arrest, phone and desktop, no errors, nothing off screen |
 | A new world | a model, `casegen/world_form.py` | it picks rooms, colours, backdrops, furniture and clothes from menus. Every piece is already drawn, so a world is a new mix, never a new risk |
 | People, furniture, animation | ready-made parts | the planner picks and mixes them: eight voices with four faces each, 42 costumes, and the actions in `src/acts.js`, which the writer must name in words |
@@ -65,6 +71,24 @@ After any lie breaks, the same three lines appear for that suspect: **Said**, **
 look at it with `test/world_shots.py`. The planner uses every world in `casegen/worlds/` and `src/worlds.js`. **New person:** a line and four faces in `src/people.js`, a look in `src/cast.js`, a voice in `build/voice.py`.
 **New prop:** draw it in `src/props.js`, list its name in `catalog.js`, look at it on `props.html`; if it can kill, add it to
 `casegen/weapons.py` with the worlds it belongs to. **New sky:** a line in `src/skies.js` (a test fails if a world has none).
+
+## Every night, and every day
+
+`python -m casegen.tonight` keeps 21 days of cases in hand: write, judge, play, photograph, record, build, put online, then play
+today's case on the live site. A step that fails stops the night before the site is touched. It runs on the PC with the graphics
+card, because the voices need one. `.github/workflows/watch.yml` looks at the live site from outside once a day, and fails (GitHub
+sends an email) when today's case cannot be played, when the page holds an answer, or when under 7 days are left.
+
+## When somebody finds a hole
+
+1. **Is it wrong in one case, or could the factory do it again?** Nearly always the second. Mend the factory, never the case.
+2. **Plant it.** Put the hole into a good case as a test (`test/fair.test.mjs` for logic, `backend/tests/` for words and plans,
+   `test/drawn.py` for pictures) and see that today's checks miss it.
+3. **Pick the lightest mend.** First a new choice or a better template, so the hole cannot be made. Then a check in code. A new
+   question to an AI reader comes last: it is slow, and it can be wrong.
+4. **Look at what it costs.** `python -m casegen.variety` must not go up, and a check that turns down more than about one good case
+   in ten is too strict.
+5. `python -m casegen.retouch` brings the finished cases up to the new rule.
 
 ## Commands
 
@@ -88,6 +112,9 @@ cd backend && python -m casegen.retouch CASES.words --stock STOCK      # a rule 
 cd backend && python -m casegen.publish --first 2026-12-28 --voice    # record what is missing, build dist/
 node web/toon/build/serve_dist.mjs 8092                # the finished site, served as the real host will
 python web/toon/test/noel.py SHOTS_DIR phone port=8092        # play that one; fails if the page holds the answers
+python web/toon/test/drawn.py [CASES.json]                  # can every detail be seen? (--blind: must report them all)
+node web/toon/test/live.mjs                                 # is the real site well today?
+cd backend && python -m casegen.tonight --look              # days in hand; without --look it does the night's work
 cd backend && python -m casegen.measure OUT.jsonl --report            # how good the judges are
 cd backend && python -m casegen.proof --exam CASE.words --model MODEL:free   # does the proofreader find planted mistakes?
 cd backend && python -m casegen.report                                # how many cases passed, and why the rest failed

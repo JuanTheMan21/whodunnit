@@ -403,3 +403,62 @@ The running record of *what* was decided, *why*, and *what was rejected* — cap
 - **Decision:** The site runs on Cloudflare Pages as `whodunit-daily`, starting 28 December with 14 cases. Silent Night and Fog Warning are left out. The Google button asks Supabase whether Google is on, and shows itself when it is.
 - **Why:** Those two cases have their answers in the public repo. A flag in the code would need a new upload each time the Supabase setting changed.
 - **Rejected:** The name `whodunit` (somebody else has that address). Waiting for Google sign-in before going live (nobody needs an account to play).
+
+### The app is seen by torchlight
+- **Decision:** An unsolved case is a dark picture with one beam that follows the finger or mouse; solving it turns the lights on. Yellow is the only accent and always means light. The pages take their colour from the night sky of the day's case. One title, one line and one Play button on Today; iPhone-style floating tabs and sheets.
+- **Why:** Juan found the first version dated. The torch says "detective" without badges or decoration, and the look changes daily by itself. The torch was the builder's choice; Juan asked for clean, minimal, thematic and iOS-like.
+- **Rejected:** The speech balloon, rubber stamps, postmarks and bubble lettering of the first version (they made the app look busy). A fixed brand colour for every page.
+
+### Fair is not enough: a case must also be followable
+- **Decision:** After Juan's first full play (22 minutes, ended in a guess) the tide case was reworked as the pattern for the rest. The board asks when the victim really died and then shows that minute. The wound is shown beside the three weapons. Clues show people by one thing they always wear, or an initial, not by name. Secrets are one plain sentence. Suspects differ in outline, coat and hat. `playersCanFollow` in `fair.js` enforces this for cases of format 5; the other 13 stay on format 4 until Juan has replayed this one.
+- **Why:** The old case passed every check, yet the board marked the killer "Proven" at the false time, she told a second lie nobody could count, and the weapon lay beside an innocent.
+- **Rejected:** Changing all 14 at once (the fix is untested on a person). Setting the real time automatically when the ticket is found (working it out was the part Juan enjoyed).
+
+## 2026-12-30
+
+### Words may only describe what is drawn
+- **Decision:** Every detail a clue mentions (a hat, a web, marmalade on a handkerchief) must be declared in the case as `drawn`, and `test/drawn.py` compares the picture with and without it. A detail that changes too little of the picture fails. The narrator's introductions are now put together by code from what each suspect wears and does.
+- **Why:** A young player looked for a hat and for marmalade that the text promised and the game never drew. The test then found six more hidden details, such as a red smear on a red guitar.
+- **Rejected:** An AI that looks at screenshots (slower, sometimes busy, and it guesses; comparing pixels does not). Letting the writer describe objects freely.
+
+### Telegram-style lines go back to the writer
+- **Decision:** Where, last, secret and proof lines must be whole sentences: a third of the words must be small ones (the, a, my, was), as in the hand-made cases. Three free models may write, in order; a busy one rests for 15 minutes.
+- **Why:** With the first writer busy, the backup wrote "11:02. Entry Hall. Stood eating bread." and every other check passed it.
+- **Rejected:** Waiting for the first writer only (it was busy for hours). A fifth AI reader for style (counting words is free and always the same).
+
+### The night's work runs on Juan's PC, and GitHub watches the site
+- **Decision:** `casegen.tonight` keeps 21 days of cases in hand and stops before the site is touched if any step fails. A daily GitHub job checks the live site from outside and fails when a case cannot be played, an answer leaks, or under 7 days are left.
+- **Why:** The voices need a graphics card, which free GitHub machines do not have. Three weeks in hand means a night with the PC off costs nothing.
+- **Rejected:** The whole pipeline on GitHub (no voices, and the repo is public, so its logs could show answers). A paid voice service or cloud graphics card (no new money).
+
+### One reader must give a verdict on every line
+- **Decision:** A separate check (`casegen/grammar.py`) makes a free model say "ok" or what is wrong for each line, and an answer that skips lines is refused. The secret may be 17 words and the note 14, up from 13 and 11.
+- **Why:** Seven rewritten cases passed every check, yet held lines like "hiding the slack net took his life". The limits were so tight that the writer dropped words, and the proofreader was never shown the notes. The new check found all 8 lines marked beforehand in the four cases it had read when this was written.
+- **Rejected:** Adding "bad grammar" to the proofreader's list of faults (asked to look for faults it reports one or two; asked about each line it has to look at all of them). Mending the lines by hand.
+
+## 2026-12-31
+
+### Variety is a choice, not another check
+- **Decision:** `casegen/variety.py` plans 40 crimes for each night and writes the one that shares least with the last ten cases. Three new ways to be caught inventing a sound and four new ways to prove the last talk were added, all with objects the game already draws.
+- **Why:** Checks can only say no, so more of them push the factory towards the one case that always passes. Planning is free. Over 60 planned nights, likeness fell from 0.36 to 0.30 on average and from 0.47 to 0.36 on the worst night (measured with 24 crimes to choose from).
+- **Rejected:** A rule that throws out a case too like the last (it wastes a night of writing). Looser fairness checks (the holes come back).
+
+### A clock in a clue ticks, it does not strike
+- **Decision:** The invented sound is a clock ticking, and the note on the clock says it has stopped.
+- **Why:** The murder is never on the hour, so "it struck the hour" was false before anybody found the clock.
+- **Rejected:** Moving the murder to the hour (it would be the same time every day).
+
+### A late quibble about wording cannot sink a case
+- **Decision:** At the last reading, "obscure" and "out of place" are let go if the readers have already passed that exact line and never called it that before (`casegen/taste.py`). Holes, contradictions, spoilers and bad grammar always count. When two readers object to one line, the serious objection is the one kept.
+- **Why:** Free models are not the same twice. The radio case was thrown away at its fourth reading over three words the readers had passed three times. Under this rule it passed on its next try.
+- **Rejected:** More rounds of repair (each round finds a new quibble). Dropping "obscure" altogether (Juan could not follow the tide case because of such words).
+
+### The secret and the note must tell the same crime
+- **Decision:** The proofreader also compares each person's secret with the note about it: same victim, same deed.
+- **Why:** Ice station had a stoker in one and a mechanic in the other, and theatre a call boy and an usher. On 13 files the check flagged both, a third real one (harbour), and nothing in the other ten.
+- **Rejected:** Matching words in code (a shorter telling is not a mistake).
+
+### Each release has its own folder of code
+- **Decision:** `casegen/release.py` puts the game's code in `v/<stamp>/`, and a page whose version is gone reloads itself once. The night asks the live site which cases are online, and gives an update two minutes to spread before the robot plays it.
+- **Why:** Fifteen seconds after an update the robot got old and new files mixed, and the game did not start. A player with the page open could have had the same. A failed upload also used to leave a case marked as sent.
+- **Rejected:** Longer browser caching (old files for longer). Asking players to refresh.

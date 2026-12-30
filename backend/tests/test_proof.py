@@ -48,6 +48,17 @@ def test_a_clash_counts_only_for_somebody_who_was_asked_about(case):
     assert not proofread(says(same=[{"who": liar, "same": False}]), p, words)
 
 
+def test_a_note_about_another_crime_goes_back(case):
+    p, words = case
+    i = p.cast[0]
+
+    def read(*crimes) -> dict:
+        return proofread(Says(json.dumps({"crimes": list(crimes)})), p, words)
+
+    assert list(read({"who": i, "same": False})) == [f"{i}.proof"]
+    assert not read({"who": i, "same": True}, {"who": "nobody", "same": False}, "odd")
+
+
 def test_every_planted_mistake_changes_the_case(case):
     p, words = case
     kinds = {kind for kind, _, new in planted("any", p, words) if words | new != words}

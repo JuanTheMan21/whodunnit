@@ -37,7 +37,11 @@ STYLE: dict[str, str] = {
 def names_for(world: str) -> dict[str, list[str]]:
     """{"he": [...], "she": [...]}"""
     men, women = POOLS[STYLE[world]].split("|")
-    return {"he": [n for n in men.split() if n != "Monty"], "she": women.split()}
+
+    def fits(n: str) -> bool:  # "I. stole it" on a note would read as a confession
+        return n != "Monty" and n[0] != "I"
+
+    return {"he": [n for n in men.split() if fits(n)], "she": [n for n in women.split() if fits(n)]}
 
 
 def called(rng: random.Random, world: str, cast: list[str], people: dict, victim: str) -> dict:
