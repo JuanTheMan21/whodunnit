@@ -55,6 +55,7 @@ After any lie breaks, the same three lines appear for that suspect: **Said**, **
 | The case file | code, `casegen/build.py` | the model never sees or writes JSON structure or code |
 | Rules | code, `src/fair.js` | who can be proved where, one killer, fair clues, reading time |
 | Meaning | two model judges, `casegen/judge.py` | each checks every line against the one fact it must carry; code decides what blocks |
+| Backups | `casegen/readers.py` | each reader has a second model for when the first is offline. The two judges never share a model, and no reader is a writer |
 | Reading | a proofreader, `casegen/proof.py` | compares lines with each other: a title that points at somebody, one minute described two ways, the same story told twice, odd words. The writer mends what any reader finds |
 | Grammar | the ear, `casegen/grammar.py` | gives a verdict on every single line: missing small words, sentences that run together, who did what to whom. Bad lines go back to the writer |
 | Variety | code, `casegen/variety.py` | plans 40 crimes a night (free) and writes the one least like the last ten. A choice, not a gate: it never rejects a case |

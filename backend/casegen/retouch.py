@@ -19,8 +19,9 @@ from casegen.facts import proof_at
 from casegen.fill import ask_for, fill, load_parts, store
 from casegen.fresh import heard, repeats
 from casegen.judge import load
-from casegen.nightly import JUDGES, STOCK, mend, stocked
+from casegen.nightly import STOCK, mend, stocked
 from casegen.plan import Plan
+from casegen.readers import JUDGES
 from casegen.writers import Writers
 from llm.client import LLMError
 

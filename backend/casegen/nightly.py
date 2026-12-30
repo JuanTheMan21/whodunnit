@@ -22,49 +22,31 @@ from casegen.grammar import garbled
 from casegen.judge import judge, load
 from casegen.plan import Plan
 from casegen.proof import proofread
+from casegen.readers import EARS, EDITOR, JUDGES, PROOFREADER, reader
 from casegen.robot import play
 from casegen.stock import stocked, tried
 from casegen.taste import add, only_taste
 from casegen.variety import alike, freshest, ingredients, remembered
-from casegen.write_case import TOON, patient_client, use_model
+from casegen.write_case import TOON
 from casegen.writers import Writers
 from llm.client import LLMError
 
 ROOT = TOON.parents[1]
 STOCK = ROOT / "casegen_out" / "stock"
 GOES = 4  # at one case, when the models keep being busy
-JUDGES = ("particle-ai/particle-1:free", "nvidia/nemotron-3.5-super-vl:free")  # never the writer
-EDITOR = "nvidia/nemotron-3.5-super-vl:free"
-PROOFREADER = "particle-ai/particle-1:free"
-EARS = ("nvidia/nemotron-3.5-super-vl:free", "particle-ai/particle-1:free")
 REPAIRS = 3
 
 
-def heard_aloud(p: Plan, words: dict[str, str]) -> dict[str, str]:
-    """The first free model that can answer says which lines are not sound English."""
-    for model in EARS[:-1]:
-        use_model(model)
-        try:
-            return garbled(patient_client(), p, words)
-        except LLMError:
-            continue
-    use_model(EARS[-1])
-    return garbled(patient_client(), p, words)
-
-
-def judged(p: Plan, words: dict[str, str], out: Path, judges: tuple[str, ...]) -> dict[str, str]:
+def judged(p: Plan, words: dict[str, str], out: Path, judges: tuple) -> dict[str, str]:
     """Two judges read it for holes, the editor for story, and the proofreader compares its lines with each other. One
     objection is enough to send a line back to the writer."""
     found: dict[str, str] = {}
-    for model in judges:
-        use_model(model)
-        add(found, judge(patient_client(), p, words))
-    use_model(EDITOR)
-    said = edit(patient_client(), json.loads(out.read_text(encoding="utf-8")), p.theme)
+    for models in judges:
+        add(found, judge(reader(models), p, words))
+    said = edit(reader(EDITOR), json.loads(out.read_text(encoding="utf-8")), p.theme)
     add(found, {k: why for k, why in said.items() if k in words})
-    use_model(PROOFREADER)
-    add(found, proofread(patient_client(), p, words))
-    add(found, heard_aloud(p, words))
+    add(found, proofread(reader(PROOFREADER), p, words))
+    add(found, garbled(reader(EARS), p, words))
     return found
 
 
@@ -103,7 +85,7 @@ def half_done(out: Path, parts: dict) -> Plan | None:
     )
 
 
-def one(seed: int, parts: dict, stock: Path, judges: tuple[str, ...], robot: bool = True) -> dict:
+def one(seed: int, parts: dict, stock: Path, judges: tuple, robot: bool = True) -> dict:
     start = time.monotonic()
     kept = stocked(stock)
     old = remembered(stock, kept)
@@ -163,7 +145,6 @@ def main() -> None:
     parser.add_argument("--tries", type=int, default=6, help="cases to attempt tonight")
     parser.add_argument("--first-seed", type=int, default=1000)
     parser.add_argument("--stock", type=Path, default=STOCK)
-    parser.add_argument("--judges", nargs="+", default=list(JUDGES))
     parser.add_argument(
         "--drafts", action="store_true", help="skip the robot, into another --stock"
     )
@@ -180,7 +161,7 @@ def main() -> None:
             seed += 1
         seen.add(seed)
         try:
-            done = one(seed, parts, args.stock, tuple(args.judges), not args.drafts)
+            done = one(seed, parts, args.stock, JUDGES, not args.drafts)
         except Exception as exc:  # whatever went wrong, it costs this case and not the night
             done = {"seed": seed, "outcome": "crash", "why": f"{type(exc).__name__}: {exc}"[:300]}
             with (args.stock / "log.jsonl").open("a", encoding="utf-8") as f:

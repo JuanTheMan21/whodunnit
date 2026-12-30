@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import pytest
-from casegen.nightly import EDITOR, JUDGES, PROOFREADER
+from casegen.readers import EARS, EDITOR, FIRST, JUDGES, PROOFREADER, SECOND
 from casegen.writers import WRITERS, Writers
 
 from llm.client import AllProvidersFailed, LLMError, Usage
@@ -32,8 +32,14 @@ def test_nobody_free_is_an_api_failure():
 
 
 def test_no_writer_marks_its_own_work_and_all_are_free():
-    assert not set(WRITERS) & {*JUDGES, EDITOR, PROOFREADER}
-    assert all(m.endswith(":free") for m in WRITERS)
+    readers = {m for models in (*JUDGES, EDITOR, PROOFREADER, EARS) for m in models}
+    assert not set(WRITERS) & readers
+    assert all(m.endswith(":free") for m in {*WRITERS, *readers})
+
+
+def test_every_reader_has_a_backup_and_the_two_judges_never_share_one():
+    assert all(len(models) > 1 for models in (*JUDGES, EDITOR, PROOFREADER, EARS))
+    assert not set(FIRST) & set(SECOND)
 
 
 def test_a_busy_writer_is_left_alone_for_a_while(monkeypatch):

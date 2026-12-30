@@ -462,3 +462,8 @@ The running record of *what* was decided, *why*, and *what was rejected* — cap
 - **Decision:** `casegen/release.py` puts the game's code in `v/<stamp>/`, and a page whose version is gone reloads itself once. The night asks the live site which cases are online, and gives an update two minutes to spread before the robot plays it.
 - **Why:** Fifteen seconds after an update the robot got old and new files mixed, and the game did not start. A player with the page open could have had the same. A failed upload also used to leave a case marked as sent.
 - **Rejected:** Longer browser caching (old files for longer). Asking players to refresh.
+
+### Every AI reader has a backup, and GLM moves from writing to judging
+- **Decision:** `casegen/readers.py` lists who reads a case, best first: Particle 1 with Flint 1.1 behind it, and Nemotron 3.5 Super VL with GLM 5.3 behind it. The two judges never share a model. GLM 5.3 is no longer a backup writer, so no model reads its own work.
+- **Why:** During this night Nemotron 3.5 Super VL began answering "not found", and with no second judge no case could pass. On the 30 planted holes Particle caught 29 and blocked none of 12 good readings. GLM caught 7 of the 7 it could read before it was busy, Flint 5 of 6.
+- **Rejected:** Going on with one judge (each misses something). Nemotron Lightning, Nemotron Nano Omni and Gemma 4 31B (mostly empty or busy answers; Lightning also missed 2 of 6). Paid models (no new money).

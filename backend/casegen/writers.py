@@ -15,7 +15,6 @@ from llm.client import LLMClient, LLMError, Usage
 WRITERS = (
     "prime-intellect/intellect-4:free",
     "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "z-ai/glm-5.3:free",
 )
 REST = 900  # seconds a busy model is left alone, instead of waiting for it again on every line
 BUSY: dict[

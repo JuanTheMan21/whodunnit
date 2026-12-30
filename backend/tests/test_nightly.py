@@ -31,8 +31,7 @@ def night(monkeypatch):
         assert store(p, dummy(form(p)), parts, out) == []
         return {"outcome": "pass", "rounds": [0], "problems": []}
 
-    monkeypatch.setattr(nightly, "use_model", lambda _m: None)
-    monkeypatch.setattr(nightly, "patient_client", lambda: None)
+    monkeypatch.setattr(nightly, "reader", lambda _m: None)
     monkeypatch.setattr(nightly, "write", write)
     monkeypatch.setattr(nightly, "judge", lambda *_a: {})
     monkeypatch.setattr(nightly, "edit", lambda *_a: {})
