@@ -34,7 +34,7 @@ class Writers:
         if not clients:
             for m in models:
                 use_model(m)
-                self.clients.append(LLMClient(timeout_s=400, max_retries=3, max_backoff_s=45))
+                self.clients.append(LLMClient(timeout_s=400, max_retries=6, max_backoff_s=45))
 
     def complete(self, prompt: str | list[dict[str, str]]) -> str:
         why, now = {}, time.monotonic()

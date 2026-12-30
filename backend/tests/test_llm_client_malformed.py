@@ -36,7 +36,12 @@ def test_malformed_200_body_falls_through(body):
         client.complete("hello")
 
     assert "malformed body" in exc_info.value.reasons["p1"]
-    assert client.usage.by_provider["p1"]["failures"] == 1
+    empty = (
+        isinstance(body, dict)
+        and body.get("choices")
+        and not body["choices"][0]["message"]["content"]
+    )
+    assert client.usage.by_provider["p1"]["failures"] == (2 if empty else 1)  # empty: asked twice
 
 
 def test_non_json_200_body_falls_through():
@@ -53,3 +58,15 @@ def test_non_json_200_body_falls_through():
 
     assert "malformed body" in exc_info.value.reasons["p1"]
     assert client.usage.by_provider["p1"]["failures"] == 1
+
+
+def test_an_empty_answer_is_asked_for_once_more():
+    said = ["", "hello"]
+
+    def handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"choices": [{"message": {"content": said.pop(0)}}]})
+
+    p1 = Provider(name="p1", base_url="https://a.test", api_key="k", models={"heavy": "m"})
+    client = LLMClient([p1], transport=httpx.MockTransport(handler), sleep=lambda _s: None)
+    assert client.complete("x") == "hello"
+    assert (client.usage.requests, client.usage.failures) == (2, 1)

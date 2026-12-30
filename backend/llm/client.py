@@ -57,6 +57,10 @@ class _ProviderFailed(Exception):
     """Internal: one provider gave up. Caught by `complete` to try the next."""
 
 
+class _Empty(_ProviderFailed):
+    """It thought until its tokens ran out and said nothing. The same question usually works the second time."""
+
+
 @dataclass(frozen=True)
 class Provider:
     name: str
@@ -177,7 +181,7 @@ def _parse_success(body: object) -> tuple[str, int, int, bool]:
     except (KeyError, IndexError, TypeError) as exc:
         raise _ProviderFailed(f"malformed body: {type(exc).__name__}") from exc
     if not content:
-        raise _ProviderFailed("malformed body: empty content")
+        raise _Empty("malformed body: empty content")
     if "usage" in body and body["usage"] is None:
         raise _ProviderFailed("malformed body: usage field is null")
     usage = body.get("usage") or {}
@@ -234,7 +238,7 @@ class LLMClient:
         self, provider: Provider, tier: str, prompt: str | list[dict[str, str]]
     ) -> str:
         messages = prompt if isinstance(prompt, list) else [{"role": "user", "content": prompt}]
-        attempt = 0
+        attempt, asked_again = 0, False
         while True:
             if self.usage.requests >= self.daily_request_cap:
                 raise BudgetExceeded(f"daily request cap of {self.daily_request_cap} reached")
@@ -269,8 +273,11 @@ class LLMClient:
 
             try:
                 content, prompt_tokens, completion_tokens, had_usage = _parse_success(body)
-            except _ProviderFailed:
+            except _ProviderFailed as exc:
                 self.usage.record_failure(provider.name)
+                if isinstance(exc, _Empty) and not asked_again:
+                    asked_again = True
+                    continue
                 raise
 
             self.usage.record_success(provider.name, prompt_tokens, completion_tokens, had_usage)
