@@ -58,12 +58,39 @@ def clipped(key: str, text: str) -> str:
         if key.endswith(".where") and not re.search(r"\b(I|I'm|I've|my|me)\b", text):
             return "must be a whole sentence about themselves, with the word I"
     if key.endswith(".last") and not re.search(
-        r"\blast (time|spoke|talk|talked|saw|words|word|chat|conversation|met)\b|\b(spoke|talked|chatted)\b.*\blast\b",
+        r"\blast (argued|quarrelled|rowed|fought|shouted|time|spoke|talk|talked|saw|words|word|chat|conversation|met)\b|\b(spoke|talked|chatted)\b.*\blast\b",
         text,
         re.I,
     ):
         return 'must say "last" plainly, as in "the last time" or "we last spoke"'
     return ""
+
+
+PADDING = re.compile(
+    r"\b(?:very|really|completely|extremely|dreadfully|deeply|indeed|truly|absolutely|totally|right (?:now|here|deep)|at all)\b", re.I
+)  # fmt: skip
+
+
+def adrift(text: str, place: str) -> bool:
+    """ "Checking the Camp medical logs" does not say anybody was in the Camp, so it is no alibi."""
+    said = re.search(rf"(\b(?:in|on|at|inside) the )?\b{re.escape(place)} ([a-z]+)", text)
+    if not said or said[1] or said[2] in SMALL or re.search(r"(ing|ed|ly)$", said[2]):
+        return False
+    return said[2] not in ("kept", "held", "floor")
+
+
+def blurred(words: dict[str, str], keys: list[str]) -> dict[str, str]:
+    """Three secrets about the same thing or the same person cannot be told apart. The first may keep it."""
+    seen: dict[str, list[str]] = {}
+    for key in keys:
+        for w in set(re.findall(r"[a-z]{5,}", str(words.get(key, "")).lower())) - SMALL:
+            seen.setdefault(w, []).append(key)
+    return {
+        key: f'is about "{w}", like two other secrets here; make it a different wrong, done to somebody else'
+        for w, where in seen.items()
+        if len(where) > 2
+        for key in where[1:]
+    }
 
 
 NARRATED = ("tagline", "place", "habit")
@@ -121,11 +148,17 @@ def faults(form_: dict[str, Blank], words: dict[str, str]) -> dict[str, str]:
             out[key] = "is said about them, not by them, so it must not say I, my or me"
         elif key.endswith(WHOLE) and (why := clipped(key, text)):
             out[key] = why
+        elif len(PADDING.findall(text)) > 1:
+            out[key] = "is padded with words like very, right now or indeed; say it in fewer words"
+        elif key.endswith(".where") and len(b.must) > 1 and adrift(text, b.must[1]):
+            out[key] = f"must say plainly that they were in the {b.must[1]}"
         elif re.search(r"[{}\[\]<>_*]", text):
             out[key] = "must be plain words, without symbols"
     for key in form_:
         if key.endswith(".word") and key not in out:
             out |= _told_early(key.split(".")[0], words, form_, out)
+    same = blurred(words, [k for k in form_ if k.endswith(".secret")])
+    out |= {k: why for k, why in same.items() if k not in out}
     said = [words.get(k, "") for k in form_ if k.endswith(".word")]
     for key in form_:
         if key.endswith(".word") and key not in out and said.count(words[key]) > 1:

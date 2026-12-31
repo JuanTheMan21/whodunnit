@@ -41,6 +41,7 @@ Never add a fact that is not in the blank: no other people, places, times, weapo
 Never hint in any blank who the killer is.
 Players see every person and object, so never describe how anybody or anything looks unless the blank tells you to.
 Tonight's facts must be clear at first reading: prefer the plain word, and one idea in each sentence.
+The number of words is a limit and not a goal: stop when it is said, and never pad with very, indeed or right now.
 Secrets already used in other cases, so choose nothing like them: {used}.
 
 THE BLANKS: name | most words | what to write

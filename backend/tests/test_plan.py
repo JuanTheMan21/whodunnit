@@ -36,14 +36,16 @@ def dummy(blanks: dict) -> dict[str, str]:
     for key, b in blanks.items():
         if key in out:
             continue
-        must = " ".join(b.must)
+        must = (
+            " I in the ".join((b.must[0], " ".join(b.must[1:])))
+            if key.endswith(".where")
+            else " ".join(b.must)
+        )
         if key.endswith((".secret", ".proof")):
             must += " " + out[key.split(".")[0] + ".word"]
         if key.endswith((".where", ".last", ".secret", ".proof", ".job")):  # in whole sentences
             must = (
-                {".job": "Sells", ".last": "the last time I", ".where": "the I"}.get(
-                    key[key.index(".") :], ""
-                )
+                {".job": "Sells", ".last": "the last time I"}.get(key[key.index(".") :], "")
                 + " "
                 + must
             )

@@ -129,7 +129,9 @@ def form(p: Plan) -> dict[str, Blank]:
     n = p.called
     v, _, he = victim(p)
     k, everyone, rng = p.who("K"), tuple(n.values()), random.Random(p.seed)
-    top = (*everyone, *DAYTIME)
+    # naming a room here can give away where it really happened
+    rooms = tuple(f"{at} the {r}" for r in p.names.values() for at in ("in", "on", "at", "inside"))
+    top = (*everyone, *DAYTIME, *rooms)
     out = {
         "title": Blank(
             "a title for the case, that could only belong to this place, with a double meaning in it. It must not point "
