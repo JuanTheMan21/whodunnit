@@ -30,6 +30,14 @@ def test_padding_goes_back_and_one_strong_word_does_not():
     bad = "This storm makes me very dreadfully cold and deeply irritable indeed."
     assert "padded" in faults(form_, {"feba.hello": bad})["feba.hello"]
     assert not faults(form_, {"feba.hello": "This storm makes me very cold."})
+    told = "Someone has murdered Hugo right deep inside the very high tower."
+    assert "padded" in faults({"tagline": Blank("x", 24)}, {"tagline": told})["tagline"]
+
+
+def test_two_things_are_joined_by_a_word():
+    assert "comma" in clipped("emran.secret", "Sold the big lens, put a glass copy in its place")
+    assert not clipped("emran.secret", "Sold the big lens and put a glass copy in its place")
+    assert not clipped("a.proof", "B. called the death an accident, costing the widow money.")
 
 
 def test_three_secrets_about_one_person_are_told_apart():

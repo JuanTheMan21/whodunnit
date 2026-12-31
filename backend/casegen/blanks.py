@@ -39,6 +39,7 @@ def tidy(text: object, key: str = "") -> str:
 SMALL = frozenset(
     ["the", "a", "an", "i", "my", "me", "you", "your", "he", "she", "it", "we", "they", "his", "her", "its", "our", "their", "this", "that", "was", "is", "were", "am", "are", "be", "been", "had", "have", "has", "did", "do", "does", "and", "but", "or", "so", "to", "of", "in", "on", "at", "with", "for", "from", "by", "not", "no", "as", "if", "who", "what", "when", "where", "there", "then", "than", "nobody", "somebody", "never", "i'm", "i've", "i'd", "it's", "that's", "didn't", "don't", "couldn't", "wasn't", "isn't", "can't", "she'd", "he'd", "him", "them", "all", "up", "out", "down", "off"]
 )  # fmt: skip
+JOINED = re.compile(r"\b(and|but|so|then|while|when|because|who|which|that|after|before|until|as|to|[a-z]+ing)\b", re.I)  # fmt: skip
 WHOLE = (".where", ".last", ".secret", ".proof")
 
 
@@ -52,6 +53,8 @@ def clipped(key: str, text: str) -> str:
     )  # a written note may be shorter than speech
     if len(words) >= 6 and sum(w in SMALL for w in words) / len(words) < least:
         return "reads like a telegram; put the small words back (the, a, my, his, was)"
+    if key.endswith((".secret", ".proof")) and "," in text and not JOINED.search(text):
+        return "is two things with only a comma between them; join them with a word like and"
     if key.endswith((".where", ".last")):
         if re.search(r"(^|[.!?] )(\d+:\d\d( last)?|[A-Z][a-z]+)\.", text):
             return "has a one-word sentence; say it the way people talk"
@@ -133,9 +136,8 @@ def faults(form_: dict[str, Blank], words: dict[str, str]) -> dict[str, str]:
             out[key] = f'must not mention "{banned[0]}"'
         elif key.endswith(".word") and not re.fullmatch(r"[A-Z]{3,12}", text):
             out[key] = "must be one plain word in capitals"
-        elif key in NARRATED:
-            if re.search(r"\b(I|me|my|we|us)\b", text):
-                out[key] = "is the narrator speaking, so it must not say I, me, my, we or us"
+        elif key in NARRATED and re.search(r"\b(I|me|my|we|us)\b", text):
+            out[key] = "is the narrator speaking, so it must not say I, me, my, we or us"
         elif key.endswith(SPOKEN) and re.search(
             r"(^|\s)['\"][A-Z]|[,.?!]['\"](\s|$)|,? (she|he) said,", text
         ):
